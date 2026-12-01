@@ -4921,3 +4921,18 @@ footer {
         padding: 0.65rem 0;
     }
 }
+
+/* 考試統計保留完整四部欄位，手機可在表格內左右捲動。 */
+.announcement-statistics { width: 100%; max-width: 100%; overflow-x: auto; margin: 0 0 1rem; }
+.announcement-statistics table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.8rem; color: var(--color-primary-dark); }
+.announcement-statistics caption { text-align: left; font-weight: 700; padding-bottom: 0.6rem; }
+.announcement-statistics th, .announcement-statistics td { padding: 0.55rem 0.5rem; border-bottom: 1px solid #d7dfe8; text-align: center; white-space: nowrap; }
+.announcement-statistics thead { background: #eaf0f7; }
+.announcement-statistics th:first-child { text-align: left; }
+.announcement-statistics:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+.other-item-card { min-width: 0; }
+
+.announcement-statistics-hint { display: none; }
+@media (max-width: 600px) {
+    .announcement-statistics-hint { display: block; margin: 0 0 0.5rem; color: var(--color-primary-dark); font-size: 0.75rem; }
+}
