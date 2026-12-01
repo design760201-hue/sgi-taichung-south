@@ -207,44 +207,18 @@ window.setActiveTab = function(element) {
 // B. 活動行事曆動態篩選與初始化 (Dynamic Filters)
 // ==========================================================================
 function initializeCalendarFilters() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    if (!filterButtons || filterButtons.length === 0) return;
-    const eventCards = document.querySelectorAll('.event-card');
-
-    filterButtons.forEach(button => {
-        // 先清除所有舊的監聽器，防止重複綁定
-        const newButton = button.cloneNode(true);
-        button.parentNode.replaceChild(newButton, button);
-        
-        newButton.addEventListener('click', () => {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            // 由於克隆了節點，我們需要重新獲取 active 按鈕並更新類別
+    document.querySelectorAll('.filter-btn').forEach(button => {
+        if (button.dataset.calendarFilterBound) return;
+        button.dataset.calendarFilterBound = 'true';
+        button.addEventListener('click', () => {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            newButton.classList.add('active');
-
-            const filterValue = newButton.getAttribute('data-filter');
-
-            eventCards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                
-                // 動態展示或隱藏，並加入流暢的淡入動畫
-                if (filterValue === 'all' || cardCategory === filterValue) {
-                    card.style.display = 'flex';
-                    card.style.opacity = '0';
-                    card.style.transform = 'scale(0.96) translateY(5px)';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'scale(1) translateY(0)';
-                        card.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-                    }, 50);
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            button.classList.add('active');
+            calendarView.filter = button.dataset.filter || 'all';
+            calendarView.page = 0;
+            renderCalendarPage();
         });
     });
 }
-
 
 // ==========================================================================
 // C. Google Calendar API 串接與 UI 動態渲染
@@ -319,21 +293,42 @@ function detectCategory(title, description) {
 }
 
 // 渲染活動卡片 HTML 節點
+const CALENDAR_PAGE_SIZE = 9;
+const calendarView = { events: [], page: 0, filter: 'all', error: false, loaded: false };
+
 function renderCalendarEvents(events) {
+    calendarView.events = events;
+    calendarView.page = 0;
+    calendarView.error = false;
+    calendarView.loaded = true;
+    initializeCalendarFilters();
+    renderCalendarPage();
+}
+
+function renderCalendarPage() {
     const eventsGrid = document.getElementById('events-grid');
     if (!eventsGrid) return;
-    
-    if (events.length === 0) {
-        eventsGrid.innerHTML = `
-            <div class="no-events" style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem; color: var(--color-text-muted);">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 1rem; opacity: 0.5;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <p style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.25rem;">近期暫無安排活動</p>
-                <p style="font-size: 0.85rem; opacity: 0.8;">請隨時關注我們的公告，或聯絡關懷人員取得最新消息！</p>
-            </div>
-        `;
+    // 收折時清空卡片，避免iOS為不可見的長網格保留大型合成圖層。
+    if (!eventsGrid.classList.contains('active')) {
+        eventsGrid.replaceChildren();
         return;
     }
-    
+    if (!calendarView.loaded) {
+        eventsGrid.innerHTML = '<p class="calendar-message" role="status">正在讀取45天內的活動…</p>';
+        return;
+    }
+    if (calendarView.error) {
+        eventsGrid.innerHTML = '<div class="calendar-message"><p>暫時無法載入行事曆</p><p>請稍後重新整理，查看未來45天的活動。</p></div>';
+        return;
+    }
+    const filtered = calendarView.events.filter(event => calendarView.filter === 'all' || event.category === calendarView.filter);
+    if (!filtered.length) {
+        eventsGrid.innerHTML = '<p class="calendar-message" role="status">這45天內暫無符合的活動。</p>';
+        return;
+    }
+    const pages = Math.ceil(filtered.length / CALENDAR_PAGE_SIZE);
+    calendarView.page = Math.min(Math.max(calendarView.page, 0), pages - 1);
+    const events = filtered.slice(calendarView.page * CALENDAR_PAGE_SIZE, (calendarView.page + 1) * CALENDAR_PAGE_SIZE);
     eventsGrid.innerHTML = events.map(event => {
         return `
             <div class="event-card" data-category="${event.category}">
@@ -362,8 +357,24 @@ function renderCalendarEvents(events) {
         `;
     }).join('');
     
-    // 初始化動態分類過濾
-    initializeCalendarFilters();
+
+    const pager = document.createElement('div');
+    pager.setAttribute('role', 'navigation');
+    pager.className = 'calendar-pagination';
+    pager.setAttribute('aria-label', '行事曆分頁');
+    pager.innerHTML = `<button type="button" data-calendar-page="${calendarView.page - 1}" ${calendarView.page === 0 ? 'disabled' : ''}>上一頁</button>
+        <span role="status" aria-live="polite">第 ${calendarView.page + 1}／${pages} 頁，共 ${filtered.length} 筆活動</span>
+        <button type="button" data-calendar-page="${calendarView.page + 1}" ${calendarView.page === pages - 1 ? 'disabled' : ''}>下一頁</button>`;
+    pager.addEventListener('click', event => {
+        const button = event.target.closest('button[data-calendar-page]');
+        if (!button || button.disabled) return;
+        calendarView.page = Number(button.dataset.calendarPage);
+        renderCalendarPage();
+        eventsGrid.scrollIntoView({ block: 'start', behavior: 'auto' });
+        const heading = eventsGrid.querySelector('.event-title');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    });
+    eventsGrid.appendChild(pager);
 }
 
 // 行事曆以台灣日期計算，包含今天在內共45天。
@@ -381,8 +392,9 @@ function getCalendarDateRange(referenceDate = new Date()) {
 }
 
 function showCalendarLoadError() {
-    const grid = document.getElementById('events-grid');
-    if (grid) grid.innerHTML = '<div class="no-events" style="grid-column:1/-1;text-align:center;padding:3rem 1rem;"><p>暫時無法載入行事曆</p><p>請稍後重新整理，查看未來45天的活動。</p></div>';
+    calendarView.error = true;
+    calendarView.loaded = true;
+    renderCalendarPage();
 }
 
 // 異步串接 Google Calendar API，讀取45天範圍內的全部分頁。
@@ -3071,44 +3083,13 @@ function toggleCalendar() {
     const container = document.getElementById('events-grid');
     const toggleBtn = document.getElementById('calendar-toggle');
     const statusText = document.getElementById('calendar-status');
-    
     if (!container || !toggleBtn || !statusText) return;
-    
-    const isExpanded = container.classList.contains('active');
-    
-    if (isExpanded) {
-        // --- 收起邏輯 ---
-        container.style.maxHeight = container.scrollHeight + 'px';
-        container.offsetHeight; 
-        
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.transform = 'translateY(-12px)';
-        container.style.paddingTop = '0px';
-        container.style.paddingBottom = '0px';
-        container.style.marginTop = '0px';
-        
-        container.classList.remove('active');
-        toggleBtn.classList.remove('active');
-        statusText.textContent = '點擊展開';
-    } else {
-        // --- 展開邏輯 ---
-        container.classList.add('active');
-        toggleBtn.classList.add('active');
-        statusText.textContent = '點擊收起';
-        
-        container.style.opacity = '1';
-        container.style.transform = 'translateY(0)';
-        container.style.marginTop = '1.5rem';
-        
-        container.style.maxHeight = container.scrollHeight + 'px';
-        
-        setTimeout(() => {
-            if (container.classList.contains('active')) {
-                container.style.maxHeight = 'none';
-            }
-        }, 600);
-    }
+    const expanded = !container.classList.contains('active');
+    container.classList.toggle('active', expanded);
+    toggleBtn.classList.toggle('active', expanded);
+    toggleBtn.setAttribute('aria-expanded', String(expanded));
+    statusText.textContent = expanded ? '點擊收起' : '點擊展開';
+    renderCalendarPage();
 }
 
 // ==========================================================================

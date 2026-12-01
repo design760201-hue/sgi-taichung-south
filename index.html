@@ -21,7 +21,7 @@
     <meta name="mobile-web-app-capable" content="yes">
 
     <!-- 引入自訂樣式表 -->
-    <link rel="stylesheet" href="style.css?v=20261201-announcements">
+    <link rel="stylesheet" href="style.css?v=20261201-calendar-stable">
     <!-- 引入 html2canvas 圖片生成引擎 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="survey-popup.css?v=20261020-cta">
@@ -216,7 +216,7 @@
             </div>
             
             <!-- 行事曆點擊收折與展開按鈕面板 -->
-            <div class="announcements-toggle-btn" id="calendar-toggle" onclick="toggleCalendar()">
+            <div class="announcements-toggle-btn" id="calendar-toggle" onclick="toggleCalendar()" aria-expanded="false" aria-controls="events-grid">
                 <div class="toggle-left">
                     <span class="toggle-tag">📅 從今天起45天</span>
                     <span class="toggle-title">南區動態活動行事曆</span>
@@ -232,124 +232,7 @@
             </div>
 
             <!-- 活動網格 -->
-            <div class="events-grid" id="events-grid">
-                
-                <!-- 活動 1: 地區座談會 -->
-                <div class="event-card" data-category="meeting">
-                    <div class="event-date-badge">
-                        <span class="event-date-day">16</span>
-                        <div class="event-date-month">
-                            <span>05 月</span>
-                            <span>星期六</span>
-                        </div>
-                    </div>
-                    <h3 class="event-title">五月份南區溫馨座談會</h3>
-                    <p class="event-desc">本月座談會主題為「歡喜的信念」，我們將透過溫馨的佛法對話、讚頌與動人的生命體驗分享，凝聚鄰里情誼，注入前進勇氣。</p>
-                    <ul class="event-info-list">
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>19:30 - 21:00</span>
-                        </li>
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>南區溫馨聚會所 / 各分班家聚點</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- 活動 2: 青年部活動 -->
-                <div class="event-card" data-category="youth">
-                    <div class="event-date-badge">
-                        <span class="event-date-day">24</span>
-                        <div class="event-date-month">
-                            <span>05 月</span>
-                            <span>星期日</span>
-                        </div>
-                    </div>
-                    <h3 class="event-title">青年躍動：和平讀書分享會</h3>
-                    <p class="event-desc">歡迎南區的大專青年與國高中生共同參與！本月我們將閱讀池田大作先生著作，探討青年如何在生活中實踐世界和平。</p>
-                    <ul class="event-info-list">
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>14:00 - 16:00</span>
-                        </li>
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>台中文化會館 4 樓講堂</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- 活動 3: 專題研討 -->
-                <div class="event-card" data-category="study">
-                    <div class="event-date-badge">
-                        <span class="event-date-day">07</span>
-                        <div class="event-date-month">
-                            <span>06 月</span>
-                            <span>星期日</span>
-                        </div>
-                    </div>
-                    <h3 class="event-title">御書研討會：《開目抄》導讀</h3>
-                    <p class="event-desc">深入研讀日蓮大聖人重要著作《開目抄》，學習在面臨巨大逆境時，如何確立不可動搖的誓願，轉換宿命，獲得絕對幸福。</p>
-                    <ul class="event-info-list">
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>09:30 - 11:30</span>
-                        </li>
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>台中文化會館 2 樓會議廳</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- 活動 4: 地區座談會 (下月預告) -->
-                <div class="event-card" data-category="meeting">
-                    <div class="event-date-badge">
-                        <span class="event-date-day">20</span>
-                        <div class="event-date-month">
-                            <span>06 月</span>
-                            <span>星期六</span>
-                        </div>
-                    </div>
-                    <h3 class="event-title">六月份南區溫馨座談會</h3>
-                    <p class="event-desc">迎接熱情仲夏，本月座談會著重於「家庭和樂與佛法」，歡迎邀請親朋好友、左鄰右舍一同前來聆聽生命奮鬥的凱歌！</p>
-                    <ul class="event-info-list">
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>19:30 - 21:00</span>
-                        </li>
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>南區溫馨聚會所</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- 活動 5: 青年部活動 (暑期活動) -->
-                <div class="event-card" data-category="youth">
-                    <div class="event-date-badge">
-                        <span class="event-date-day">05</span>
-                        <div class="event-date-month">
-                            <span>07 月</span>
-                            <span>星期日</span>
-                        </div>
-                    </div>
-                    <h3 class="event-title">暑期未來部歡樂桌遊學習營</h3>
-                    <p class="event-desc">為國小、國中未來部員特地規劃的半日營隊！透過優質的策略桌遊與和平生命繪本導讀，培育互助合作與尊重生命的良好品格。</p>
-                    <ul class="event-info-list">
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>13:30 - 17:00</span>
-                        </li>
-                        <li class="event-info-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span>霧峰文化會館 禮堂</span>
-                        </li>
-                    </ul>
-                </div>
-                
-            </div>
+            <div class="events-grid" id="events-grid"></div>
         </div>
     </section>
 
@@ -1059,7 +942,7 @@
     </div>
 
     <!-- 引入自訂 JavaScript -->
-    <script src="script.js?v=20261201-calendar45"></script>
+    <script src="script.js?v=20261201-calendar-stable"></script>
     <!-- 限期問卷公告：每次進站顯示，台灣時間 2026/11/4 23:59 結束。 -->
     <dialog id="survey-popup" aria-label="2026座談會問卷募集">
         <a class="survey-popup-link" href="https://forms.gle/bq1KNi2uKiBnRnkJ7" target="_blank" rel="noopener noreferrer" aria-label="填寫2026座談會問卷（另開分頁）">
