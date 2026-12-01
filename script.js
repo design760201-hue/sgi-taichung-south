@@ -366,72 +366,94 @@ function renderCalendarEvents(events) {
     initializeCalendarFilters();
 }
 
-// 異步串接 Google Calendar API
+// 行事曆以台灣日期計算，包含今天在內共45天。
+const CALENDAR_WINDOW_DAYS = 45;
+function getCalendarDateRange(referenceDate = new Date()) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(referenceDate).map(part => [part.type, part.value]));
+    const start = new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00+08:00`);
+    const end = new Date(start.getTime() + CALENDAR_WINDOW_DAYS * 86400000);
+    const format = date => new Intl.DateTimeFormat('zh-TW', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).format(date);
+    return { start, end, label: `${format(start)}–${format(new Date(end.getTime() - 1))}｜45天` };
+}
+
+function showCalendarLoadError() {
+    const grid = document.getElementById('events-grid');
+    if (grid) grid.innerHTML = '<div class="no-events" style="grid-column:1/-1;text-align:center;padding:3rem 1rem;"><p>暫時無法載入行事曆</p><p>請稍後重新整理，查看未來45天的活動。</p></div>';
+}
+
+// 異步串接 Google Calendar API，讀取45天範圍內的全部分頁。
 async function fetchGoogleCalendarEvents() {
+    const range = getCalendarDateRange();
+    const rangeTag = document.querySelector('#calendar-toggle .toggle-tag');
+    if (rangeTag) rangeTag.textContent = `📅 ${range.label}`;
     if (!GOOGLE_API_KEY || !CALENDAR_ID) {
-        console.log('💡 未填寫 Google API Key，自動啟用創價學會台中南區專用備份日曆。');
-        renderCalendarEvents(MOCK_EVENTS);
+        showCalendarLoadError();
         return;
     }
-    
-    const now = new Date().toISOString();
-    // 抓取未來 6 個月內的公開活動事件
-    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${now}&singleEvents=true&orderBy=startTime&maxResults=15`;
-    
+    const params = new URLSearchParams({
+        key: GOOGLE_API_KEY,
+        timeMin: range.start.toISOString(),
+        timeMax: range.end.toISOString(),
+        timeZone: 'Asia/Taipei',
+        singleEvents: 'true',
+        orderBy: 'startTime',
+        maxResults: '2500'
+    });
+    const endpoint = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events`;
     try {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`網路錯誤，狀態碼：${response.status}`);
-        }
-        
-        const data = await response.json();
-        const items = data.items || [];
-        
-        const events = items.map(item => {
-            const startDateTime = item.start.dateTime || item.start.date;
-            const endDateTime = item.end.dateTime || item.end.date;
-            const startDate = new Date(startDateTime);
-            const endDate = new Date(endDateTime);
-            
-            // 解析日、月與星期
-            const day = String(startDate.getDate()).padStart(2, '0');
-            const month = String(startDate.getMonth() + 1).padStart(2, '0') + ' 月';
-            
-            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-            const weekday = weekdays[startDate.getDay()];
-            
-            // 解析時間段
+        const items = [];
+        let pageToken;
+        do {
+            if (pageToken) params.set('pageToken', pageToken);
+            const response = await fetch(`${endpoint}?${params}`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`行事曆讀取失敗：${response.status}`);
+            const data = await response.json();
+            items.push(...(data.items || []));
+            pageToken = data.nextPageToken;
+        } while (pageToken);
+
+        const parseDate = value => new Date(value.length === 10 ? `${value}T00:00:00+08:00` : value);
+        const events = items.filter(item => {
+            const value = item.start?.dateTime || item.start?.date;
+            if (!value || item.status === 'cancelled') return false;
+            const start = parseDate(value);
+            return start >= range.start && start < range.end;
+        }).map(item => {
+            const startDate = parseDate(item.start.dateTime || item.start.date);
+            const endDate = parseDate(item.end?.dateTime || item.end?.date || item.start.dateTime || item.start.date);
+            const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Taipei', day: '2-digit', month: '2-digit'
+            }).formatToParts(startDate).map(part => [part.type, part.value]));
+            const weekday = new Intl.DateTimeFormat('zh-TW', {
+                timeZone: 'Asia/Taipei', weekday: 'long'
+            }).format(startDate);
             let timeStr = '全天活動';
             if (item.start.dateTime) {
-                const startHour = String(startDate.getHours()).padStart(2, '0');
-                const startMin = String(startDate.getMinutes()).padStart(2, '0');
-                const endHour = String(endDate.getHours()).padStart(2, '0');
-                const endMin = String(endDate.getMinutes()).padStart(2, '0');
-                timeStr = `${startHour}:${startMin} - ${endHour}:${endMin}`;
+                const timeFormat = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+                });
+                timeStr = `${timeFormat.format(startDate)} - ${timeFormat.format(endDate)}`;
             }
-            
-            // 智慧偵測分類
             const { category, tag } = detectCategory(item.summary, item.description);
-            
             return {
-                day,
-                month,
-                weekday,
-                tag,
-                category,
+                day: parts.day,
+                month: `${parts.month} 月`,
+                weekday, tag, category,
                 title: item.summary || '未命名溫馨聚會',
-                desc: item.description || '點擊本活動查看詳情，誠摯邀請大家在溫馨充滿題目的氣氛中前來相聚！',
+                desc: item.description || '歡迎參加，一同交流學習。',
                 time: timeStr,
                 location: item.location || ''
             };
         });
-        
-        console.log(`✅ 成功同步 ${events.length} 筆 Google Calendar 行事曆事件！`);
         renderCalendarEvents(events);
-        
     } catch (error) {
-        console.warn('⚠️ Google Calendar API 同步異常，已安全降級為南區預設行事曆數據：', error);
-        renderCalendarEvents(MOCK_EVENTS);
+        console.warn('行事曆同步異常：', error);
+        // 不顯示過期的範例活動，避免超出45天範圍而誤導日期。
+        showCalendarLoadError();
     }
 }
 
@@ -2449,12 +2471,12 @@ function initializeAnnouncements() {
     if (titleEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
         titleEl.textContent = SOUTH_DISTRICT_ANNOUNCEMENTS.month;
     }
-    const toggleTagEl = document.querySelector('.announcements-toggle-btn .toggle-tag');
+    const toggleTagEl = document.querySelector('#announcements-toggle .toggle-tag');
     if (toggleTagEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
         const monthPart = SOUTH_DISTRICT_ANNOUNCEMENTS.month.split(' ')[0];
         toggleTagEl.textContent = `📢 ${monthPart}`;
     }
-    const toggleSubEl = document.querySelector('.announcements-toggle-btn .toggle-title-sub');
+    const toggleSubEl = document.querySelector('#announcements-toggle .toggle-title-sub');
     if (toggleSubEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
         const parts = SOUTH_DISTRICT_ANNOUNCEMENTS.month.split(' ');
         if (parts.length > 1) {
