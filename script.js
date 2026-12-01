@@ -3086,6 +3086,7 @@ function toggleCalendar() {
     if (!container || !toggleBtn || !statusText) return;
     const expanded = !container.classList.contains('active');
     container.classList.toggle('active', expanded);
+    document.documentElement.classList.toggle('calendar-expanded', expanded);
     toggleBtn.classList.toggle('active', expanded);
     toggleBtn.setAttribute('aria-expanded', String(expanded));
     statusText.textContent = expanded ? '點擊收起' : '點擊展開';

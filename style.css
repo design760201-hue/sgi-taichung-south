@@ -4981,3 +4981,6 @@ footer {
 @media (max-width: 600px) {
     .calendar-pagination span { flex-basis: 100%; order: -1; text-align: center; }
 }
+
+/* 分頁時直接定位，避免長頁面平滑捲動與下一次操作互相干擾。 */
+html.calendar-expanded { scroll-behavior: auto; }
