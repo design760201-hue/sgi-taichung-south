@@ -215,7 +215,7 @@
     contact.addEventListener('keydown',e=>{
       if(e.key==='Escape') { contact.open=false; contact.querySelector('summary').focus(); }
     });
-    window.addEventListener('pageshow',()=>toggle(false));
+    window.addEventListener('pageshow',e=>{ if(e.persisted) toggle(false); });
   }
 
   // 只捲動短幅插畫，避免讓長清單成為整張合成圖層。
