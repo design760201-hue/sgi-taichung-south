@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>晨光抽卡 | 台灣創價學會 台中南區</title>
+  <meta name="description" content="每天選一張雄獅卡，讀一段給自己的鼓勵。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png?v=9.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9.0">
+  <link rel="manifest" href="manifest.json?v=9.0">
+  <link rel="stylesheet" href="style.css?v=20261201-calendar-stable3">
+  <link rel="stylesheet" href="south.css?v=20261214-pages1">
+  <link rel="stylesheet" href="pages.css?v=20261214-pages1">
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body data-page="morning">
+<header id="main-header">
+  <div class="container header-container">
+    <a class="brand-home" href="index.html" aria-label="創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
+    <nav aria-label="主要導覽"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+</ul></nav>
+    <a class="sun-link" href="morning.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg>晨光抽卡</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="主選單" aria-controls="mobile-dropdown-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="mobile-dropdown-menu" id="mobile-dropdown-menu">
+      <ul class="mobile-dropdown-list"><li><a href="index.html">首頁</a></li><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+<li><a href="morning.html" aria-current="page">晨光抽卡</a></li></ul>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main>
+<section id="morning" class="chapter" aria-label="每日心靈晨光">
+    <div class="container" data-enter>
+      <a class="back-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>回首頁</a>
+    <div class="soka-instagram-card-wrap">
+                <!-- A. 每月晨光幸福抽籤互動盒 (3D 三卡隨機抽籤) -->
+                <div class="soka-draw-box" id="soka-draw-box">
+                    <h1 class="draw-box-title">每日心靈晨光</h1>
+                    <p class="draw-box-subtitle">想著今天想克服的挑戰，選一張給自己的字卡。</p>
+
+                    <div class="draw-cards-container" id="draw-cards-container">
+                        <!-- 卡片 1 -->
+                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第1張卡" onclick="drawCard(0, this)">
+                            <div class="draw-card-inner">
+                                <div class="draw-card-back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <!-- 卡片 2 -->
+                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第2張卡" onclick="drawCard(1, this)">
+                            <div class="draw-card-inner">
+                                <div class="draw-card-back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <!-- 卡片 3 -->
+                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第3張卡" onclick="drawCard(2, this)">
+                            <div class="draw-card-inner">
+                                <div class="draw-card-back" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 官方 IG 貼文風格 1:1 精美金句字卡本體 (抽籤成功後顯示) -->
+                <div class="soka-instagram-card" id="soka-quote-card" aria-live="polite" style="display: none; opacity: 0; transform: scale(0.95); transition: all 0.5s ease;">
+                    <!-- 三色旗光環線條裝飾 -->
+                    <div class="tricolor-ring"></div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="soka-brand">
+                                <div class="soka-brand-icon">SGI</div>
+                                <div class="soka-brand-text">
+                                    <span class="soka-brand-name">創價心靈晨光</span>
+                                    <span class="soka-brand-handle">@sokapress 風格</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="quote-symbol quote-open">“</div>
+                            <p class="quote-text" id="soka-quote-text">人間革命的溫暖光芒，是驅散黑暗、照亮社區的最強大力量。當我們主動關懷一人，和平的漣漪就從這裡開始擴散。</p>
+                            <div class="quote-symbol quote-close">”</div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="quote-author-wrap">
+                                <span class="quote-author" id="soka-quote-author">— 池田大作</span>
+                                <span class="quote-source" id="soka-quote-source">《新·人間革命》</span>
+                            </div>
+                            <div class="soka-footer-logo">TAICHUNG SOUTH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 字卡外部控制按鈕（不包含在字卡內，確保下載的圖片純淨無雜質） -->
+                <div class="soka-card-actions" id="soka-card-actions" style="display: none; opacity: 0; transition: all 0.5s ease;">
+                    <button class="btn-soka-action btn-soka-save" id="btn-save-quote" onclick="downloadQuoteCard()">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> 儲存今日字卡
+                    </button>
+                    <button class="btn-soka-action btn-soka-change" id="btn-next-quote" onclick="resetDrawBox()">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg> 再抽一次
+                    </button>
+                </div>
+
+                <!-- 下載加載中狀態 -->
+                <div class="soka-download-spinner" id="soka-spinner">
+                    <div class="spinner-icon"></div>
+                    <span>正在生成高畫質字卡...</span>
+                </div>
+            </div>
+        </div>
+</section>
+</main>
+<footer class="site-end">
+  <div class="container">
+    <span class="copyright">© <span id="footer-year">2026</span> 台灣創價學會<span class="foot-area"> 台中南區</span></span>
+    <div class="end-links">
+      <details class="contact">
+        <summary>聯絡資訊</summary>
+        <div>
+          <a href="tel:0423391600">04-23391600</a>
+          <p>臺中市霧峰區四德里中投西路二段76號</p>
+          <p>使用網站遇到問題，或有想新增的功能，請聯繫育侃。</p>
+        </div>
+      </details>
+      <a href="https://www.twsgi.org.tw" target="_blank" rel="noopener noreferrer">學會官網<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-bottom-nav" aria-label="手機快捷導覽"><a class="mobile-bottom-nav-item" href="calendar.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>行事曆</span></a>
+<a class="mobile-bottom-nav-item" href="news.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h4l13-6v16L7 14H3zM7 10v4m2 1 1 5H6l-1-6"/></svg><span>傳達事項</span></a>
+<a class="mobile-bottom-nav-item" href="meetings.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/></svg><span>座談會</span></a>
+<a class="mobile-bottom-nav-item" href="duty.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>創價班</span></a>
+<a class="mobile-bottom-nav-item" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>下載</span></a>
+</nav>
+  <div class="soka-mobile-save-modal" id="soka-mobile-save-modal">
+        <div class="mobile-save-container">
+            <div class="mobile-save-header">
+                <span class="mobile-save-title">儲存心靈晨光字卡</span>
+                <button class="mobile-save-close-btn" aria-label="關閉" onclick="closeMobileSaveModal()">×</button>
+            </div>
+            <div class="mobile-save-body">
+                <p class="mobile-save-hint"><b>長按下方圖片</b>，並選擇「<b>加入照片</b>」或「<b>儲存影像</b>」即可存入手機相簿喔！</p>
+                <div class="mobile-save-image-wrap">
+                    <img id="mobile-save-img" alt="SGI 晨光心靈字卡">
+                </div>
+            </div>
+            <div class="mobile-save-footer">
+                <button class="btn-soka-action btn-soka-close-modal" onclick="closeMobileSaveModal()">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+  <script src="script.js?v=20261214-pages1"></script>
+  <script src="south.js?v=20261214-pages1"></script>
+</body>
+</html>

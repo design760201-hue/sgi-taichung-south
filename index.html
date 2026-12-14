@@ -1,106 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>台灣創價學會 台中南區資訊網 | 傳遞和平、文化與教育的幸福社區</title>
-    
-    <!-- SEO 優化 Meta 標籤 -->
-    <meta name="description" content="歡迎光臨台灣創價學會台中南區專屬資訊網。我們以日蓮大聖人佛法為根本，透過「座談會」等多元活動，深耕社區，促進和平、文化與教育，攜手創造每個人的人間革命與幸福生活。">
-    <meta name="keywords" content="台灣創價學會, 台中南區, 創價學會, 座談會, 日蓮佛法, 人間革命, 池田大作, 台中文化會館, 佛教社區">
-    
-    <!-- 設定 iOS / Apple Touch 手機桌面 App 圖示 (高解析度 1024x1024 圓角橘色 SGI) -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=9.0">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9.0">
-    
-    <!-- 設定 Android / Chrome 手機桌面 App 圖示 (Favicon & Web App Icon) -->
-    <link rel="icon" type="image/png" sizes="192x192" href="apple-touch-icon.png?v=9.0">
-    <link rel="icon" type="image/png" sizes="32x32" href="apple-touch-icon.png?v=9.0">
-    <link rel="manifest" href="manifest.json?v=9.0">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="mobile-web-app-capable" content="yes">
-
-    <!-- 引入自訂樣式表 -->
-    <link rel="stylesheet" href="style.css?v=20261201-calendar-stable3">
-    <!-- 引入 html2canvas 圖片生成引擎 -->
-    <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="stylesheet" href="survey-popup.css?v=20261020-cta">
-    <link rel="stylesheet" href="exam-celebration.css?v=20261201">
-    <link rel="stylesheet" href="south.css?v=20261214-banner">
-    <link rel="stylesheet" href="banner.css?v=20261214-2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台中南區男子部 | 台灣創價學會 台中南區</title>
+  <meta name="description" content="台灣創價學會台中南區男子部近期活動、行事曆、南區傳達、座談會與晨光抽卡。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png?v=9.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9.0">
+  <link rel="manifest" href="manifest.json?v=9.0">
+  <link rel="stylesheet" href="style.css?v=20261201-calendar-stable3">
+  <link rel="stylesheet" href="south.css?v=20261214-pages1">
+  <link rel="stylesheet" href="pages.css?v=20261214-pages1">
+  <link rel="stylesheet" href="banner.css?v=20261214-2">
+  <script>
+    (() => {
+      const pages = {"#calendar": "calendar.html", "#about": "news.html", "#meeting-members": "meetings.html", "#sokaban-duty": "duty.html", "#study": "downloads.html", "#morning": "morning.html"};
+      function followOldLink() {
+        if (pages[location.hash]) location.replace(pages[location.hash] + location.search);
+      }
+      followOldLink();
+      window.addEventListener('hashchange', followOldLink);
+    })();
+  </script>
 </head>
-<body>
-
-    <!-- 📢 智慧提醒彈窗 (Notice Modal) -->
-    <div class="soka-notice-modal" id="soka-notice-modal">
-        <div class="soka-notice-overlay" onclick="closeNoticeModal()"></div>
-        <div class="soka-notice-card">
-            <!-- 右上角精美 SVG 關閉按鈕 -->
-            <button class="soka-notice-close-btn" onclick="closeNoticeModal()" aria-label="關閉彈窗">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            
-            <div class="soka-notice-header">
-                <div class="soka-notice-icon-circle">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                    </svg>
-                </div>
-                <h3 class="soka-notice-title">2026.05.29 聯絡事項</h3>
-            </div>
-            
-            <div class="soka-notice-body">
-                <div class="soka-notice-sender-info">
-                    <strong>FM：</strong>學會本部 ➔ <strong>TO：</strong>四部圈、區正長、企劃長
-                </div>
-                
-                <h4 class="soka-notice-subject">
-                    主旨：茲提供2026年國、高中部暑期活動出發式暨區育才日企劃案(新增程序)
-                </h4>
-                
-                <p class="soka-notice-desc">
-                    <strong>說明：</strong>暑期活動出發式新增程序「育才專題」。請點選下方黃金按鈕，前往雲端下載最新程序<strong>「電子附件一_2026年國、高中部暑期活動出發式暨區育才日(更新20260529)」</strong>以及<strong>「電子附件十二_育才專題『我的創價媽媽』」</strong>。
-                </p>
-            </div>
-            
-            <div class="soka-notice-footer">
-                <!-- 📂 點此下載最新雲端附件 (黃金漸變按鈕) -->
-                <a href="https://drive.google.com/drive/folders/1uO-uXG2vdaV1S1B-d0hcbFcXCZFtuCh-?usp=drive_link" target="_blank" class="btn-soka-notice-download" onclick="closeNoticeModal()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                        <line x1="12" y1="11" x2="12" y2="17"></line>
-                        <polyline points="9 14 12 17 15 14"></polyline>
-                    </svg>
-                    點此下載最新雲端附件
-                </a>
-                <button class="btn-soka-notice-close" onclick="closeNoticeModal()">我知道了</button>
-            </div>
-        </div>
-    </div>
-
-
+<body data-page="index">
 <header id="main-header">
   <div class="container header-container">
-    <a class="brand-home" href="#hero" aria-label="創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
-    <nav aria-label="主要導覽"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="#calendar">活動行事曆</a></li>
-<li><a class="nav-link" href="#about">南區傳達事項</a></li>
-<li><a class="nav-link" href="#meeting-members">座談會人員表</a></li>
-<li><a class="nav-link" href="#sokaban-duty">創價班執勤表</a></li>
-<li><a class="nav-link" href="#study">資料下載</a></li>
-<li class="summer-camp-nav-item"><a class="nav-link" href="#summer-camp">暑期專區</a></li></ul></nav>
-    <a class="sun-link" href="#morning"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg>晨光抽卡</a>
+    <a class="brand-home" href="index.html" aria-current="page" aria-label="創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
+    <nav aria-label="主要導覽"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+</ul></nav>
+    <a class="sun-link" href="morning.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg>晨光抽卡</a>
     <button type="button" class="hamburger" id="hamburger" aria-label="主選單" aria-controls="mobile-dropdown-menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="mobile-dropdown-menu" id="mobile-dropdown-menu">
-      <ul class="mobile-dropdown-list"><li><a class="nav-link" href="#calendar">活動行事曆</a></li>
-<li><a class="nav-link" href="#about">南區傳達事項</a></li>
-<li><a class="nav-link" href="#meeting-members">座談會人員表</a></li>
-<li><a class="nav-link" href="#sokaban-duty">創價班執勤表</a></li>
-<li><a class="nav-link" href="#study">資料下載</a></li>
-<li class="summer-camp-nav-item"><a class="nav-link" href="#summer-camp">暑期專區</a></li><li><a href="#morning">晨光抽卡</a></li></ul>
+      <ul class="mobile-dropdown-list"><li><a href="index.html" aria-current="page">首頁</a></li><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+<li><a href="morning.html">晨光抽卡</a></li></ul>
     </div>
   </div>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -118,7 +60,6 @@
             <h1 id="south-title">台中南區<span>男子部<svg class="ink-line" viewBox="0 0 234 18" aria-hidden="true"><path fill="#efad31" d="M2 10Q93 -4 232 9L199 10l18 3Q115 5 6 17Z"/></svg></span></h1>
             <p>和平<span>・</span>文化<span>・</span>教育</p>
           </div>
-          <a class="explore" href="#calendar" data-preview><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg>近期活動</a>
         </div>
     </div>
   </div>
@@ -134,752 +75,38 @@
     <span class="sr-only" role="status" id="banner-status"></span>
   </template>
 </section>
-
-<section class="chapter" id="calendar" aria-labelledby="calendar-title">
-  <div class="container">
-    <div class="chapter-cap" data-enter>
-      <h2 id="calendar-title">活動行事曆</h2>
-      <button type="button" class="reveal-link" id="calendar-toggle" aria-expanded="false" aria-controls="events-grid" data-label="查看 45 天活動"><span id="calendar-status">查看 45 天活動</span><span class="toggle-tag sr-only"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-    </div>
-    <div class="agenda" id="agenda" data-enter>
-      <div class="planner">
-        <div class="month-line">
-          <strong id="month-title" aria-live="polite"></strong>
-          <div><button type="button" id="prev-month" aria-label="上個月"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="next-month" aria-label="下個月"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
-        </div>
-        <div class="date-board" id="date-board" role="group" aria-labelledby="month-title"></div>
-      </div>
-      <div class="agenda-list">
-        <div class="agenda-top"><h3 id="agenda-title">近期活動</h3><button type="button" id="clear-day" hidden>回到近期活動</button></div>
-        <div id="upcoming" aria-live="polite"><p>正在讀取近期活動…</p></div>
-      </div>
-    </div>
-    <p class="full-range"></p>
-    <div class="events-grid" id="events-grid"></div>
+<section class="latest container" aria-labelledby="agenda-title">
+  <div class="latest-heading">
+    <h2 id="agenda-title">近期活動</h2>
+    <a class="calendar-link" href="calendar.html">完整行事曆<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
   </div>
-</section>
-<section id="about" class="chapter" aria-labelledby="about-title">
-  <div class="container">
-    <div class="announcements-wrapper">
-      <div class="bulletin" data-enter>
-        <div>
-          <h2 id="about-title">南區傳達事項</h2>
-          <p class="period"></p>
-          <button type="button" class="reveal-link" id="announcements-toggle" aria-expanded="false" aria-controls="announcement-panel" data-label="查看全部傳達"><span id="toggle-status">查看全部傳達</span><span hidden class="toggle-tag"></span><span hidden class="toggle-title-sub"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="bulletin-topics"></div>
-      </div>
-      <div class="announcements-container" id="announcement-panel">
-                    <div class="announcements-header">
-                        <div class="announcements-title-group">
-                            <span class="announcements-tag">📢 每月區會傳達事項</span>
-                            <h3 class="announcements-title">2026年11月份 (12月份活動執行)</h3>
-                            <p class="announcements-subtitle">2026 世界青年學會 • 躍動之年 ⚡</p>
-                        </div>
-                    </div>
-                    
-                    <!-- 傳達事項 Tabs 手機端滑動提示 -->
-                    <div class="tabs-scroll-hint">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px;"><polyline points="21 17 17 21 13 17"></polyline><polyline points="3 7 7 3 11 7"></polyline><line x1="21" y1="17" x2="9" y2="17"></line><line x1="3" y1="7" x2="15" y2="7"></line></svg>
-                        <span>左右滑動查看其他分頁</span>
-                    </div>
-
-                    <!-- 傳達事項 Tabs -->
-                    <div class="announcements-tabs-container">
-                        <div class="announcements-tabs">
-                            <button class="announcement-tab-btn active" data-tab="routine">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                                四部例行活動
-                            </button>
-                            <button class="announcement-tab-btn" data-tab="others">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                                其他重要活動
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- 傳達事項動態內容 -->
-                    <div class="announcements-content-wrapper">
-                        <div class="announcements-content-loader" id="announcements-loader" style="display: none;">
-                            <div class="announcements-spinner"></div>
-                            <span>正在載入傳達事項...</span>
-                        </div>
-                        <div class="announcements-content" id="announcements-content">
-                            <!-- 由 JS 動態生成 -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-</section>
-<section id="meeting-members" aria-labelledby="meeting-title">
-    <div class="meeting-picture">
-      <img class="conversation-art" width="2098" height="749" loading="lazy" src="south-discussion.webp" alt="夥伴們圍坐桌旁，聆聽分享">
-      <div class="container">
-        <div class="meeting-copy" data-enter>
-          <h2 id="meeting-title">座談會人員表</h2>
-          <p>查詢各組時間、分工與地點</p>
-          <button type="button" class="reveal-link" id="members-toggle" aria-expanded="false" aria-controls="members-table-wrapper" data-label="查詢七個支部"><span id="members-status">查詢七個支部</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-    <div class="members-table-wrapper" id="members-table-wrapper" aria-labelledby="meeting-title">
-                <!-- 支部切換 Tabs (第一層) -->
-                <div class="branch-tabs-container">
-                <div class="branch-tabs" id="branch-tabs">
-                    <button class="branch-tab active" onclick="switchBranch('勤益支部')">勤益支部</button>
-                    <button class="branch-tab" onclick="switchBranch('東平支部')">東平支部</button>
-                    <button class="branch-tab" onclick="switchBranch('新里支部')">新里支部</button>
-                    <button class="branch-tab" onclick="switchBranch('益民支部')">益民支部</button>
-                    <button class="branch-tab" onclick="switchBranch('日峰支部')">日峰支部</button>
-                    <button class="branch-tab" onclick="switchBranch('高工支部')">高工支部</button>
-                    <button class="branch-tab" onclick="switchBranch('復興支部')">復興支部</button>
-                </div>
-            </div>
-
-            <!-- 控制面板：二級篩選、搜尋框與同步狀態 (第二層) -->
-            <div class="members-control-panel">
-                <!-- 地區二級篩選頁籤 -->
-                <div class="district-filters" id="district-filters">
-                    <button class="district-filter active" onclick="filterByDistrict('全部')">全部地區</button>
-                    <!-- JavaScript 會動態根據當前支部填入該支部下屬的地區 -->
-                </div>
-
-                <!-- 搜尋框 -->
-                <div class="member-search-wrap">
-                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="member-search" aria-label="搜尋姓名、組別或日期" class="member-search-input" placeholder="搜尋姓名、組別、日期..." oninput="handleMemberSearch()">
-                    <button class="search-clear-btn" id="search-clear-btn" onclick="clearMemberSearch()" aria-label="清除搜尋">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                </div>
-
-                <!-- 同步狀態列 -->
-                <div class="sync-status-bar" id="sync-status-bar" onclick="handleSyncStatusClick()">
-                    <span class="status-indicator-dot green" id="sync-dot-green"></span>
-                    <span class="status-indicator-dot brown" id="sync-dot-brown" style="display: none;"></span>
-                    <span class="status-text" id="sync-status-text">本地預設數據 (點擊配置雲端同步)</span>
-                </div>
-            </div>
-
-            <!-- 表格顯示區塊與 Loading 載入遮罩 (第三層) -->
-            <div class="table-outer-wrapper">
-                <!-- 手指左右滑動提示 -->
-                <div class="table-scroll-hint" id="table-scroll-hint">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    <span>向左滑動查看完整表格</span>
-                </div>
-                
-                <div class="table-container">
-                    <!-- Loading 載入遮罩 -->
-                    <div class="table-loading-overlay" id="table-loading-overlay">
-                        <div class="loading-spinner"></div>
-                        <span class="loading-text">正在同步雲端數據...</span>
-                    </div>
-
-                    <table class="members-table" id="members-table">
-                        <thead>
-                            <tr>
-                                <th>地區</th>
-                                <th>組別</th>
-                                <th>日期</th>
-                                <th>司儀</th>
-                                <th>御書(區安排)</th>
-                                <th>感謝專題/青年部</th>
-                                <th>投入幹部</th>
-                                <th>紀錄人員</th>
-                                <th>總結幹部</th>
-                                <th>座談會地點</th>
-                            </tr>
-                        </thead>
-                        <tbody id="members-table-body">
-                            <!-- 由 JavaScript 動態生成渲染 -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- 搜尋無結果提示 -->
-                <div class="no-results-message" id="no-results-message" style="display: none;">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                    <h4>未找到相符的人員或組別</h4>
-                    <p>請嘗試輸入其他姓名、組別或日期關鍵字。</p>
-                </div>
-            </div>
-            </div> <!-- 閉合 members-table-wrapper -->
-        </div>
-</section>
-<section id="sokaban-duty" class="resource" aria-labelledby="sokaban-title">
-    <div class="container">
-      <div class="row-title" data-enter><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><div><h2 id="sokaban-title">創價班執勤表</h2><p>執勤日期、內外場人員與會後鼓勵分工</p></div>
-        <button type="button" class="reveal-link" id="sokaban-toggle" aria-expanded="false" aria-controls="sokaban-table-wrapper" data-label="查看執勤表"><span id="sokaban-status">查看執勤表</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      </div>
-    <div class="sokaban-table-wrapper" id="sokaban-table-wrapper">
-                <div class="sokaban-action-bar"><span>下方為 6、7 月的執勤紀錄，最新安排請查看雲端執勤表。</span>
-                    <a href="https://docs.google.com/spreadsheets/d/1vjKZXPlXs02wHHTH8FmM11nLMipv5a-s/edit?gid=1752180854#gid=1752180854" target="_blank" class="sync-status-bar" title="點擊開啟創價班即時雲端勤務表">
-                        <span class="status-indicator-dot green"></span>
-                        <span class="status-indicator-dot brown"></span>
-                        <span class="status-text">開啟雲端執勤表</span>
-                    </a>
-                </div>
-                <div class="table-scroll-hint">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    <span>向左滑動查看完整執勤表</span>
-                </div>
-                
-                <div class="table-container">
-                    <table class="members-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 70px; text-align: center;">場次</th>
-                                <th style="width: 140px;">執勤日期</th>
-                                <th>活動名稱</th>
-                                <th>負責人 (會後鼓勵)</th>
-                                <th>執勤人員 (內場)</th>
-                                <th>創價班學員 - 執勤人員 (外場)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="text-align: center; font-weight: 700;">1</td>
-                                <td style="font-weight: 700; color: var(--color-secondary);">六月11日<br><span style="font-size: 0.85em; opacity: 0.8; font-weight: 500;">19:10</span></td>
-                                <td style="font-weight: 700;">大興本部追善勤行會暨佛法教學</td>
-                                <td><span class="sokaban-badge-leader">吳弦陽</span></td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-member">陳彥辰</span>
-                                        <span class="sokaban-badge-member">余永傑</span>
-                                        <span class="sokaban-badge-member">鄭敬弘</span>
-                                        <span class="sokaban-badge-member">楊賀仲</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-trainee">范順堯</span>
-                                        <span class="sokaban-badge-trainee">鄭富懋</span>
-                                        <span class="sokaban-badge-trainee">張益誠</span>
-                                        <span class="sokaban-badge-trainee">呂鈞翰</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center; font-weight: 700;">2</td>
-                                <td style="font-weight: 700; color: var(--color-secondary);">六月12日<br><span style="font-size: 0.85em; opacity: 0.8; font-weight: 500;">19:10</span></td>
-                                <td style="font-weight: 700;">太平本部追善勤行會暨佛法教學</td>
-                                <td><span class="sokaban-badge-leader">鄭明義</span></td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-member">劉哲伸</span>
-                                        <span class="sokaban-badge-member">陳宣佑</span>
-                                        <span class="sokaban-badge-member">彭博文</span>
-                                        <span class="sokaban-badge-member">高宇</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-trainee">范順堯</span>
-                                        <span class="sokaban-badge-trainee">鄭富懋</span>
-                                        <span class="sokaban-badge-trainee">張益誠</span>
-                                        <span class="sokaban-badge-trainee">呂鈞翰</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center; font-weight: 700;">3</td>
-                                <td style="font-weight: 700; color: var(--color-secondary);">六月13日<br><span style="font-size: 0.85em; opacity: 0.8; font-weight: 500;">13:30</span></td>
-                                <td style="font-weight: 700;">2026未來部快樂FUN暑假(彩排)</td>
-                                <td><span class="sokaban-badge-leader" style="background: linear-gradient(135deg, #0066cc 0%, #0044aa 100%); box-shadow: 0 4px 10px rgba(0, 102, 204, 0.15); border-color: rgba(0, 102, 204, 0.2);">王余中</span></td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-member" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">何宏裕</span>
-                                        <span class="sokaban-badge-member" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">林家弘</span>
-                                        <span class="sokaban-badge-member" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">饒力嘉</span>
-                                        <span class="sokaban-badge-member" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">李昱儕</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-trainee" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">范順堯</span>
-                                        <span class="sokaban-badge-trainee" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">鄭富懋</span>
-                                        <span class="sokaban-badge-trainee" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">張益誠</span>
-                                        <span class="sokaban-badge-trainee" style="background-color: rgba(0, 102, 204, 0.08); color: #0066cc; border-color: rgba(0, 102, 204, 0.18);">呂鈞翰</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center; font-weight: 700;">4</td>
-                                <td style="font-weight: 700; color: var(--color-secondary);">六月13日<br><span style="font-size: 0.85em; opacity: 0.8; font-weight: 500;">19:10</span></td>
-                                <td style="font-weight: 700;">大里本部追善勤行會暨佛法教學</td>
-                                <td><span class="sokaban-badge-leader">林信安</span></td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-member">陳則亦</span>
-                                        <span class="sokaban-badge-member">賴慶賢</span>
-                                        <span class="sokaban-badge-member">許承俊</span>
-                                        <span class="sokaban-badge-member">林家慶</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-trainee">范順堯</span>
-                                        <span class="sokaban-badge-trainee">鄭富懋</span>
-                                        <span class="sokaban-badge-trainee">張益誠</span>
-                                        <span class="sokaban-badge-trainee">呂鈞翰</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center; font-weight: 700;">5</td>
-                                <td style="font-weight: 700; color: var(--color-secondary);">七月04日<br><span style="font-size: 0.85em; opacity: 0.8; font-weight: 500;">09:20</span></td>
-                                <td style="font-weight: 700;">2026未來部快樂FUN暑假(正式)</td>
-                                <td><span class="sokaban-badge-leader">王余中</span></td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-member">何宏裕</span>
-                                        <span class="sokaban-badge-member">林家弘</span>
-                                        <span class="sokaban-badge-member">饒力嘉</span>
-                                        <span class="sokaban-badge-member">李昱儕</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="sokaban-badges-grid">
-                                        <span class="sokaban-badge-trainee">范順堯</span>
-                                        <span class="sokaban-badge-trainee">鄭富懋</span>
-                                        <span class="sokaban-badge-trainee">張益誠</span>
-                                        <span class="sokaban-badge-trainee">呂鈞翰</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-</section>
-<section id="study" class="resource" aria-labelledby="study-title">
-    <div class="container">
-      <div class="row-title" data-enter><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><div><h2 id="study-title">資料下載</h2><p>座談會影片、通報表單與活動教材</p></div>
-        <button type="button" class="reveal-link" id="study-toggle" aria-expanded="false" aria-controls="study-panel" data-label="開啟資料庫"><span id="study-status">開啟資料庫</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      </div>
-    <div class="study-cloud-hub" id="study-panel">
-                <div class="cloud-hub-decor"></div>
-                <div class="cloud-hub-badge">
-                    <svg class="cloud-icon animate-pulse" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20.88 18.04A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path>
-                        <polyline points="16 16 12 12 8 16"></polyline>
-                        <line x1="12" y1="12" x2="12" y2="22"></line>
-                    </svg>
-                    <span>Google Drive 官方雲端硬碟</span>
-                </div>
-                <div class="cloud-hub-content">
-                    <h3 class="cloud-hub-title">台中南區雲端資料夾</h3>
-                    <p class="cloud-hub-desc">
-                        佛法教材、座談會表格、體驗分享文宣與大會資料都收在同一個資料夾。
-                    </p>
-                </div>
-                <div class="cloud-hub-actions">
-                    <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="cloud-btn btn-primary" onclick="if(window.vibratePhone) window.vibratePhone(30);">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        開啟雲端下載資料夾
-                    </a>
-                    <button class="cloud-btn btn-secondary" onclick="copyShareLink(event)">
-                        <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        <span class="btn-text">複製雲端分享連結</span>
-                    </button>
-                </div>
-                <div class="cloud-hub-shortcuts">
-                    <span class="shortcut-title">資料夾內容</span>
-                    <div class="shortcut-tags">
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">01 座談會影片</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">02 創價藝文/公演</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">03 御書學習</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">04 專場企劃案&專題檔案</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">大家談</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">司儀參考稿</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">未來調色盤</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">生活小學堂</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">和平專題</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">青春漾背景音樂參考</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">青春漾遊戲參考</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">座談會紀錄表</a>
-                        <a href="https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT" target="_blank" rel="noopener noreferrer" class="shortcut-tag" onclick="if(window.vibratePhone) window.vibratePhone(15);">感謝專題</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-</section><section id="summer-camp" class="summer-camp-section section-padding summer-camp-nav-item">
-        <div class="container">
-            <div class="text-center">
-                <span class="section-tag">Summer Camp 2026</span>
-                <h2 class="section-title">☀️ 暑期活動專區 ☀️</h2>
-                <p class="section-desc">2026年暑期活動營隊運營本部執行手冊與相關文件下載專區。<br>本專區開放下載至 2026 年 8 月 2 日為止。</p>
-            </div>
-
-            <!-- 營隊重點資訊導覽 -->
-            <div class="camp-highlights-wrapper">
-                <div class="camp-highlight-tabs">
-                    <button class="camp-tab-btn active" onclick="switchCampTab('junior')">👦 國中成長營重點</button>
-                    <button class="camp-tab-btn" onclick="switchCampTab('senior')">🧑 高中營隊重點</button>
-                </div>
-
-                <!-- 國中班重點內容 -->
-                <div class="camp-tab-content active" id="camp-content-junior">
-                    <div class="camp-info-grid">
-                        <div class="camp-info-item">
-                            <span class="info-label">✨ 活動主題</span>
-                            <span class="info-value accent">創價 MAX 幸福 TOP 1，今年夏天，解鎖幸福的自己！</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📅 舉辦時間</span>
-                            <span class="info-value">2026/07/11 ~ 08/16 期間 (各區擇一日全天)</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📍 舉辦地點</span>
-                            <span class="info-value">各區會館、講堂</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">👥 參加對象</span>
-                            <span class="info-value">小六升國一、國二、國三同學 (首度開放邀約新朋友)</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">💰 報名費用</span>
-                            <span class="info-value">250 元 (含餐費 120 元、教具 80 元、紀念品 50 元)</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📖 研讀教材</span>
-                            <span class="info-value">《新．人間革命》第 23 卷〈學光〉篇、《希望對話》</span>
-                        </div>
-                    </div>
-                    <div class="camp-bullets-box">
-                        <h4 class="bullets-title">💡 營隊五大革新與亮點：</h4>
-                        <ul class="bullets-list">
-                            <li><strong>首度開放邀約新朋友</strong>：今年正式對外開放「非會員家庭之國中新朋友」參加。</li>
-                            <li><strong>「出發吧！班長」籌備會</strong>：於暑期活動前一週舉辦集結，締結班長間的彼此繫絆。</li>
-                            <li><strong>班長任命式移至營隊現場</strong>：在同儕與前輩見證下授予證書與徽章，加深使命肯定。</li>
-                            <li><strong>新增活潑帶動程序</strong>：因應新朋友參與，特別新增帶動程序，活絡現場氣氛。</li>
-                            <li><strong>結合「快樂學習推進組」</strong>：由教師部前輩窗口提供輔導與引導支持。</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 高中班重點內容 -->
-                <div class="camp-tab-content" id="camp-content-senior">
-                    <div class="camp-info-grid">
-                        <div class="camp-info-item">
-                            <span class="info-label">✨ 活動主題</span>
-                            <span class="info-value accent">探索未來 X 創造價值 Value My Future</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📅 舉辦時間</span>
-                            <span class="info-value">2026/07/11 ~ 08/16 期間 (各區擇一日全天)</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📍 舉辦地點</span>
-                            <span class="info-value">各區會館、講堂</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">👥 參加對象</span>
-                            <span class="info-value">升高一、高二、高三同學及畢業生或新朋友</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">💰 報名費用</span>
-                            <span class="info-value">250 元 (含餐費 120 元、教具 80 元、紀念品 50 元)</span>
-                        </div>
-                        <div class="camp-info-item">
-                            <span class="info-label">📖 研讀教材</span>
-                            <span class="info-value">《創造幸福與和平的智慧》第一部、《新．人間革命》第九卷〈鳳雛〉篇、《青春對話》</span>
-                        </div>
-                    </div>
-                    <div class="camp-bullets-box">
-                        <h4 class="bullets-title">💡 營隊五大革新與亮點：</h4>
-                        <ul class="bullets-list">
-                            <li><strong>首度對外開放邀約</strong>：今年正式對外開放「非會員家庭之高中新朋友」參加。</li>
-                            <li><strong>鳳雛長任命式移至現場</strong>：在熟悉的家人與前輩面前任命，授予鳳雛長證書與徽章。</li>
-                            <li><strong>一對一「暢談交流時間」</strong>：以破冰與抽卡牌引導同學深度暢談，並連動阿貴 IG 交流。</li>
-                            <li><strong>雙重「關卡試煉」大地遊戲</strong>：將「自體顯照」與「團結合作」融入闖關，寓教於樂。</li>
-                            <li><strong>結合「快樂學習推進組」</strong>：由教師部前輩窗口注入教育心理引導支持。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="camp-downloads-container">
-                <!-- 國中班執行手冊卡片 -->
-                <div class="camp-card">
-                    <div class="camp-card-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                    </div>
-                    <div class="camp-card-body">
-                        <h3 class="camp-card-title">2026年國中歡樂成長營</h3>
-                        <p class="camp-card-subtitle">運營本部執行手冊</p>
-                        <p class="camp-card-info">檔案類型：PDF | 檔案大小：823 KB</p>
-                    </div>
-                    <div class="camp-card-footer">
-                        <a href="downloads/06_junior_high_camp_manual.pdf" download="06-電子附件六_2026年國中歡樂成長營-運營本部執行手冊.pdf" class="btn-camp-download" onclick="if(window.vibratePhone) window.vibratePhone(10);">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            下載執行手冊
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 高中班執行手冊卡片 -->
-                <div class="camp-card">
-                    <div class="camp-card-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                    </div>
-                    <div class="camp-card-body">
-                        <h3 class="camp-card-title">2026年高中英知研習營</h3>
-                        <p class="camp-card-subtitle">運營本部執行手冊</p>
-                        <p class="camp-card-info">檔案類型：PDF | 檔案大小：786 KB</p>
-                    </div>
-                    <div class="camp-card-footer">
-                        <a href="downloads/07_senior_high_camp_manual.pdf" download="07-電子附件七_2026年高中英知研習營-運營本部執行手冊.pdf" class="btn-camp-download" onclick="if(window.vibratePhone) window.vibratePhone(10);">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            下載執行手冊
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 暑期活動雲端資源庫卡片 -->
-                <div class="camp-card">
-                    <div class="camp-card-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                            <line x1="12" y1="11" x2="12" y2="17"></line>
-                            <polyline points="9 14 12 17 15 14"></polyline>
-                        </svg>
-                    </div>
-                    <div class="camp-card-body">
-                        <h3 class="camp-card-title">暑期活動雲端資源庫</h3>
-                        <p class="camp-card-subtitle">當年度主視覺與雲端附件</p>
-                        <p class="camp-card-info">平台：Google Drive | 內容：主題主視覺、任命表格等</p>
-                    </div>
-                    <div class="camp-card-footer">
-                        <a href="https://drive.google.com/drive/u/0/folders/1uO-uXG2vdaV1S1B-d0hcbFcXCZFtuCh-" target="_blank" rel="noopener noreferrer" class="btn-camp-download" style="background: linear-gradient(135deg, var(--color-accent) 0%, hsl(38, 65%, 43%) 100%); box-shadow: 0 4px 15px rgba(212, 142, 40, 0.2);" onclick="if(window.vibratePhone) window.vibratePhone(10);">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            開啟雲端硬碟
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-<section id="morning" class="chapter" aria-label="每日心靈晨光">
-    <div class="container" data-enter>
-    <div class="soka-instagram-card-wrap">
-                <!-- A. 每月晨光幸福抽籤互動盒 (3D 三卡隨機抽籤) -->
-                <div class="soka-draw-box" id="soka-draw-box">
-                    <h2 class="draw-box-title">每日心靈晨光</h2>
-                    <p class="draw-box-subtitle">想著今天想克服的挑戰，選一張給自己的字卡。</p>
-
-                    <div class="draw-cards-container" id="draw-cards-container">
-                        <!-- 卡片 1 -->
-                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第1張卡" onclick="drawCard(0, this)">
-                            <div class="draw-card-inner">
-                                <div class="draw-card-back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                        <!-- 卡片 2 -->
-                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第2張卡" onclick="drawCard(1, this)">
-                            <div class="draw-card-inner">
-                                <div class="draw-card-back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                        <!-- 卡片 3 -->
-                        <div class="draw-card" role="button" tabindex="0" aria-label="抽第3張卡" onclick="drawCard(2, this)">
-                            <div class="draw-card-inner">
-                                <div class="draw-card-back" aria-hidden="true"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 官方 IG 貼文風格 1:1 精美金句字卡本體 (抽籤成功後顯示) -->
-                <div class="soka-instagram-card" id="soka-quote-card" aria-live="polite" style="display: none; opacity: 0; transform: scale(0.95); transition: all 0.5s ease;">
-                    <!-- 三色旗光環線條裝飾 -->
-                    <div class="tricolor-ring"></div>
-                    <div class="card-inner">
-                        <div class="card-header">
-                            <div class="soka-brand">
-                                <div class="soka-brand-icon">SGI</div>
-                                <div class="soka-brand-text">
-                                    <span class="soka-brand-name">創價心靈晨光</span>
-                                    <span class="soka-brand-handle">@sokapress 風格</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="quote-symbol quote-open">“</div>
-                            <p class="quote-text" id="soka-quote-text">人間革命的溫暖光芒，是驅散黑暗、照亮社區的最強大力量。當我們主動關懷一人，和平的漣漪就從這裡開始擴散。</p>
-                            <div class="quote-symbol quote-close">”</div>
-                        </div>
-                        <div class="card-footer">
-                            <div class="quote-author-wrap">
-                                <span class="quote-author" id="soka-quote-author">— 池田大作</span>
-                                <span class="quote-source" id="soka-quote-source">《新·人間革命》</span>
-                            </div>
-                            <div class="soka-footer-logo">TAICHUNG SOUTH</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 字卡外部控制按鈕（不包含在字卡內，確保下載的圖片純淨無雜質） -->
-                <div class="soka-card-actions" id="soka-card-actions" style="display: none; opacity: 0; transition: all 0.5s ease;">
-                    <button class="btn-soka-action btn-soka-save" id="btn-save-quote" onclick="downloadQuoteCard()">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> 儲存今日字卡
-                    </button>
-                    <button class="btn-soka-action btn-soka-change" id="btn-next-quote" onclick="resetDrawBox()">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg> 再抽一次
-                    </button>
-                </div>
-
-                <!-- 下載加載中狀態 -->
-                <div class="soka-download-spinner" id="soka-spinner">
-                    <div class="spinner-icon"></div>
-                    <span>正在生成高畫質字卡...</span>
-                </div>
-            </div>
-        </div>
+  <div id="upcoming" aria-live="polite"><p>正在讀取近期活動…</p></div>
 </section>
 </main>
-<footer>
-        <div class="container footer-grid">
-            <div class="footer-col footer-about">
-                <div class="logo">
-                    <span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span>
-                    <span class="logo-title" style="color: white;">台中南區資訊網</span>
-                </div>
-                <p>使用網站遇到問題，或有想新增的功能，請聯繫育侃。</p>
-            </div>
-            
-            <div class="footer-col">
-                <h4>快速連結</h4>
-                <ul class="footer-links">
-                    <li class="footer-link"><a href="#calendar">動態行事曆</a></li>
-                    <li class="footer-link"><a href="#about">南區傳達事項</a></li>
-                    <li class="footer-link"><a href="#study">相關資料下載</a></li>
-                    <li class="footer-link"><a href="#sokaban-duty">創價班執勤表</a></li>
-                    <li class="footer-link"><a href="#meeting-members">座談會人員表</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-col">
-                <h4>聯絡資訊與官方據點</h4>
-                <ul class="footer-contact-list">
-                    <li class="footer-contact-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        <span>臺中市霧峰區四德里中投西路二段76號</span>
-                    </li>
-                    <li class="footer-contact-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <a href="tel:0423391600">04-23391600</a>
-                    </li>
-                    <li class="footer-contact-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
-                        <span><a href="https://www.twsgi.org.tw" target="_blank" style="color: var(--color-primary-light); text-decoration: underline;">台灣創價學會 官方網站</a></span>
-                    </li>
-                </ul>
-            </div>
+<footer class="site-end">
+  <div class="container">
+    <span class="copyright">© <span id="footer-year">2026</span> 台灣創價學會<span class="foot-area"> 台中南區</span></span>
+    <div class="end-links">
+      <details class="contact">
+        <summary>聯絡資訊</summary>
+        <div>
+          <a href="tel:0423391600">04-23391600</a>
+          <p>臺中市霧峰區四德里中投西路二段76號</p>
+          <p>使用網站遇到問題，或有想新增的功能，請聯繫育侃。</p>
         </div>
-        
-        <div class="container footer-bottom">
-            <div>
-                &copy; <span id="footer-year">2026</span> 台灣創價學會 台中南區資訊網. 版權所有.
-            </div>
-            <button class="back-to-top-btn" onclick="window.scrollTo({top: 0});" aria-label="回到最頂部">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-        </div>
-    </footer>
-
-    <!-- 9. 互動彈窗 (Modals) -->
-    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
-        <div class="modal-container" onclick="event.stopPropagation()">
-            <div class="modal-drag-handle"></div>
-            <button class="modal-close-btn" onclick="closeModal()" aria-label="關閉彈窗">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <div id="modal-content-area">
-                <!-- JavaScript 動態填入內容 -->
-            </div>
-        </div>
+      </details>
+      <a href="https://www.twsgi.org.tw" target="_blank" rel="noopener noreferrer">學會官網<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </div>
-
-
-
-    <!-- 手機專用底部快捷導覽列 (Mobile Tab Bar Navigation) -->
-    <nav class="mobile-bottom-nav" aria-label="手機快捷導覽"><a class="mobile-bottom-nav-item" href="#calendar"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>行事曆</span></a>
-<a class="mobile-bottom-nav-item" href="#about"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h4l13-6v16L7 14H3zM7 10v4m2 1 1 5H6l-1-6"/></svg><span>傳達事項</span></a>
-<a class="mobile-bottom-nav-item" href="#meeting-members"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/></svg><span>座談會</span></a>
-<a class="mobile-bottom-nav-item" href="#sokaban-duty"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>創價班</span></a>
-<a class="mobile-bottom-nav-item" href="#study"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>下載</span></a>
+  </div>
+</footer>
+<nav class="mobile-bottom-nav" aria-label="手機快捷導覽"><a class="mobile-bottom-nav-item" href="calendar.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>行事曆</span></a>
+<a class="mobile-bottom-nav-item" href="news.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h4l13-6v16L7 14H3zM7 10v4m2 1 1 5H6l-1-6"/></svg><span>傳達事項</span></a>
+<a class="mobile-bottom-nav-item" href="meetings.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/></svg><span>座談會</span></a>
+<a class="mobile-bottom-nav-item" href="duty.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>創價班</span></a>
+<a class="mobile-bottom-nav-item" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>下載</span></a>
 </nav>
-
-    <!-- H. 手機端專用：字卡長按儲存彈窗 (Mobile Quote Save Modal) -->
-    <div class="soka-mobile-save-modal" id="soka-mobile-save-modal">
-        <div class="mobile-save-container">
-            <div class="mobile-save-header">
-                <span class="mobile-save-title">儲存心靈晨光字卡</span>
-                <button class="mobile-save-close-btn" aria-label="關閉" onclick="closeMobileSaveModal()">×</button>
-            </div>
-            <div class="mobile-save-body">
-                <p class="mobile-save-hint"><b>長按下方圖片</b>，並選擇「<b>加入照片</b>」或「<b>儲存影像</b>」即可存入手機相簿喔！</p>
-                <div class="mobile-save-image-wrap">
-                    <img id="mobile-save-img" alt="SGI 晨光心靈字卡">
-                </div>
-            </div>
-            <div class="mobile-save-footer">
-                <button class="btn-soka-action btn-soka-close-modal" onclick="closeMobileSaveModal()">
-                    關閉視窗
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 引入自訂 JavaScript -->
-    <script src="script.js?v=20261214"></script>
-    <script src="south.js?v=20261214-banner2"></script>
-    <script src="banner.js?v=20261214-2" defer></script>
-    <!-- 限期問卷公告：每次進站顯示，台灣時間 2026/11/4 23:59 結束。 -->
-    <dialog id="survey-popup" aria-label="2026座談會問卷募集">
-        <a class="survey-popup-link" href="https://forms.gle/bq1KNi2uKiBnRnkJ7" target="_blank" rel="noopener noreferrer" aria-label="填寫2026座談會問卷（另開分頁）">
-            <img class="survey-popup-image" src="survey-2026.png" width="673" height="628" alt="2026座談會問卷募集，點選圖片填寫問卷">
-            <span class="survey-popup-cta">點我填寫</span>
-        </a>
-        <button class="survey-popup-close" type="button" aria-label="關閉問卷公告" autofocus>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18"/>
-            </svg>
-        </button>
-    </dialog>
-    <script src="survey-popup.js?v=20261020" defer></script>
-    <!-- 2026男子部教學考試金榜題名：台灣時間2026/12/6中午12:00停止顯示。 -->
-    <dialog id="exam-celebration" aria-label="狂賀2026台中南區男子部教學考試金榜題名">
-        <div class="exam-celebration-art">
-            <img src="exam-celebration-2026.png" width="1374" height="1145" alt="狂賀，2026台中南區男子部教學考試金榜題名。教學部員考試：洪澤森、楊淵百。三級部員考試：余秉儒、林信安、陳宣佑、鄭敬弘。">
-            <button class="exam-celebration-close exam-celebration-close-top" type="button" aria-label="關閉金榜題名公告" autofocus></button>
-            <button class="exam-celebration-close exam-celebration-close-bottom" type="button" aria-label="關閉"></button>
-        </div>
-    </dialog>
-    <script src="exam-celebration.js?v=20261201-expiry" defer></script>
+  <script src="script.js?v=20261214-pages1"></script>
+  <script src="south.js?v=20261214-pages1"></script>
+  <script src="banner.js?v=20261214-2" defer></script>
 </body>
 </html>

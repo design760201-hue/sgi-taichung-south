@@ -1,0 +1,162 @@
+/* 共用導覽與內頁 */
+body[data-page]{min-height:100svh;display:flex;flex-direction:column}
+body[data-page] main{flex:1 0 auto;min-width:0}
+#main-header{box-shadow:0 1px 0 #11365b12}
+.nav-link[aria-current],.mobile-bottom-nav-item[aria-current]{font-weight:700;color:var(--blue)}
+.nav-link[aria-current]:after{width:100%;background:var(--gold)}
+.mobile-bottom-nav-item[aria-current]:before{content:"";position:absolute;top:0;width:28px;height:3px;background:var(--gold)}
+.nav-menu .nav-link[aria-current]{color:var(--blue)}
+.back-home,.calendar-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;font-weight:600;color:var(--link)}
+.back-home{color:var(--muted);margin-bottom:12px;font-size:15px}
+.back-home svg{transform:rotate(180deg);width:18px}
+main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16px,2vw,30px)}
+#calendar h1,#about h1,.resource h1,#meeting-title{font-size:clamp(28px,2.65vw,42px);line-height:1.32;letter-spacing:.04em;font-weight:800}
+#calendar .agenda-top h2{font-size:clamp(18px,1.55vw,23px);letter-spacing:.02em}
+#calendar .agenda-top{min-height:46px}
+#calendar #upcoming details{scroll-margin-top:55px}
+#calendar .agenda{margin-top:26px}
+#calendar #day-list{min-width:0}
+#calendar #upcoming p{white-space:pre-line}
+#calendar:has(.agenda[hidden]) .full-range{display:block}
+#calendar .event-card{box-shadow:none}
+#calendar .full-range{color:var(--muted);font-variant-numeric:tabular-nums}
+#calendar-toggle.active svg{transform:rotate(180deg)}
+#calendar .date-board button[data-event]:not(:disabled){font-weight:700}
+[data-page="news"],[data-page="morning"]{background:var(--haze)}
+[data-page="morning"] main{background:#ebf4f8}
+#about .bulletin{display:block}
+#about .bulletin .period{margin:8px 0 0}
+#announcement-panel.active{margin-top:24px!important}
+#members-table-wrapper.active{margin-top:24px!important}
+#meeting-members .meeting-picture{height:clamp(226px,21vw,350px);min-height:0}
+#meeting-members .meeting-picture .back-home{color:#244669}
+#meeting-members .conversation-art{object-position:50% 54%}
+#meeting-members .meeting-copy p{margin:10px 0 12px}
+.resource .row-title{padding:0 0 26px;gap:20px}
+#study-panel.active{padding:clamp(22px,3vw,46px)!important}
+#sokaban-table-wrapper .sokaban-action-bar{padding-top:0}
+#morning .draw-box-title{font-size:clamp(30px,2.7vw,44px)}
+#morning .soka-draw-box{padding:8px 0 28px}
+#morning .soka-instagram-card-wrap{margin-top:0}
+
+/* 首頁只留下三筆近期活動。 */
+.latest.container{display:grid;grid-template-columns:19% minmax(0,1fr);align-items:center;padding:clamp(34px,3.6vw,70px) 0}
+.latest-heading h2{font-size:clamp(26px,2.25vw,38px);font-weight:800;letter-spacing:.045em;line-height:1.38}
+.calendar-link{font-size:16px;gap:10px;margin-top:8px}
+.calendar-link svg{transition:transform .25s var(--ease)}
+.latest #upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;row-gap:12px}
+.latest #upcoming>p{grid-column:1/-1;margin:0 0 0 2vw;align-self:center;min-height:42px;padding:0}
+.latest #upcoming>button{margin-left:2vw;border:0;background:transparent;text-align:left}
+.latest .next-event{display:block;min-width:0;border-left:1px solid var(--rule);padding:0 clamp(16px,2.5vw,42px)}
+.latest .next-event:last-child{padding-right:0}
+.latest .next-event .event-text{min-width:0}
+.latest #upcoming time{display:flex;align-items:baseline;gap:10px;font-size:clamp(23px,1.9vw,31px);line-height:1.15;color:var(--link);letter-spacing:0}
+.latest #upcoming time small{font-size:14px;color:var(--muted);line-height:1.35}
+.latest #upcoming b{margin:10px 0 4px;font-size:clamp(17px,1.35vw,22px);line-height:1.45;transition:color .2s}
+.latest .event-basics{font-size:14px;gap:4px 15px;margin-top:6px}
+.latest .event-basics span{gap:5px}
+.latest .event-basics svg{width:16px;height:16px}
+@media(hover:hover){
+  .latest .next-event:hover b,.calendar-link:hover,.back-home:hover{color:#1c72a3}
+  .calendar-link:hover svg{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .latest .next-event{animation:appear .5s var(--ease) backwards}
+  .latest .next-event:nth-child(2){animation-delay:.06s}
+  .latest .next-event:nth-child(3){animation-delay:.12s}
+}
+
+/* 頁尾保留聯絡方式，不重複列出導覽項目。 */
+.site-end{padding:0;border:0;background:#102f50;color:#eef6ff;position:relative;font-size:14px}
+.site-end .container,.end-links,.end-links>a,.contact summary{display:flex;align-items:center}
+.site-end .container{justify-content:space-between;min-height:72px;gap:12px}
+.end-links{gap:26px;line-height:1.25}
+.end-links>a,.contact summary{cursor:pointer;min-height:44px;gap:6px;list-style:none;white-space:nowrap}
+.end-links>a svg{height:16px;width:16px;transform:rotate(-45deg)}
+.contact summary::-webkit-details-marker{display:none}
+.contact summary:after{content:"";border:solid currentColor;border-width:1.5px 1.5px 0 0;width:6px;height:6px;transform:translateY(1px) rotate(-45deg);margin-left:3px}
+.contact[open] summary:after{transform:translateY(-2px) rotate(135deg)}
+.contact div{position:absolute;z-index:4;bottom:calc(100% - 4px);right:max(5%,calc(50% - 620px));width:min(340px,90%);color:var(--blue);background:#fff;border:1px solid var(--rule);box-shadow:0 12px 30px #092e491f;border-radius:14px;padding:20px;line-height:1.6}
+.contact p{margin-top:8px}
+.contact a{font-weight:700;color:var(--link);font-size:18px}
+@media(max-width:1080px){
+  .latest.container{display:block;padding-block:28px 34px}
+  .latest-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .latest .calendar-link{margin-top:0}
+  .latest .next-event:first-child{padding-left:0;border:0}
+  .latest #upcoming time{font-size:24px}
+}
+@media(max-width:768px){
+  .mobile-bottom-nav .mobile-bottom-nav-item[aria-current]{color:var(--blue)}
+  .back-home{margin-bottom:4px;min-height:40px}
+  main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:8px}
+  #calendar h1,#about h1,.resource h1,#meeting-title{font-size:clamp(23px,6.7vw,29px)}
+  #calendar .agenda{margin-top:14px;gap:14px}
+  #calendar .agenda-top{min-height:40px}
+  #calendar #upcoming summary{padding:15px 0}
+  #calendar .full-range{font-size:14px}
+  #calendar-toggle{padding-inline:2px;font-size:14px}
+  #calendar .chapter-cap{gap:6px}
+  #about .bulletin .period{font-size:15px}
+  #announcement-panel.active{margin-top:18px!important}
+  .resource .row-title{display:block;padding:0 0 20px}
+  #members-table-wrapper.active{margin-top:16px!important}
+  #study-panel.active{padding:20px 14px!important}
+  .latest.container{padding:22px 0 20px}
+  .latest .latest-heading{margin:0 0 4px}
+  .latest-heading h2{font-size:24px}
+  .latest .calendar-link{font-size:15px;gap:6px}
+  .latest #upcoming{display:block}
+  .latest #upcoming .next-event{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;align-items:center;gap:16px;padding:16px 0;border:0}
+  .latest #upcoming .next-event+.next-event{border-top:1px solid var(--rule)}
+  .latest #upcoming .next-event:after{content:"";width:9px;height:9px;border:solid #456783;border-width:1.7px 1.7px 0 0;transform:rotate(45deg)}
+  .latest #upcoming time{display:block;font-size:20px;color:var(--blue)}
+  .latest #upcoming time small{margin-top:4px;font-size:13px}
+  .latest #upcoming b{margin:0;font-size:16px}
+  .latest #upcoming .event-basics{margin-top:3px;font-size:13px;gap:3px 10px}
+  .latest .event-basics svg{width:15px;height:15px}
+  .site-end{font-size:13px}
+  .site-end .container{min-height:62px;gap:8px}
+  .end-links{gap:14px}
+  .copyright{white-space:nowrap;line-height:1.5}
+  #morning .soka-draw-box{padding:8px 0!important}
+}
+@media(max-width:680px){
+  #meeting-members .meeting-picture{height:auto;display:block;text-align:left}
+  #meeting-members .meeting-picture .container{padding-top:8px;text-align:left}
+  #meeting-members .conversation-art{position:absolute;inset:0;z-index:-1;object-position:75% 53%;mask-image:linear-gradient(90deg,transparent 15%,#0002 38%,#000 68%);height:100%}
+  #meeting-members .meeting-picture{padding-bottom:15px}
+  #meeting-members .meeting-copy p{font-size:14px;max-width:12em;margin:6px 0}
+  #meeting-members .meeting-copy h1,#meeting-members .meeting-copy p{text-shadow:0 1px 3px #ffeacd}
+}
+@media(max-width:434px){
+  .site-end .container{padding:8px 0}
+  .foot-area{display:none}
+}
+@media(max-width:360px){
+  .end-links{gap:10px}
+  .site-end{font-size:12px}
+  .latest #upcoming .next-event{gap:11px;grid-template-columns:52px minmax(0,1fr) 10px}
+  .latest #upcoming .event-basics{gap:2px 8px}
+  #calendar-toggle svg{display:none}
+}
+
+#announcement-panel .announcement-tab-btn:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+#announcement-panel .announcement-tab-btn.active:after{background:var(--gold)}
+#announcement-panel .tabs-scroll-hint{display:none}
+#announcement-panel .announcements-tabs-container{margin-bottom:22px}
+#morning .soka-instagram-card-wrap{min-height:calc(100svh - var(--bar) - 250px)}
+#morning .soka-draw-box{max-width:100%}
+@media(max-width:768px){
+  #announcement-panel.active{padding-top:8px!important}
+  #announcement-panel .announcements-tabs{min-width:0;width:100%;gap:0}
+  #announcement-panel .announcement-tab-btn{flex:1 1 0;justify-content:center;font-size:clamp(13px,3.75vw,16px);white-space:nowrap;padding:8px 0}
+  #announcement-panel .announcement-tab-btn svg{display:none}
+  #morning .soka-instagram-card-wrap{min-height:calc(100svh - 320px)}
+  #morning .draw-card{width:min(26.4vw,148px)!important}
+}
+@media(max-width:350px){
+  .site-end .container{gap:2px}
+  .site-end .end-links{gap:10px}
+  .end-links>a svg{display:none}
+}

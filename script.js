@@ -61,25 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. 異步載入並同步 Google Calendar 行事曆事件
-    fetchGoogleCalendarEvents();
-
-    // 6. 註冊手機底部抽屜 (Bottom Sheet) 的向下滑動關閉手勢 (Swipe-down to Close)
-    initializeBottomSheetGestures();
-
-    // 7. 初始化 Soka Press 金句字卡系統與 Hero 區塊名言隨機化
-    initializeSokaQuoteCard();
-    initializeHeroQuotes();
-
-    // 8. 初始化當月座談會人員表多支部系統
-    initializeMeetingMembers();
-    initializeAnnouncements();
+    // 首頁和行事曆共用近期活動。其他頁面只載入自己需要的內容。
+    if (document.getElementById('upcoming')) fetchGoogleCalendarEvents();
+    if (document.getElementById('members-table-body')) initializeMeetingMembers();
+    if (document.getElementById('announcements-content')) initializeAnnouncements();
+    if (document.getElementById('soka-draw-box')) initializeSokaQuoteCard();
+    if (document.getElementById('hero-title')) initializeHeroQuotes();
+    if (document.getElementById('modal-overlay')) {
+        initializeBottomSheetGestures();
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+    }
     
     // 10. 智慧提醒公告彈窗自動排程顯示 (5/29 自動啟用，過 8/2 23:59:59 全自動下架)
     const noticeStartDate = new Date('2026/05/29 00:00:00');
     const noticeEndDate = new Date('2026/08/02 23:59:59');
     const now = new Date();
-    if (now >= noticeStartDate && now <= noticeEndDate) {
+    if (document.getElementById('soka-notice-modal') && now >= noticeStartDate && now <= noticeEndDate) {
         const closedDate = localStorage.getItem('soka-notice-closed-date');
         const todayStr = now.toDateString();
         
@@ -400,6 +399,8 @@ async function fetchGoogleCalendarEvents() {
             }
             const { category, tag } = detectCategory(item.summary, item.description);
             return {
+                eventId: item.id || '',
+                dateISO: new Date(startDate.getTime() + 8 * 3600000).toISOString().slice(0, 10),
                 dateKey: [parts.month, parts.day].join("-"),
                 day: parts.day,
                 month: `${parts.month} 月`,
@@ -534,15 +535,6 @@ window.closeModal = function() {
         document.body.style.overflow = ''; // 解鎖背景捲動
     }
 };
-
-// 監聽 ESC 鍵關閉彈窗
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeModal();
-    }
-});
-
-
 
 // ==========================================================================
 // G. Soka Press 每日心靈晨光金句字卡系統 (IG 1:1 字卡一鍵儲存與隨機切換)
@@ -1685,6 +1677,7 @@ let latestBranchRequest=0;
 async function loadBranchData(branchName) {
     const request = ++latestBranchRequest;
     const loadingOverlay = document.getElementById('table-loading-overlay');
+    const syncStatusText = document.getElementById('sync-status-text');
     
     if (!MEMBERS_SPREADSHEET_ID) {
         currentBranchData = BRANCH_MEMBERS_MOCK[branchName] || [];
@@ -1698,7 +1691,7 @@ async function loadBranchData(branchName) {
     try {
         const data = await fetchGoogleSheetsMembers(MEMBERS_SPREADSHEET_ID, branchName);
         if (request !== latestBranchRequest) return;
-        document.getElementById('sync-status-text').textContent = '查看雲端座談會安排表';
+        if (syncStatusText) syncStatusText.textContent = '查看雲端座談會安排表';
         currentBranchData = data;
         
         if (loadingOverlay) loadingOverlay.style.display = 'none';
@@ -1707,7 +1700,7 @@ async function loadBranchData(branchName) {
         applyMembersFilters();
     } catch (error) {
         if (request !== latestBranchRequest) return;
-        document.getElementById('sync-status-text').textContent = '目前顯示備份，請開啟原表確認';
+        if (syncStatusText) syncStatusText.textContent = '目前顯示備份，請開啟原表確認';
         console.error('抓取 Google Sheets 數據出錯，降級使用本地預設數據:', error);
         
         if (loadingOverlay) loadingOverlay.style.display = 'none';
@@ -2405,6 +2398,10 @@ function initializeAnnouncements() {
     if (tabs.length === 0) return;
     
     // 動態同步 HTML 標題與 JSON 數據庫
+    const period = document.querySelector('#about .period');
+    if (period) period.textContent = SOUTH_DISTRICT_ANNOUNCEMENTS.month;
+    const panel = document.getElementById('announcement-panel');
+    if (panel && !document.getElementById('announcements-toggle')) panel.classList.add('active');
     const titleEl = document.querySelector('.announcements-title');
     if (titleEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
         titleEl.textContent = SOUTH_DISTRICT_ANNOUNCEMENTS.month;

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>座談會人員表 | 台灣創價學會 台中南區</title>
+  <meta name="description" content="依支部、地區及組別查詢座談會時間、分工與地點。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png?v=9.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9.0">
+  <link rel="manifest" href="manifest.json?v=9.0">
+  <link rel="stylesheet" href="style.css?v=20261201-calendar-stable3">
+  <link rel="stylesheet" href="south.css?v=20261214-pages1">
+  <link rel="stylesheet" href="pages.css?v=20261214-pages1">
+
+</head>
+<body data-page="meetings">
+<header id="main-header">
+  <div class="container header-container">
+    <a class="brand-home" href="index.html" aria-label="創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
+    <nav aria-label="主要導覽"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html" aria-current="page">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+</ul></nav>
+    <a class="sun-link" href="morning.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg>晨光抽卡</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="主選單" aria-controls="mobile-dropdown-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="mobile-dropdown-menu" id="mobile-dropdown-menu">
+      <ul class="mobile-dropdown-list"><li><a href="index.html">首頁</a></li><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+<li><a class="nav-link" href="news.html">南區傳達事項</a></li>
+<li><a class="nav-link" href="meetings.html" aria-current="page">座談會人員表</a></li>
+<li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
+<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+<li><a href="morning.html">晨光抽卡</a></li></ul>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main>
+<section id="meeting-members" aria-labelledby="meeting-title">
+    <div class="meeting-picture">
+      <img class="conversation-art" width="2098" height="749" fetchpriority="high" src="south-discussion.webp" alt="夥伴們圍坐桌旁，聆聽分享">
+      <div class="container">
+    <a class="back-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>回首頁</a>
+        <div class="meeting-copy" data-enter>
+          <h1 id="meeting-title">座談會人員表</h1>
+          <p>查詢各組時間、分工與地點</p>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+    <div class="members-table-wrapper active" id="members-table-wrapper" aria-labelledby="meeting-title">
+                <!-- 支部切換 Tabs (第一層) -->
+                <div class="branch-tabs-container">
+                <div class="branch-tabs" id="branch-tabs">
+                    <button class="branch-tab active" onclick="switchBranch('勤益支部')">勤益支部</button>
+                    <button class="branch-tab" onclick="switchBranch('東平支部')">東平支部</button>
+                    <button class="branch-tab" onclick="switchBranch('新里支部')">新里支部</button>
+                    <button class="branch-tab" onclick="switchBranch('益民支部')">益民支部</button>
+                    <button class="branch-tab" onclick="switchBranch('日峰支部')">日峰支部</button>
+                    <button class="branch-tab" onclick="switchBranch('高工支部')">高工支部</button>
+                    <button class="branch-tab" onclick="switchBranch('復興支部')">復興支部</button>
+                </div>
+            </div>
+
+            <!-- 控制面板：二級篩選、搜尋框與同步狀態 (第二層) -->
+            <div class="members-control-panel">
+                <!-- 地區二級篩選頁籤 -->
+                <div class="district-filters" id="district-filters">
+                    <button class="district-filter active" onclick="filterByDistrict('全部')">全部地區</button>
+                    <!-- JavaScript 會動態根據當前支部填入該支部下屬的地區 -->
+                </div>
+
+                <!-- 搜尋框 -->
+                <div class="member-search-wrap">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="member-search" aria-label="搜尋姓名、組別或日期" class="member-search-input" placeholder="搜尋姓名、組別、日期..." oninput="handleMemberSearch()">
+                    <button class="search-clear-btn" id="search-clear-btn" onclick="clearMemberSearch()" aria-label="清除搜尋">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <!-- 同步狀態列 -->
+                <div class="sync-status-bar" id="sync-status-bar" onclick="handleSyncStatusClick()">
+                    <span class="status-indicator-dot green" id="sync-dot-green"></span>
+                    <span class="status-indicator-dot brown" id="sync-dot-brown" style="display: none;"></span>
+                    <span class="status-text" id="sync-status-text">正在讀取座談會安排表…</span>
+                </div>
+            </div>
+
+            <!-- 表格顯示區塊與 Loading 載入遮罩 (第三層) -->
+            <div class="table-outer-wrapper">
+                <!-- 手指左右滑動提示 -->
+                <div class="table-scroll-hint" id="table-scroll-hint">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <span>向左滑動查看完整表格</span>
+                </div>
+
+                <div class="table-container">
+                    <!-- Loading 載入遮罩 -->
+                    <div class="table-loading-overlay" id="table-loading-overlay">
+                        <div class="loading-spinner"></div>
+                        <span class="loading-text">正在同步雲端數據...</span>
+                    </div>
+
+                    <table class="members-table" id="members-table">
+                        <thead>
+                            <tr>
+                                <th>地區</th>
+                                <th>組別</th>
+                                <th>日期</th>
+                                <th>司儀</th>
+                                <th>御書(區安排)</th>
+                                <th>感謝專題/青年部</th>
+                                <th>投入幹部</th>
+                                <th>紀錄人員</th>
+                                <th>總結幹部</th>
+                                <th>座談會地點</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-table-body">
+                            <!-- 由 JavaScript 動態生成渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 搜尋無結果提示 -->
+                <div class="no-results-message" id="no-results-message" style="display: none;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <h4>未找到相符的人員或組別</h4>
+                    <p>請嘗試輸入其他姓名、組別或日期關鍵字。</p>
+                </div>
+            </div>
+            </div> <!-- 閉合 members-table-wrapper -->
+        </div>
+</section>
+</main>
+<footer class="site-end">
+  <div class="container">
+    <span class="copyright">© <span id="footer-year">2026</span> 台灣創價學會<span class="foot-area"> 台中南區</span></span>
+    <div class="end-links">
+      <details class="contact">
+        <summary>聯絡資訊</summary>
+        <div>
+          <a href="tel:0423391600">04-23391600</a>
+          <p>臺中市霧峰區四德里中投西路二段76號</p>
+          <p>使用網站遇到問題，或有想新增的功能，請聯繫育侃。</p>
+        </div>
+      </details>
+      <a href="https://www.twsgi.org.tw" target="_blank" rel="noopener noreferrer">學會官網<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-bottom-nav" aria-label="手機快捷導覽"><a class="mobile-bottom-nav-item" href="calendar.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>行事曆</span></a>
+<a class="mobile-bottom-nav-item" href="news.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h4l13-6v16L7 14H3zM7 10v4m2 1 1 5H6l-1-6"/></svg><span>傳達事項</span></a>
+<a class="mobile-bottom-nav-item" href="meetings.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/></svg><span>座談會</span></a>
+<a class="mobile-bottom-nav-item" href="duty.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>創價班</span></a>
+<a class="mobile-bottom-nav-item" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>下載</span></a>
+</nav>
+  <script src="script.js?v=20261214-pages1"></script>
+  <script src="south.js?v=20261214-pages1"></script>
+</body>
+</html>
