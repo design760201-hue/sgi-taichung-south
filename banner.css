@@ -1,0 +1,45 @@
+/* 同高的橫幅讓行事曆在換圖時留在原位。 */
+#hero {
+  height: auto;
+  aspect-ratio: 2053 / 766;
+  min-height: 0;
+}
+#hero[aria-roledescription]:focus-visible { outline:3px solid #1674ad; outline-offset:-3px }
+#hero[aria-roledescription] {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.banner-track, .banner-slide { position:absolute; inset:0 }
+.banner-slide { isolation:isolate; overflow:hidden }
+.banner-slide[aria-hidden="true"] { visibility:hidden; pointer-events:none }
+.banner-slide[data-moving] { visibility:visible }
+.banner-track img { -webkit-user-drag:none; pointer-events:none }
+.banner-track .explore { position:relative; z-index:1 }
+.friendship { background:#43abe0 }
+.friendship img { width:100%; height:100% }
+/* 會徽與六字標準字由原圖呈現，視窗對應原稿的 (3888,38) 至 (4618,170)。 */
+.friendship-brand {
+  position:absolute;
+  left:83.85%; top:11.25%; width:25.7%; aspect-ratio:730/132;
+  transform:translate(-50%,-50%);
+  background: url('home-banner.jpg') no-repeat 97.0544% 4.8906% / 648.7671% 688.6364%;
+  background-color:#f4fcff;
+  background-blend-mode:multiply;
+  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);
+  mask-composite:intersect;
+}
+@media (hover:hover) {
+  #hero[aria-roledescription] .banner-track{cursor:grab}
+  #hero[aria-roledescription] .banner-track.dragging{cursor:grabbing}
+}
+@media(min-width:681px) and (max-width:860px) {
+  #hero .hero-message{padding-top:3vw}
+  #south-title{font-size:5vw}
+  #hero .hero-wording p{margin-top:6px}
+  #hero .explore{margin-top:6px}
+}
+@media(max-width:680px) {
+  #hero{aspect-ratio:6/5}
+  .friendship-brand{left:49.55%;top:13.7%;width:39.5%;background-color:#f2fbff}
+}

@@ -61,57 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. 頂部導覽列捲動樣式切換 (Scroll Header effect)
-    const header = document.getElementById('main-header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-        updateActiveNavLink();
-    });
-
-    // 3. 滾動自動高亮導覽選單 (Scroll spy - 桌面與手機雙端雙向同步)
-    const spySections = document.querySelectorAll('section, header');
-    const desktopNavLinks = document.querySelectorAll('.nav-link');
-    const mobileBottomNavItems = document.querySelectorAll('.mobile-bottom-nav-item');
-
-    function updateActiveNavLink() {
-        let scrollPosition = window.scrollY + 140; // 滾動偏移值
-
-        spySections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            let sectionId = section.getAttribute('id');
-            
-            // 處理首頁 Header 的對應
-            if (!sectionId && section.tagName === 'HEADER') {
-                sectionId = 'hero';
-            }
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                // 桌面版頂部高亮
-                desktopNavLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-                
-                // 手機版底部導覽高亮
-                mobileBottomNavItems.forEach(item => {
-                    item.classList.remove('active');
-                    if (item.getAttribute('href') === `#${sectionId}`) {
-                        item.classList.add('active');
-                    }
-                });
-            }
-        });
-    }
-
-
-
     // 5. 異步載入並同步 Google Calendar 行事曆事件
     fetchGoogleCalendarEvents();
 
@@ -126,9 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeMeetingMembers();
     initializeAnnouncements();
     
-    // 9. 啟動導覽跳轉自動展開雙向聯動
-    initializeNavigationSync();
-
     // 10. 智慧提醒公告彈窗自動排程顯示 (5/29 自動啟用，過 8/2 23:59:59 全自動下架)
     const noticeStartDate = new Date('2026/05/29 00:00:00');
     const noticeEndDate = new Date('2026/08/02 23:59:59');
@@ -303,6 +249,7 @@ function renderCalendarEvents(events) {
     calendarView.loaded = true;
     initializeCalendarFilters();
     renderCalendarPage();
+    document.dispatchEvent(new Event('south:calendar'));
 }
 
 function renderCalendarPage() {
@@ -395,13 +342,14 @@ function showCalendarLoadError() {
     calendarView.error = true;
     calendarView.loaded = true;
     renderCalendarPage();
+    document.dispatchEvent(new Event('south:calendar'));
 }
 
 // 異步串接 Google Calendar API，讀取45天範圍內的全部分頁。
 async function fetchGoogleCalendarEvents() {
     const range = getCalendarDateRange();
     const rangeTag = document.querySelector('#calendar-toggle .toggle-tag');
-    if (rangeTag) rangeTag.textContent = `📅 ${range.label}`;
+    if (rangeTag) rangeTag.textContent = `${range.label}`;
     if (!GOOGLE_API_KEY || !CALENDAR_ID) {
         showCalendarLoadError();
         return;
@@ -452,6 +400,7 @@ async function fetchGoogleCalendarEvents() {
             }
             const { category, tag } = detectCategory(item.summary, item.description);
             return {
+                dateKey: [parts.month, parts.day].join("-"),
                 day: parts.day,
                 month: `${parts.month} 月`,
                 weekday, tag, category,
@@ -1296,39 +1245,20 @@ window.drawCard = function(cardIndex, cardElement) {
     currentQuoteIndex = newIndex;
     renderQuote(currentQuoteIndex);
     
-    // 4. 延遲 1.2 秒（等待 3D 翻轉動畫播放完畢且帶入神祕感），淡出抽籤盒，淡入展示 1:1 精美金句字卡
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => {
-        if (drawBox) {
-            drawBox.style.opacity = '0';
-            drawBox.style.transform = 'scale(0.9)';
-            drawBox.style.transition = 'all 0.4s ease';
-        }
-        
-        setTimeout(() => {
-            if (drawBox) drawBox.style.display = 'none';
-            
-            // 顯現 1:1 展示字卡與控制按鈕，並實作極精緻的縮放淡入
-            if (quoteCard) {
-                quoteCard.style.display = 'block';
-                setTimeout(() => {
-                    quoteCard.style.opacity = '1';
-                    quoteCard.style.transform = 'scale(1)';
-                    quoteCard.style.transition = 'all 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.15)';
-                }, 50);
-            }
-            
-            if (cardActions) {
-                cardActions.style.display = 'flex';
-                setTimeout(() => {
-                    cardActions.style.opacity = '1';
-                    cardActions.style.transition = 'all 0.5s ease';
-                }, 50);
-            }
-        }, 400);
-    }, 1200);
+        drawBox.style.display = 'none';
+        quoteCard.classList.add('revealed');
+        quoteCard.style.display = 'block';
+        quoteCard.style.opacity = '1';
+        quoteCard.style.transform = 'none';
+        cardActions.style.display = 'flex';
+        cardActions.style.opacity = '1';
+        const save = document.getElementById('btn-save-quote');
+        if (save) save.focus({preventScroll:true});
+    }, reduce ? 0 : 590);
 };
 
-// 重新洗牌，再抽一次
 window.resetDrawBox = function() {
     const drawBox = document.getElementById('soka-draw-box');
     const cards = document.querySelectorAll('.draw-card');
@@ -1337,6 +1267,7 @@ window.resetDrawBox = function() {
     
     // 1. 優雅淡出當前的 1:1 大字卡與控制按鈕
     if (quoteCard) {
+        quoteCard.classList.remove('revealed');
         quoteCard.style.opacity = '0';
         quoteCard.style.transform = 'scale(0.95)';
         quoteCard.style.transition = 'all 0.4s ease';
@@ -1366,23 +1297,8 @@ window.resetDrawBox = function() {
             card.className = 'draw-card';
         });
         
-        // 4. 延遲 300ms 播放三張卡牌在空中相互穿梭位置的 Shuffle 重新洗牌動畫
-        setTimeout(() => {
-            if (cards.length === 3) {
-                cards[0].classList.add('shuffling-1');
-                cards[1].classList.add('shuffling-2');
-                cards[2].classList.add('shuffling-3');
-                
-                // 洗牌 800ms 動畫完畢後清除 shuffling 類，讓微懸浮動畫繼續平滑運作
-                setTimeout(() => {
-                    cards[0].classList.remove('shuffling-1');
-                    cards[1].classList.remove('shuffling-2');
-                    cards[2].classList.remove('shuffling-3');
-                }, 800);
-            }
-        }, 300);
-        
-    }, 450);
+        if (cards.length) cards[0].focus({preventScroll:true});
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 330);
 };
 
 // 一鍵儲存/下載字卡功能 (透過 html2canvas 生成 2x Retina 高畫質 PNG)
@@ -1391,6 +1307,10 @@ window.downloadQuoteCard = function() {
     const spinner = document.getElementById('soka-spinner');
     
     if (!card || !spinner) return;
+    if (typeof html2canvas !== 'function') {
+        showToast('字卡工具尚未載入，請稍後再試。');
+        return;
+    }
     
     // 顯示加載動畫
     spinner.classList.add('active');
@@ -1761,7 +1681,9 @@ function handleSyncStatusClick() {
 }
 
 // 4. 動態載入特定支部數據 (雲端 / 本地)
+let latestBranchRequest=0;
 async function loadBranchData(branchName) {
+    const request = ++latestBranchRequest;
     const loadingOverlay = document.getElementById('table-loading-overlay');
     
     if (!MEMBERS_SPREADSHEET_ID) {
@@ -1775,6 +1697,8 @@ async function loadBranchData(branchName) {
     
     try {
         const data = await fetchGoogleSheetsMembers(MEMBERS_SPREADSHEET_ID, branchName);
+        if (request !== latestBranchRequest) return;
+        document.getElementById('sync-status-text').textContent = '查看雲端座談會安排表';
         currentBranchData = data;
         
         if (loadingOverlay) loadingOverlay.style.display = 'none';
@@ -1782,6 +1706,8 @@ async function loadBranchData(branchName) {
         renderDistrictFilters();
         applyMembersFilters();
     } catch (error) {
+        if (request !== latestBranchRequest) return;
+        document.getElementById('sync-status-text').textContent = '目前顯示備份，請開啟原表確認';
         console.error('抓取 Google Sheets 數據出錯，降級使用本地預設數據:', error);
         
         if (loadingOverlay) loadingOverlay.style.display = 'none';
@@ -2486,7 +2412,7 @@ function initializeAnnouncements() {
     const toggleTagEl = document.querySelector('#announcements-toggle .toggle-tag');
     if (toggleTagEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
         const monthPart = SOUTH_DISTRICT_ANNOUNCEMENTS.month.split(' ')[0];
-        toggleTagEl.textContent = `📢 ${monthPart}`;
+        toggleTagEl.textContent = `${monthPart}`;
     }
     const toggleSubEl = document.querySelector('#announcements-toggle .toggle-title-sub');
     if (toggleSubEl && SOUTH_DISTRICT_ANNOUNCEMENTS.month) {
@@ -2707,7 +2633,7 @@ function renderAnnouncements(tabName) {
                     <div class="routine-info">
                         <h4 class="routine-title">${item.title}</h4>
                         <div class="routine-time-location">
-                            <span>📅 ${item.time}</span>
+                            <span>${item.time}</span>
                             <span>📍 ${item.location}</span>
                         </div>
                     </div>
@@ -2909,7 +2835,7 @@ function renderAnnouncements(tabName) {
             
             return `
             <div class="leader-category-accordion ${idx === 0 ? 'active' : ''}">
-                <div class="leader-accordion-header" onclick="toggleLeaderAccordion(this)">
+                <div role="button" tabindex="0" aria-expanded="${idx===0}" class="leader-accordion-header" onclick="toggleLeaderAccordion(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
                     <div style="display:flex; align-items:center; gap:0.8rem;">
                         <span class="leader-accordion-icon">${cat.icon}</span>
                         <h4 class="leader-accordion-title">${cat.name}</h4>
@@ -3010,375 +2936,12 @@ function filterYouthMeetings(keyword) {
         card.innerHTML = `
             <div class="youth-meet-district">${item.district}</div>
             <div class="youth-meet-group">${item.group}</div>
-            <div class="youth-meet-date">📅 ${item.date}</div>
+            <div class="youth-meet-date">${item.date}</div>
             <div class="youth-meet-map">${mapBtnHtml}</div>
         `;
         grid.appendChild(card);
     });
 }
-
-// ==========================================================================
-// 📢 (4) 收折與展開南區傳達事項大面板 (Collapsible system)
-// ==========================================================================
-function toggleAnnouncements() {
-    const container = document.querySelector('.announcements-container');
-    const toggleBtn = document.getElementById('announcements-toggle');
-    const statusText = document.getElementById('toggle-status');
-    
-    if (!container || !toggleBtn || !statusText) return;
-    
-    const isExpanded = container.classList.contains('active');
-    
-    if (isExpanded) {
-        // --- 收起邏輯 ---
-        // 1. 將 maxHeight 從 'none' 臨時改回真實像素高度，以便 transition 能感知到高度變化
-        container.style.maxHeight = container.scrollHeight + 'px';
-        // 2. 強制瀏覽器重繪 (Reflow)
-        container.offsetHeight; 
-        
-        // 3. 開始執行收縮與漸隱動畫
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.transform = 'translateY(-12px)';
-        container.style.paddingTop = '0px';
-        container.style.paddingBottom = '0px';
-        container.style.marginTop = '0px';
-        
-        container.classList.remove('active');
-        toggleBtn.classList.remove('active');
-        statusText.textContent = '點擊展開';
-    } else {
-        // --- 展開邏輯 ---
-        container.classList.add('active');
-        toggleBtn.classList.add('active');
-        statusText.textContent = '點擊收起';
-        
-        // 1. 還原 padding 與 margin 的數值（對齊 CSS 中的樣式，手機端 padding 是 1.5rem，電腦端是 2.5rem）
-        const isMobile = window.innerWidth <= 768;
-        const paddingVal = isMobile ? '1.5rem' : '2.5rem';
-        container.style.paddingTop = paddingVal;
-        container.style.paddingBottom = paddingVal;
-        container.style.marginTop = '0.5rem';
-        container.style.opacity = '1';
-        container.style.transform = 'translateY(0)';
-        
-        // 2. 設定 maxHeight 為真實的 scrollHeight
-        container.style.maxHeight = container.scrollHeight + 'px';
-        
-        // 3. 動態等待 transition 結束後，將 maxHeight 設為 none
-        // 這是極為關鍵的步驟：如果不設為 none，之後當法友點選 Tab 切換或是點擊「展開工作分配與程序指引」時，
-        // 內容的總高度會變長，寫死的高度會導致溢出的內容被截斷！設為 none 則能使其自適應無限高！
-        setTimeout(() => {
-            if (container.classList.contains('active')) {
-                container.style.maxHeight = 'none';
-            }
-        }, 600); // 0.6 秒對齊 transition 時間
-    }
-}
-
-// ==========================================================================
-// 📅 (5) 收折與展開南區動態活動行事曆 (Collapsible Calendar)
-// ==========================================================================
-function toggleCalendar() {
-    const container = document.getElementById('events-grid');
-    const toggleBtn = document.getElementById('calendar-toggle');
-    const statusText = document.getElementById('calendar-status');
-    if (!container || !toggleBtn || !statusText) return;
-    const expanded = !container.classList.contains('active');
-    container.classList.toggle('active', expanded);
-    document.documentElement.classList.toggle('calendar-expanded', expanded);
-    toggleBtn.classList.toggle('active', expanded);
-    toggleBtn.setAttribute('aria-expanded', String(expanded));
-    statusText.textContent = expanded ? '點擊收起' : '點擊展開';
-    renderCalendarPage();
-}
-
-// ==========================================================================
-// 📥 (6) 收折與展開專屬雲端資源共享庫 (Collapsible Downloads)
-// ==========================================================================
-function toggleStudy() {
-    const container = document.querySelector('.study-cloud-hub');
-    const toggleBtn = document.getElementById('study-toggle');
-    const statusText = document.getElementById('study-status');
-    
-    if (!container || !toggleBtn || !statusText) return;
-    
-    const isExpanded = container.classList.contains('active');
-    
-    if (isExpanded) {
-        // --- 收起邏輯 ---
-        container.style.maxHeight = container.scrollHeight + 'px';
-        container.offsetHeight; 
-        
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.transform = 'translateY(-12px)';
-        container.style.paddingTop = '0px';
-        container.style.paddingBottom = '0px';
-        container.style.marginTop = '0px';
-        
-        container.classList.remove('active');
-        toggleBtn.classList.remove('active');
-        statusText.textContent = '點擊展開';
-    } else {
-        // --- 展開邏輯 ---
-        container.classList.add('active');
-        toggleBtn.classList.add('active');
-        statusText.textContent = '點擊收起';
-        
-        // 還原 padding
-        const isMobile = window.innerWidth <= 768;
-        const paddingVal = isMobile ? '1.5rem' : '2.5rem';
-        container.style.paddingTop = paddingVal;
-        container.style.paddingBottom = paddingVal;
-        container.style.marginTop = '1.5rem';
-        container.style.opacity = '1';
-        container.style.transform = 'translateY(0)';
-        
-        container.style.maxHeight = container.scrollHeight + 'px';
-        
-        setTimeout(() => {
-            if (container.classList.contains('active')) {
-                container.style.maxHeight = 'none';
-            }
-        }, 600);
-    }
-}
-
-
-// ==========================================================================
-// 🔗 (7) 導覽跳轉自動展開雙向聯動系統 (Navigation Auto-Expand Sync)
-// ==========================================================================
-function initializeNavigationSync() {
-    // 獲取所有指向頁面內部錨點的連結
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const targetId = link.getAttribute('href');
-            
-            if (targetId === '#calendar') {
-                const container = document.getElementById('events-grid');
-                if (container && !container.classList.contains('active')) {
-                    console.log('💡 偵測到跳轉至行事曆，為法友自動展開摺疊抽屜！');
-                    toggleCalendar();
-                }
-            } else if (targetId === '#about') {
-                const container = document.querySelector('.announcements-container');
-                if (container && !container.classList.contains('active')) {
-                    console.log('💡 偵測到跳轉至傳達事項，為法友自動展開摺疊抽屜！');
-                    toggleAnnouncements();
-                }
-            } else if (targetId === '#study') {
-                const container = document.querySelector('.study-cloud-hub');
-                if (container && !container.classList.contains('active')) {
-                    console.log('💡 偵測到跳轉至資料下載，為法友自動展開摺疊抽屜！');
-                    toggleStudy();
-                }
-            } else if (targetId === '#sokaban-duty') {
-                const container = document.getElementById('sokaban-table-wrapper');
-                if (container && !container.classList.contains('active')) {
-                    console.log('💡 偵測到跳轉至創價班執勤表，為法友自動展開摺疊抽屜！');
-                    toggleSokaban();
-                }
-            } else if (targetId === '#meeting-members') {
-                const container = document.getElementById('members-table-wrapper');
-                if (container && !container.classList.contains('active')) {
-                    console.log('💡 偵測到跳轉至當月座談會人員表，為法友自動展開摺疊抽屜！');
-                    toggleMembers();
-                }
-            }
-        });
-    });
-}
-
-
-// ==========================================================================
-// 🛡️ (8) 收折與展開創價班勤務配置表 (Collapsible Sokaban Duty)
-// ==========================================================================
-function toggleSokaban() {
-    const container = document.getElementById('sokaban-table-wrapper');
-    const toggleBtn = document.getElementById('sokaban-toggle');
-    const statusText = document.getElementById('sokaban-status');
-    
-    if (!container || !toggleBtn || !statusText) return;
-    
-    const isExpanded = container.classList.contains('active');
-    
-    if (isExpanded) {
-        // --- 收起邏輯 ---
-        container.style.maxHeight = container.scrollHeight + 'px';
-        container.offsetHeight; 
-        
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.transform = 'translateY(-12px)';
-        container.style.paddingTop = '0px';
-        container.style.paddingBottom = '0px';
-        container.style.marginTop = '0px';
-        
-        container.classList.remove('active');
-        toggleBtn.classList.remove('active');
-        statusText.textContent = '點擊展開';
-    } else {
-        // --- 展開邏輯 ---
-        container.classList.add('active');
-        toggleBtn.classList.add('active');
-        statusText.textContent = '點擊收起';
-        
-        container.style.opacity = '1';
-        container.style.transform = 'translateY(0)';
-        container.style.marginTop = '1.5rem';
-        
-        container.style.maxHeight = container.scrollHeight + 'px';
-        
-        setTimeout(() => {
-            if (container.classList.contains('active')) {
-                container.style.maxHeight = 'none';
-            }
-        }, 600);
-    }
-}
-
-
-// ==========================================================================
-// 👥 (8.5) 收折與展開當月座談會人員表 (Collapsible Meeting Members Table)
-// ==========================================================================
-function toggleMembers() {
-    const container = document.getElementById('members-table-wrapper');
-    const toggleBtn = document.getElementById('members-toggle');
-    const statusText = document.getElementById('members-status');
-    
-    if (!container || !toggleBtn || !statusText) return;
-    
-    const isExpanded = container.classList.contains('active');
-    
-    if (isExpanded) {
-        // --- 收起邏輯 ---
-        container.style.maxHeight = container.scrollHeight + 'px';
-        container.offsetHeight; 
-        
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.transform = 'translateY(-12px)';
-        container.style.paddingTop = '0px';
-        container.style.paddingBottom = '0px';
-        container.style.marginTop = '0px';
-        
-        container.classList.remove('active');
-        toggleBtn.classList.remove('active');
-        statusText.textContent = '點擊展開';
-        if (window.vibratePhone) window.vibratePhone(30);
-    } else {
-        // --- 展開邏輯 ---
-        container.classList.add('active');
-        toggleBtn.classList.add('active');
-        statusText.textContent = '點擊收起';
-        
-        container.style.opacity = '1';
-        container.style.transform = 'translateY(0)';
-        container.style.marginTop = '1.5rem';
-        
-        container.style.maxHeight = container.scrollHeight + 'px';
-        if (window.vibratePhone) window.vibratePhone(40);
-        
-        setTimeout(() => {
-            if (container.classList.contains('active')) {
-                container.style.maxHeight = 'none';
-            }
-        }, 600);
-    }
-}
-
-
-// ==========================================================================
-// 📱 (9) 手機端三條線漢堡下拉選單控制與智慧跳轉聯動系統 (Mobile Hamburger Dropdown)
-// ==========================================================================
-
-// 切換選單的展開與收合狀態
-window.toggleMobileDropdown = function() {
-    const hamburger = document.getElementById('hamburger');
-    const dropdown = document.getElementById('mobile-dropdown-menu');
-    
-    if (!hamburger || !dropdown) return;
-    
-    const isActive = dropdown.classList.contains('active');
-    
-    if (isActive) {
-        hamburger.classList.remove('active');
-        dropdown.classList.remove('active');
-    } else {
-        hamburger.classList.add('active');
-        dropdown.classList.add('active');
-        
-        // 輕微觸控震動 (15ms)
-        if (window.navigator && window.navigator.vibrate) {
-            window.navigator.vibrate(15);
-        }
-    }
-};
-
-// 點選項目後的關閉、平滑滾動與展開聯動
-window.closeMobileDropdown = function(event, targetId) {
-    // 1. 阻止預設的快速跳轉，改用我們的平滑物理滾動
-    if (event) event.preventDefault();
-    
-    const hamburger = document.getElementById('hamburger');
-    const dropdown = document.getElementById('mobile-dropdown-menu');
-    
-    // 2. 秒速關閉下拉選單與復位漢堡 X 按鈕
-    if (hamburger) hamburger.classList.remove('active');
-    if (dropdown) dropdown.classList.remove('active');
-    
-    // 3. 獲取目標元素並進行高精確的扣除 Header 高度跳轉
-    const target = document.querySelector(targetId);
-    if (target) {
-        const headerOffset = 70; // 頂部固定導覽列高度
-        const elementPosition = target.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        
-        // 執行絲滑的平滑滾動
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-        });
-        
-        // 4. 雙向自動展開聯動：若目標面板處於收合狀態，則平滑向下滑開它
-        setTimeout(() => {
-            if (targetId === '#calendar') {
-                const container = document.getElementById('events-grid');
-                if (container && !container.classList.contains('active')) {
-                    toggleCalendar();
-                }
-            } else if (targetId === '#about') {
-                const container = document.querySelector('.announcements-container');
-                if (container && !container.classList.contains('active')) {
-                    toggleAnnouncements();
-                }
-            } else if (targetId === '#study') {
-                const container = document.querySelector('.study-cloud-hub');
-                if (container && !container.classList.contains('active')) {
-                    toggleStudy();
-                }
-            } else if (targetId === '#sokaban-duty') {
-                const container = document.getElementById('sokaban-table-wrapper');
-                if (container && !container.classList.contains('active')) {
-                    toggleSokaban();
-                }
-            } else if (targetId === '#meeting-members') {
-                const container = document.getElementById('members-table-wrapper');
-                if (container && !container.classList.contains('active')) {
-                    toggleMembers();
-                }
-            }
-        }, 100); // 稍微延遲以獲得更好的視覺分離體驗
-        
-        // 5. 觸覺震動回饋
-        if (window.navigator && window.navigator.vibrate) {
-            window.navigator.vibrate(15);
-        }
-    }
-};
 
 // ==========================================================================
 // 地區級以上傳達專屬手風琴折疊控制函數
@@ -3393,8 +2956,9 @@ function toggleLeaderAccordion(header) {
     const allAccordions = document.querySelectorAll('.leader-category-accordion');
     allAccordions.forEach(item => {
         item.classList.remove('active');
+        item.querySelector('.leader-accordion-header').setAttribute('aria-expanded','false');
     });
-    
+    header.setAttribute('aria-expanded',String(!isActive));
     // 2. 切換當前卡片狀態
     if (!isActive) {
         accordion.classList.add('active');
