@@ -4,8 +4,9 @@
   const page = document.body.dataset.page;
   const duty = page === 'duty';
   if (page !== 'news' && page !== 'duty') return;
-  const mobile = matchMedia('(max-width:768px) and (prefers-reduced-motion:no-preference)');
-  if (!mobile.matches || !Element.prototype.animate) return;
+  const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+  const mobile = matchMedia('(max-width:768px)');
+  if (!motion.matches || !Element.prototype.animate) return;
 
   // 正面五官以雙眼中點為原點；髮型和衣服區分三位夥伴。
   const hair = {
@@ -253,14 +254,43 @@
     } catch { return 'bottom'; }
   }
 
-  // 側邊動畫以 390 × 844 為基準。下方探頭貼齊浮動導覽列。
+  // 桌面只用視窗兩側的空白區。執勤表比較寬，必要時改用表格下方的留白。
+  function desktopSpace(ceiling) {
+    const content = document.querySelector('#page-main > section > .container');
+    const footer = document.querySelector('footer.site-end');
+    if (!content || !footer) return;
+    const box = content.getBoundingClientRect();
+    const floor = Math.min(innerHeight, footer.getBoundingClientRect().top) - 14;
+    const margin = duty ? document.documentElement.clientWidth - box.right : box.left;
+    const ratio = (duty ? 990 : 900) / 1720;
+    const maxWidth = Math.min(380, innerHeight * .36);
+    let width = Math.min(margin - 12, (floor - ceiling) * ratio, maxWidth);
+    let start = ceiling;
+    // 只在側邊太窄時考慮下方，變換位置前一併檢查整張插圖的高度。
+    if (width < 150) {
+      const below = Math.max(ceiling, box.bottom + 16);
+      const available = Math.min((floor - below) * ratio, maxWidth);
+      if (available > width) {
+        start = below;
+        width = available;
+      }
+    }
+    if (width < 76) return;
+    const top = start + (floor - start - width / ratio) * .42;
+    return {width, top, edge: duty ? 'right' : 'left'};
+  }
+
+  // 手機的側邊動畫以 390 × 844 為基準。下方探頭貼齊浮動導覽列。
   function findSpace() {
-    const dock = document.querySelector('.mobile-bottom-nav');
-    if (!dock?.offsetHeight || document.querySelector(
-      '.roster-history[open], #news-pane [aria-expanded="true"], #news-pane article, #news-feedback:not(:empty), dialog[open], .modal-overlay.active'
+    if (document.querySelector(
+      '.roster-history[open], #news-pane [aria-expanded="true"], #news-pane article, #news-feedback:not(:empty), ' +
+      'dialog[open], .modal-overlay.active, #hamburger[aria-expanded="true"], .contact[open]'
     )) return;
-    const floor = dock.getBoundingClientRect().top - 14;
     const ceiling = document.querySelector('#main-header').getBoundingClientRect().bottom + 8;
+    if (!mobile.matches) return desktopSpace(ceiling);
+    const dock = document.querySelector('.mobile-bottom-nav');
+    if (!dock?.offsetHeight) return;
+    const floor = dock.getBoundingClientRect().top - 14;
     if (floor - ceiling < 275) return;
     const edge = chooseEdge();
     if (edge === 'bottom') {
@@ -362,7 +392,7 @@
     visitor?.remove();
   }
   function show() {
-    if (document.hidden || !mobile.matches || document.activeElement?.matches('input,select,textarea')) return close();
+    if (document.hidden || !motion.matches || document.activeElement?.matches('input,select,textarea')) return close();
     const space = findSpace();
     if (!space) return close();
     // 制服只在執勤表顯示，不消耗傳達事項的隨機名額。
@@ -385,12 +415,12 @@
   // 同一頁只招呼一次。暫停操作後才開始計時，閱讀、滑動或切頁時立即讓開。
   function schedule() {
     clearTimeout(timer);
-    if (visitor || !mobile.matches) return close();
+    if (visitor || !motion.matches) return close();
     if (!document.hidden) timer = setTimeout(show, 3000 + Math.random()*3000);
   }
   for (const type of ['scroll','resize','pointerdown','keydown']) listen(window,type,schedule);
   listen(document,'visibilitychange',schedule);
   listen(window,'pagehide',close);
-  listen(mobile,'change',close);
+  listen(motion,'change',close);
   schedule();
 })();
