@@ -1,0 +1,16 @@
+/* 手機人物從左側探出，所有點按穿透至原本頁面。 */
+:is(.news-peek,.duty-peek) {display:none}
+@media (max-width:768px) and (prefers-reduced-motion:no-preference) {
+  :is(.news-peek,.duty-peek) {
+    position:fixed;left:0;z-index:5;display:block;pointer-events:none;
+    overflow:hidden;aspect-ratio:900 / 1720;user-select:none;contain:layout paint;
+    filter:drop-shadow(-1.5px 0 0 white) drop-shadow(1.5px 0 0 white) drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white)
+  }
+  :is(.news-peek,.duty-peek) svg {display:block;width:100%;height:100%;transform-origin:0 91%}
+  :is(.news-peek,.duty-peek) svg g {transform-box:view-box}
+  .duty-peek {left:auto;right:0;aspect-ratio:990 / 1720}
+  .duty-peek svg {transform-origin:100% 91%}
+  .news-peek[data-edge="bottom"] {
+    z-index:1000;left:50%;transform:translateX(-50%);aspect-ratio:1100 / 622;
+  }
+}

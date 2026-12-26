@@ -149,23 +149,6 @@ window.setActiveTab = function(element) {
 
 
 // ==========================================================================
-// B. 活動行事曆動態篩選與初始化 (Dynamic Filters)
-// ==========================================================================
-function initializeCalendarFilters() {
-    document.querySelectorAll('.filter-btn').forEach(button => {
-        if (button.dataset.calendarFilterBound) return;
-        button.dataset.calendarFilterBound = 'true';
-        button.addEventListener('click', () => {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            calendarView.filter = button.dataset.filter || 'all';
-            calendarView.page = 0;
-            renderCalendarPage();
-        });
-    });
-}
-
-// ==========================================================================
 // C. Google Calendar API 串接與 UI 動態渲染
 // ==========================================================================
 
@@ -237,122 +220,66 @@ function detectCategory(title, description) {
     return { category: 'meeting', tag: '南區活動' };
 }
 
-// 渲染活動卡片 HTML 節點
+// 首頁與兩種行事曆檢視共用同一份資料。只建立目前需要的活動節點。
 const CALENDAR_PAGE_SIZE = 9;
-const calendarView = { events: [], page: 0, filter: 'all', error: false, loaded: false };
-
-function renderCalendarEvents(events) {
-    calendarView.events = events;
-    calendarView.page = 0;
-    calendarView.error = false;
-    calendarView.loaded = true;
-    initializeCalendarFilters();
-    renderCalendarPage();
-    document.dispatchEvent(new Event('south:calendar'));
-}
-
-function renderCalendarPage() {
-    const eventsGrid = document.getElementById('events-grid');
-    if (!eventsGrid) return;
-    // 收折時清空卡片，避免iOS為不可見的長網格保留大型合成圖層。
-    if (!eventsGrid.classList.contains('active')) {
-        eventsGrid.replaceChildren();
-        return;
-    }
-    if (!calendarView.loaded) {
-        eventsGrid.innerHTML = '<p class="calendar-message" role="status">正在讀取45天內的活動…</p>';
-        return;
-    }
-    if (calendarView.error) {
-        eventsGrid.innerHTML = '<div class="calendar-message"><p>暫時無法載入行事曆</p><p>請稍後重新整理，查看未來45天的活動。</p></div>';
-        return;
-    }
-    const filtered = calendarView.events.filter(event => calendarView.filter === 'all' || event.category === calendarView.filter);
-    if (!filtered.length) {
-        eventsGrid.innerHTML = '<p class="calendar-message" role="status">這45天內暫無符合的活動。</p>';
-        return;
-    }
-    const pages = Math.ceil(filtered.length / CALENDAR_PAGE_SIZE);
-    calendarView.page = Math.min(Math.max(calendarView.page, 0), pages - 1);
-    const events = filtered.slice(calendarView.page * CALENDAR_PAGE_SIZE, (calendarView.page + 1) * CALENDAR_PAGE_SIZE);
-    eventsGrid.innerHTML = events.map(event => {
-        return `
-            <div class="event-card" data-category="${event.category}">
-                <div class="event-date-badge">
-                    <span class="event-date-day">${event.day}</span>
-                    <div class="event-date-month">
-                        <span>${event.month}</span>
-                        <span>${event.weekday}</span>
-                    </div>
-                </div>
-                <h3 class="event-title">${event.title}</h3>
-                <p class="event-desc">${event.desc}</p>
-                <ul class="event-info-list">
-                    <li class="event-info-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        <span>${event.time}</span>
-                    </li>
-                    ${event.location ? `
-                    <li class="event-info-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        <span>${event.location}</span>
-                    </li>
-                    ` : ''}
-                </ul>
-            </div>
-        `;
-    }).join('');
-    
-
-    const pager = document.createElement('div');
-    pager.setAttribute('role', 'navigation');
-    pager.className = 'calendar-pagination';
-    pager.setAttribute('aria-label', '行事曆分頁');
-    pager.innerHTML = `<button type="button" data-calendar-page="${calendarView.page - 1}" ${calendarView.page === 0 ? 'disabled' : ''}>上一頁</button>
-        <span role="status" aria-live="polite">第 ${calendarView.page + 1}／${pages} 頁，共 ${filtered.length} 筆活動</span>
-        <button type="button" data-calendar-page="${calendarView.page + 1}" ${calendarView.page === pages - 1 ? 'disabled' : ''}>下一頁</button>`;
-    pager.addEventListener('click', event => {
-        const button = event.target.closest('button[data-calendar-page]');
-        if (!button || button.disabled) return;
-        calendarView.page = Number(button.dataset.calendarPage);
-        renderCalendarPage();
-        eventsGrid.scrollIntoView({ block: 'start', behavior: 'auto' });
-        const heading = eventsGrid.querySelector('.event-title');
-        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
-    });
-    eventsGrid.appendChild(pager);
-}
-
-// 行事曆以台灣日期計算，包含今天在內共45天。
 const CALENDAR_WINDOW_DAYS = 45;
+const calendarView = { events: [], page: 0, error: false, loaded: false };
+const calendarClock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+
+function calendarISO(date) {
+    return new Date(+date + 8 * 3600000).toISOString().slice(0, 10);
+}
+
+// 起日含今天，迄日為第 46 天的台灣零時（不含）。
 function getCalendarDateRange(referenceDate = new Date()) {
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).formatToParts(referenceDate).map(part => [part.type, part.value]));
-    const start = new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00+08:00`);
-    const end = new Date(start.getTime() + CALENDAR_WINDOW_DAYS * 86400000);
+    const start = new Date(`${calendarISO(referenceDate)}T00:00:00+08:00`);
+    const end = new Date(+start + CALENDAR_WINDOW_DAYS * 86400000);
     const format = date => new Intl.DateTimeFormat('zh-TW', {
         timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric'
     }).format(date);
-    return { start, end, label: `${format(start)}–${format(new Date(end.getTime() - 1))}｜45天` };
+    return { start, end, label: `${format(start)}–${format(+end - 1)}｜45 天` };
 }
 
-function showCalendarLoadError() {
-    calendarView.error = true;
-    calendarView.loaded = true;
-    renderCalendarPage();
-    document.dispatchEvent(new Event('south:calendar'));
+function readCalendarEvent(item, range) {
+    const day = item.start?.date;
+    const start = Date.parse(item.start?.dateTime || (day && day + 'T00:00:00+08:00'));
+    if (item.status === 'cancelled' || !(start >= range.start && start < range.end)) return null;
+    const dateISO = calendarISO(start);
+    const desc = item.description || '';
+    const notes = (item.summary + ' ' + desc).replace(/<[^>]*>|\s/g, '');
+    const timePending = /未提供開始時間|(?:^|[^束])(?:開始)?時間(?:未定|待定|待確認|另行通知)/.test(notes);
+    // Google 行事曆可能有系統補上的結束時刻，原表未確認時不可用來判斷已散會。
+    const provisional = item.endTimeUnspecified || /未提供結束時間|結束時間(?:未定|待定|待確認|未提供)|暫留|暫估|預估結束/.test(notes);
+    const end = Date.parse(item.end?.dateTime);
+    const confirmedEnd = !day && !timePending && !provisional && end > start ? end : null;
+    let time = '時間待確認';
+    if (!timePending && day) time = '全天活動';
+    if (!timePending && !day) {
+        const begins = calendarClock.format(start);
+        const nextDate = confirmedEnd && calendarISO(confirmedEnd);
+        const until = nextDate && nextDate !== dateISO ? nextDate.slice(5).replace('-', '/') + ' ' : '';
+        time = confirmedEnd ? `${begins} – ${until}${calendarClock.format(end)}` : `${begins} 開始`;
+    }
+    return {
+        eventId: item.id || '', dateISO, time, desc,
+        dateKey: dateISO.slice(5), day: dateISO.slice(-2), month: dateISO.slice(5, 7) + ' 月',
+        ...detectCategory(item.summary, desc),
+        start, end: confirmedEnd, hasStartTime: !day && !timePending,
+        weekday: '星期' + '日一二三四五六'[new Date(dateISO).getUTCDay()],
+        title: item.summary?.trim() || '未命名活動',
+        location: item.location || ''
+    };
 }
 
-// 異步串接 Google Calendar API，讀取45天範圍內的全部分頁。
 async function fetchGoogleCalendarEvents() {
     const range = getCalendarDateRange();
-    const rangeTag = document.querySelector('#calendar-toggle .toggle-tag');
-    if (rangeTag) rangeTag.textContent = `${range.label}`;
-    if (!GOOGLE_API_KEY || !CALENDAR_ID) {
-        showCalendarLoadError();
-        return;
-    }
+    calendarView.range = range;
+    calendarView.loaded = calendarView.error = false;
+    calendarView.events = [];
+    document.dispatchEvent(new Event('south:calendar'));
+
     const params = new URLSearchParams({
         key: GOOGLE_API_KEY,
         timeMin: range.start.toISOString(),
@@ -363,59 +290,32 @@ async function fetchGoogleCalendarEvents() {
         maxResults: '2500'
     });
     const endpoint = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events`;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
     try {
-        const items = [];
+        if (!GOOGLE_API_KEY || !CALENDAR_ID) throw new Error('行事曆來源未設定');
+        const events = [];
         let pageToken;
         do {
             if (pageToken) params.set('pageToken', pageToken);
-            const response = await fetch(`${endpoint}?${params}`, { cache: 'no-store' });
+            const response = await fetch(`${endpoint}?${params}`, { cache: 'no-store', signal: controller.signal });
             if (!response.ok) throw new Error(`行事曆讀取失敗：${response.status}`);
             const data = await response.json();
-            items.push(...(data.items || []));
+            if (!Array.isArray(data.items)) throw new Error('行事曆資料不完整');
+            for (const item of data.items) {
+                const event = readCalendarEvent(item, range);
+                if (event) events.push(event);
+            }
             pageToken = data.nextPageToken;
         } while (pageToken);
-
-        const parseDate = value => new Date(value.length === 10 ? `${value}T00:00:00+08:00` : value);
-        const events = items.filter(item => {
-            const value = item.start?.dateTime || item.start?.date;
-            if (!value || item.status === 'cancelled') return false;
-            const start = parseDate(value);
-            return start >= range.start && start < range.end;
-        }).map(item => {
-            const startDate = parseDate(item.start.dateTime || item.start.date);
-            const endDate = parseDate(item.end?.dateTime || item.end?.date || item.start.dateTime || item.start.date);
-            const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-                timeZone: 'Asia/Taipei', day: '2-digit', month: '2-digit'
-            }).formatToParts(startDate).map(part => [part.type, part.value]));
-            const weekday = new Intl.DateTimeFormat('zh-TW', {
-                timeZone: 'Asia/Taipei', weekday: 'long'
-            }).format(startDate);
-            let timeStr = '全天活動';
-            if (item.start.dateTime) {
-                const timeFormat = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-                });
-                timeStr = `${timeFormat.format(startDate)} - ${timeFormat.format(endDate)}`;
-            }
-            const { category, tag } = detectCategory(item.summary, item.description);
-            return {
-                eventId: item.id || '',
-                dateISO: new Date(startDate.getTime() + 8 * 3600000).toISOString().slice(0, 10),
-                dateKey: [parts.month, parts.day].join("-"),
-                day: parts.day,
-                month: `${parts.month} 月`,
-                weekday, tag, category,
-                title: item.summary || '未命名溫馨聚會',
-                desc: item.description || '歡迎參加，一同交流學習。',
-                time: timeStr,
-                location: item.location || ''
-            };
-        });
-        renderCalendarEvents(events);
+        calendarView.events = events.sort((a, b) => a.start - b.start);
     } catch (error) {
         console.warn('行事曆同步異常：', error);
-        // 不顯示過期的範例活動，避免超出45天範圍而誤導日期。
-        showCalendarLoadError();
+        calendarView.error = true;
+    } finally {
+        clearTimeout(timeout);
+        calendarView.loaded = true;
+        document.dispatchEvent(new Event('south:calendar'));
     }
 }
 
@@ -1247,7 +1147,12 @@ window.drawCard = function(cardIndex, cardElement) {
         cardActions.style.display = 'flex';
         cardActions.style.opacity = '1';
         const save = document.getElementById('btn-save-quote');
-        if (save) save.focus({preventScroll:true});
+        if (save) {
+            save.focus({preventScroll:true});
+            const dock = document.querySelector('.mobile-bottom-nav');
+            if (dock?.offsetHeight && save.getBoundingClientRect().bottom > dock.getBoundingClientRect().top)
+                save.scrollIntoView({block:'nearest', behavior:'instant'});
+        }
     }, reduce ? 0 : 590);
 };
 
@@ -1358,7 +1263,7 @@ window.downloadQuoteCard = function() {
                 
                 if (mobileSaveModal && mobileSaveImg) {
                     mobileSaveImg.src = imageURL;
-                    mobileSaveModal.classList.add('active');
+                    window.openMobileSaveModal();
                 }
             } else {
                 // 電腦端：依然直接觸發隱藏 <a> 標籤自動 click() 無縫極速下載
@@ -1390,77 +1295,12 @@ window.downloadQuoteCard = function() {
     }, 600); // 留出 600 毫秒 the 微動畫延遲，給用戶帶來滿滿的 premium 精緻生成體感
 };
 
-// 關閉手機端專用字卡儲存彈窗
-window.closeMobileSaveModal = function() {
-    const mobileSaveModal = document.getElementById('soka-mobile-save-modal');
-    if (mobileSaveModal) {
-        mobileSaveModal.classList.remove('active');
-    }
-};
-
-
-// ==========================================================================
-// G. 雲端下載區塊複製連結與 Toast 提示 (Cloud Share Hub)
-// ==========================================================================
-
-window.copyShareLink = function(event) {
-    if (event) {
-        event.preventDefault();
-    }
-    
-    const shareLink = 'https://drive.google.com/drive/u/2/folders/1m7p6RYtq6ij0SkujbVqSGk16JaasL-BT';
-    
-    // 使用現代 Clipboard API 進行複製
-    navigator.clipboard.writeText(shareLink).then(() => {
-        // 手機端輕微震動回饋
-        if (window.vibratePhone) {
-            window.vibratePhone(40);
-        } else if (navigator.vibrate) {
-            navigator.vibrate(40);
-        }
-        
-        // 顯示高質感 Toast 提示
-        showToast('✨ 雲端連結已複製！歡迎分享給法友 🌸');
-        
-        // 按鈕視覺狀態切換
-        const btn = event.currentTarget;
-        if (btn) {
-            const btnTextElement = btn.querySelector('.btn-text');
-            if (btnTextElement) {
-                const origText = btnTextElement.textContent;
-                btnTextElement.textContent = '連結已複製！';
-                btn.classList.add('copied');
-                
-                setTimeout(() => {
-                    btnTextElement.textContent = origText;
-                    btn.classList.remove('copied');
-                }, 2000);
-            }
-        }
-    }).catch(err => {
-        console.error('複製失敗:', err);
-        // 退回備用方案
-        const textarea = document.createElement('textarea');
-        textarea.value = shareLink;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-            document.execCommand('copy');
-            showToast('✨ 雲端連結已複製！歡迎分享給法友 🌸');
-        } catch (e) {
-            alert('請手動複製連結：' + shareLink);
-        }
-        document.body.removeChild(textarea);
-    });
-};
-
 function showToast(message) {
     let toast = document.querySelector('.custom-toast');
     if (!toast) {
         toast = document.createElement('div');
         toast.className = 'custom-toast';
+        toast.setAttribute('role','status');
         document.body.appendChild(toast);
     }
     
@@ -1484,9 +1324,8 @@ function showToast(message) {
 // ==========================================================================
 // 8. 座談會人員名單通報與查詢系統核心邏輯
 // ==========================================================================
-// 若您要同步您的 Google 試算表，請完成以下 2 個準備工作：
-// 1. 將該 Google 試算表的共用權限設定為「知道連結的任何人都可以檢視（Viewer）」
-// 2. 將試算表 ID 填入下方（未填寫時，網頁會自動載入 7 大支部 2026年5月份真實與模擬數據）
+// 僅讀取座談會原表。備份的期別須隨名單一起更新。
+const MEMBERS_BACKUP_PERIOD = "2026-10";
 const MEMBERS_SPREADSHEET_ID = '11rIPgA92E6NEgV2Ni3sq80cBDH2e9AWRrq8YGc-rfBI'; 
 
 // 2026 年 10 月：依試算表組別欄的黃色底色核對。
@@ -1528,12 +1367,6 @@ const YOUTH_FEATURED_GROUPS_2026_10 = {
         "福興組"
     ]
 };
-
-// 全域狀態變數
-let currentBranch = '勤益支部';
-let currentDistrict = '全部';
-let memberSearchQuery = '';
-let currentBranchData = []; // 當前支部的所有數據
 
 // 1. 2026 年 10 月份 7 大支部完整預設預存數據庫 (Mock Data)
 // 包含 7 大支部所有組別的最新真實幹部名單、精準光復節連假調整日期 (如 10/21(三)⚠️) 與地址導航連結
@@ -1630,93 +1463,15 @@ for (const [branch, members] of Object.entries(BRANCH_MEMBERS_MOCK)) {
     }
 }
 
-// 2. 初始化座談會人員名單系統
+// 分頁的查詢、期別判定與兩種檢視放在 meetings-v2.js。
 function initializeMeetingMembers() {
-    const indicatorDot = document.getElementById('sync-dot-green');
-    const indicatorDotBrown = document.getElementById('sync-dot-brown');
-    const syncStatusText = document.getElementById('sync-status-text');
-    
-    if (MEMBERS_SPREADSHEET_ID) {
-        if (indicatorDot) {
-            indicatorDot.className = 'status-indicator-dot green syncing';
-        }
-        if (indicatorDotBrown) {
-            indicatorDotBrown.style.display = 'inline-block';
-        }
-        if (syncStatusText) {
-            syncStatusText.textContent = '雲端即時同步中 (點擊開啟試算表)';
-        }
-        loadBranchData(currentBranch);
-    } else {
-        if (indicatorDot) {
-            indicatorDot.className = 'status-indicator-dot local';
-        }
-        if (indicatorDotBrown) {
-            indicatorDotBrown.style.display = 'none';
-        }
-        if (syncStatusText) {
-            syncStatusText.textContent = '本地預設數據 (點擊配置雲端同步)';
-        }
-        currentBranchData = BRANCH_MEMBERS_MOCK[currentBranch] || [];
-        renderDistrictFilters();
-        applyMembersFilters();
-    }
+    window.initMeetingsV2?.();
 }
 
-// 3. 點擊同步狀態列提示設定
-function handleSyncStatusClick() {
-    if (MEMBERS_SPREADSHEET_ID) {
-        window.open(`https://docs.google.com/spreadsheets/d/${MEMBERS_SPREADSHEET_ID}/edit`, '_blank');
-    } else {
-        alert('💡 雲端即時同步設定指引：\n\n1. 開啟您的座談會人員 Google 試算表。\n2. 點擊右上角「共用」，將權限設定為「知道連結的任何人都可以檢視」。\n3. 複製該試算表網址中的 ID（即 d/ 與 /edit 之間長長的一串英數符號）。\n4. 將其填入 script.js 中的 MEMBERS_SPREADSHEET_ID 變數即可！\n\n目前正為您展示 100% 吻合 2026年5月份的真實預設本地數據 🌸');
-    }
-}
-
-// 4. 動態載入特定支部數據 (雲端 / 本地)
-let latestBranchRequest=0;
-async function loadBranchData(branchName) {
-    const request = ++latestBranchRequest;
-    const loadingOverlay = document.getElementById('table-loading-overlay');
-    const syncStatusText = document.getElementById('sync-status-text');
-    
-    if (!MEMBERS_SPREADSHEET_ID) {
-        currentBranchData = BRANCH_MEMBERS_MOCK[branchName] || [];
-        renderDistrictFilters();
-        applyMembersFilters();
-        return;
-    }
-    
-    if (loadingOverlay) loadingOverlay.style.display = 'flex';
-    
-    try {
-        const data = await fetchGoogleSheetsMembers(MEMBERS_SPREADSHEET_ID, branchName);
-        if (request !== latestBranchRequest) return;
-        if (syncStatusText) syncStatusText.textContent = '查看雲端座談會安排表';
-        currentBranchData = data;
-        
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
-        
-        renderDistrictFilters();
-        applyMembersFilters();
-    } catch (error) {
-        if (request !== latestBranchRequest) return;
-        if (syncStatusText) syncStatusText.textContent = '目前顯示備份，請開啟原表確認';
-        console.error('抓取 Google Sheets 數據出錯，降級使用本地預設數據:', error);
-        
-        if (loadingOverlay) loadingOverlay.style.display = 'none';
-        showToast('⚠️ 雲端同步失敗，已為您載入本地預設數據 🌸');
-        
-        currentBranchData = BRANCH_MEMBERS_MOCK[branchName] || [];
-        renderDistrictFilters();
-        applyMembersFilters();
-    }
-}
-
-// 5. 零金鑰 Google Sheets 數據載入器與智慧解析引擎 (已優化向下填充與格式化值讀取)
-async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
+async function fetchGoogleSheetsMembers(spreadsheetId, sheetName, signal) {
     const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
     
-    const response = await fetch(url, { cache: 'no-store' });
+    const response = await fetch(url, { cache: 'no-store', signal });
     if (!response.ok) throw new Error('Network response was not ok');
     
     const text = await response.text();
@@ -1777,8 +1532,8 @@ async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
     
     // 以日期欄的實際年月判斷資料期間；部分分頁的月份標題未更新。
     const sourceDates = rows.map(row => row.c?.[colIndices.date]?.v)
-        .filter(value => typeof value === 'string' && /^Date\(/.test(value));
-    const isOctober2026 = sourceDates.length > 0 &&
+        .filter(value => value != null && String(value).trim());
+    const isOctober2026 = MEMBERS_BACKUP_PERIOD === '2026-10' && sourceDates.length > 0 &&
         sourceDates.every(value => /^Date\(2026,9,/.test(value));
 
     // 用於向下填充合併儲存格的暫存變數
@@ -1816,6 +1571,8 @@ async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
         }
         
         let dateVal = getCellValue(colIndices.date);
+        const sourceDate = row.c?.[colIndices.date]?.v;
+        let supplemented = false;
         const groupVal = getCellValue(colIndices.group);
         const itemDistrict = rawDistrict || currentDistrict;
         
@@ -1833,7 +1590,10 @@ async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
             const matched = (BRANCH_MEMBERS_MOCK[sheetName] || []).find(
                 item => item.group === groupVal && item.district === itemDistrict
             );
-            if (matched && matched.date.includes('⚠️')) dateVal = matched.date;
+            if (matched && matched.date.includes('⚠️')) {
+                dateVal = matched.date;
+                supplemented = true;
+            }
         }
 
         return {
@@ -1841,6 +1601,8 @@ async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
             group: groupVal,
             youthFeatured: isOctober2026 && (YOUTH_FEATURED_GROUPS_2026_10[sheetName] || []).includes(groupVal),
             date: dateVal,
+            sourceDate,
+            supplemented,
             emcee: getCellValue(colIndices.emcee),
             gosho: getCellValue(colIndices.gosho),
             theme: getCellValue(colIndices.theme),
@@ -1860,186 +1622,6 @@ async function fetchGoogleSheetsMembers(spreadsheetId, sheetName) {
                item.district && 
                item.district !== '地區' &&
                item.district.includes('地區');
-    });
-}
-
-// 6. 動態渲染二級地區篩選頁籤
-function renderDistrictFilters() {
-    const filtersContainer = document.getElementById('district-filters');
-    if (!filtersContainer) return;
-    
-    const districts = [...new Set(currentBranchData.map(item => item.district))].filter(Boolean);
-    
-    let html = `<button class="district-filter ${currentDistrict === '全部' ? 'active' : ''}" onclick="filterByDistrict('全部')">全部地區</button>`;
-    
-    districts.forEach(dist => {
-        html += `<button class="district-filter ${currentDistrict === dist ? 'active' : ''}" onclick="filterByDistrict('${dist}')">${dist}</button>`;
-    });
-    
-    filtersContainer.innerHTML = html;
-}
-
-// 7. 切換支部頁籤控制器
-function switchBranch(branchName) {
-    currentBranch = branchName;
-    currentDistrict = '全部';
-    
-    const tabs = document.querySelectorAll('.branch-tab');
-    tabs.forEach(tab => {
-        if (tab.getAttribute('onclick').includes(branchName)) {
-            tab.classList.add('active');
-        } else {
-            tab.classList.remove('active');
-        }
-    });
-    
-    loadBranchData(branchName);
-}
-
-// 8. 地區二級篩選控制器
-function filterByDistrict(districtName) {
-    currentDistrict = districtName;
-    
-    const buttons = document.querySelectorAll('.district-filter');
-    buttons.forEach(btn => {
-        if (btn.getAttribute('onclick').includes(districtName)) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
-    });
-    
-    applyMembersFilters();
-}
-
-// 9. 處理智慧模糊搜尋輸入
-function handleMemberSearch() {
-    const searchInput = document.getElementById('member-search');
-    const clearBtn = document.getElementById('search-clear-btn');
-    
-    if (!searchInput) return;
-    
-    memberSearchQuery = searchInput.value.trim().toLowerCase();
-    
-    if (clearBtn) {
-        clearBtn.style.display = memberSearchQuery ? 'flex' : 'none';
-    }
-    
-    applyMembersFilters();
-}
-
-// 10. 清除搜尋輸入
-function clearMemberSearch() {
-    const searchInput = document.getElementById('member-search');
-    const clearBtn = document.getElementById('search-clear-btn');
-    
-    if (searchInput) {
-        searchInput.value = '';
-        searchInput.focus();
-    }
-    
-    if (clearBtn) {
-        clearBtn.style.display = 'none';
-    }
-    
-    memberSearchQuery = '';
-    applyMembersFilters();
-}
-
-// 11. 支部 + 地區 + 模糊搜尋 三合一聯動過濾引擎
-function applyMembersFilters() {
-    let filteredData = currentBranchData;
-    
-    if (currentDistrict !== '全部') {
-        filteredData = filteredData.filter(item => item.district === currentDistrict);
-    }
-    
-    if (memberSearchQuery) {
-        filteredData = filteredData.filter(item => {
-            return (item.district && item.district.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.group && item.group.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.youthFeatured && '青年主打組'.includes(memberSearchQuery)) ||
-                   (item.date && item.date.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.emcee && item.emcee.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.gosho && item.gosho.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.theme && item.theme.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.cadre && item.cadre.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.scribe && item.scribe.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.concluder && item.concluder.toLowerCase().includes(memberSearchQuery)) ||
-                   (item.address && item.address.toLowerCase().includes(memberSearchQuery));
-        });
-    }
-    
-    renderMembersTable(filteredData);
-}
-
-// 12. 表格渲染引擎 (智慧 Badge 標籤與「一鍵開啟導航」轉化)
-function renderMembersTable(data) {
-    const tableBody = document.getElementById('members-table-body');
-    const table = document.getElementById('members-table');
-    const scrollHint = document.getElementById('table-scroll-hint');
-    const noResults = document.getElementById('no-results-message');
-    
-    if (!tableBody) return;
-    
-    tableBody.innerHTML = '';
-    
-    if (data.length === 0) {
-        if (noResults) noResults.style.display = 'flex';
-        if (table) table.style.display = 'none';
-        if (scrollHint) scrollHint.style.display = 'none';
-        return;
-    }
-    
-    if (noResults) noResults.style.display = 'none';
-    if (table) table.style.display = 'table';
-    
-    if (scrollHint) scrollHint.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
-    
-    data.forEach(item => {
-        const row = document.createElement('tr');
-        
-        const formatBadgeText = (text) => {
-            if (!text) return '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>';
-            
-            if (text.includes('女子部')) {
-                const name = text.replace('女子部', '').trim();
-                return `<span class="member-badge female">🌸 女子部 ${name}</span>`;
-            }
-            if (text.includes('男子部')) {
-                const name = text.replace('男子部', '').trim();
-                return `<span class="member-badge male">⚡️ 男子部 ${name}</span>`;
-            }
-            
-            return text;
-        };
-        
-        let addressHtml = '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>';
-        if (item.address) {
-            const finalMapUrl = item.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.address)}`;
-            addressHtml = `<a href="${finalMapUrl}" target="_blank" class="map-btn" title="地址：${item.address}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                📍 開啟導航
-            </a>`;
-        }
-        
-        row.innerHTML = `
-            <td style="font-weight: 700; color: var(--color-primary-dark);">${item.district || '-'}</td>
-            <td class="member-group-cell${item.youthFeatured ? ' is-youth-featured' : ''}">
-                <span class="member-group-name">${item.group || '-'}</span>
-                ${item.youthFeatured ? '<span class="youth-featured-badge">青年主打組</span>' : ''}
-            </td>
-            <td style="font-weight: 600; white-space: pre-line;">${item.date || '-'}</td>
-            <td>${item.emcee || '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>'}</td>
-            <td>${formatBadgeText(item.gosho)}</td>
-            <td>${formatBadgeText(item.theme)}</td>
-            <td>${item.cadre || '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>'}</td>
-            <td>${item.scribe || '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>'}</td>
-            <td>${item.concluder || '<span style="color:var(--color-text-muted); font-size:0.85rem;">-</span>'}</td>
-            <td>${addressHtml}</td>
-        `;
-        
-        tableBody.appendChild(row);
     });
 }
 

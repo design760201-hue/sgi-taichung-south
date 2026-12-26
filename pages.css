@@ -2,9 +2,8 @@
 body[data-page]{min-height:100svh;display:flex;flex-direction:column}
 body[data-page] main{flex:1 0 auto;min-width:0}
 #main-header{box-shadow:0 1px 0 #11365b12}
-.nav-link[aria-current],.mobile-bottom-nav-item[aria-current]{font-weight:700;color:var(--blue)}
+.nav-link[aria-current]{font-weight:700;color:var(--blue)}
 .nav-link[aria-current]:after{width:100%;background:var(--gold)}
-.mobile-bottom-nav-item[aria-current]:before{content:"";position:absolute;top:0;width:28px;height:3px;background:var(--gold)}
 .nav-menu .nav-link[aria-current]{color:var(--blue)}
 .back-home,.calendar-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;font-weight:600;color:var(--link)}
 .back-home{color:var(--muted);margin-bottom:12px;font-size:15px}
@@ -42,8 +41,6 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
 /* 首頁只留下三筆近期活動。 */
 .latest.container{display:grid;grid-template-columns:19% minmax(0,1fr);align-items:center;padding:clamp(34px,3.6vw,70px) 0}
 .latest-heading h2{font-size:clamp(26px,2.25vw,38px);font-weight:800;letter-spacing:.045em;line-height:1.38}
-.calendar-link{font-size:16px;gap:10px;margin-top:8px}
-.calendar-link svg{transition:transform .25s var(--ease)}
 .latest #upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;row-gap:12px}
 .latest #upcoming>p{grid-column:1/-1;margin:0 0 0 2vw;align-self:center;min-height:42px;padding:0}
 .latest #upcoming>button{margin-left:2vw;border:0;background:transparent;text-align:left}
@@ -58,7 +55,6 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
 .latest .event-basics svg{width:16px;height:16px}
 @media(hover:hover){
   .latest .next-event:hover b,.calendar-link:hover,.back-home:hover{color:#1c72a3}
-  .calendar-link:hover svg{transform:translateX(4px)}
 }
 @media(prefers-reduced-motion:no-preference){
   .latest .next-event{animation:appear .5s var(--ease) backwards}
@@ -87,7 +83,6 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   .latest #upcoming time{font-size:24px}
 }
 @media(max-width:768px){
-  .mobile-bottom-nav .mobile-bottom-nav-item[aria-current]{color:var(--blue)}
   .back-home{margin-bottom:4px;min-height:40px}
   main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:8px}
   #calendar h1,#about h1,.resource h1,#meeting-title{font-size:clamp(23px,6.7vw,29px)}
@@ -105,7 +100,6 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   .latest.container{padding:22px 0 20px}
   .latest .latest-heading{margin:0 0 4px}
   .latest-heading h2{font-size:24px}
-  .latest .calendar-link{font-size:15px;gap:6px}
   .latest #upcoming{display:block}
   .latest #upcoming .next-event{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;align-items:center;gap:16px;padding:16px 0;border:0}
   .latest #upcoming .next-event+.next-event{border-top:1px solid var(--rule)}
@@ -159,4 +153,192 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   .site-end .container{gap:2px}
   .site-end .end-links{gap:10px}
   .end-links>a svg{display:none}
+}
+
+/* 手機快捷導覽。外框與分頁指示共用等寬欄位，保留原生連結。 */
+@media (max-width:768px) {
+  :root {
+    --dock-height: 68px;
+    --dock-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    --dock-space: calc(var(--dock-bottom) + var(--dock-height) + 12px);
+    scroll-padding-bottom: var(--dock-space);
+  }
+  body[data-page] { padding-bottom: var(--dock-space); }
+  #mobile-dropdown-menu { max-height: calc(100svh - var(--bar) - var(--dock-space)); }
+  nav.mobile-bottom-nav {
+    --inset: 5px;
+    --side: max(3.8vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --selection: rgba(216, 224, 231, .84);
+    inset: auto 0 var(--dock-bottom);
+    margin-inline: auto;
+    width: min(448px, 100% - 2 * var(--side));
+    height: var(--dock-height);
+    padding: var(--inset);
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.95);
+    background: #fbfdff;
+    box-shadow: 0 0 0 1px #11365b12, 0 6px 22px #0d2d511f, 0 2px 5px #0d2d510a;
+    isolation: isolate;
+    transition: transform 160ms var(--ease);
+  }
+  @supports ((backdrop-filter:blur(7px)) or (-webkit-backdrop-filter:blur(7px))) {
+    nav.mobile-bottom-nav {
+      background: linear-gradient(175deg, rgba(255,255,255,.91), rgba(248,251,253,.79));
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+  }
+  nav.mobile-bottom-nav[data-pressed] {
+    transform: scale(1.045);
+    transition-duration: 160ms;
+  }
+  .mobile-bottom-nav .mobile-bottom-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: clamp(12px,3.45vw,13px);
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    gap: 4px;
+    touch-action: manipulation;
+    transition: none;
+  }
+  .mobile-bottom-nav[data-ready] a { -webkit-tap-highlight-color:transparent; }
+  .mobile-bottom-nav .mobile-bottom-nav-item svg { stroke-width:1.8; transition:none; }
+  .mobile-bottom-nav .mobile-bottom-nav-item:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+  }
+  .mobile-bottom-nav:not([data-ready]) a[aria-current],
+  .mobile-bottom-nav a[data-chosen] { color:var(--blue); font-weight:700; }
+  .mobile-bottom-nav:not([data-ready]) a[aria-current] svg,
+  .mobile-bottom-nav a[data-chosen] svg { stroke-width:2.4; }
+  .mobile-bottom-nav:not([data-ready]) a[aria-current],
+  .mobile-bottom-nav .dock-pill { background-color:var(--selection); }
+  .mobile-bottom-nav .dock-pill {
+    position:absolute;
+    inset:var(--inset) auto var(--inset) var(--inset);
+    width:calc((100% - 2 * var(--inset)) / 5);
+    border-radius:999px;
+    pointer-events:none;
+    z-index:-1;
+  }
+  @media (prefers-reduced-motion:reduce) {
+    nav.mobile-bottom-nav, nav.mobile-bottom-nav[data-pressed] { transform:none; transition:none; }
+  }
+  @media (forced-colors:active) {
+    .mobile-bottom-nav a[aria-current] { text-decoration:underline; }
+  }
+}
+
+/* 動態偏好切換的當下，快照也不能擋住下一次點按。 */
+::view-transition {pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none}
+}
+/* 同站手機換頁。僅擷取可視範圍，讓固定導覽與既有的膠囊動畫獨立。 */
+@media (max-width:768px) and (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  :root {
+    --page-out:100ms;
+    --page-in:260ms;
+    --control-release:220ms;
+    --content-enter:250ms;
+  }
+  #main-header { view-transition-name:south-header; }
+  nav.mobile-bottom-nav { view-transition-name:south-dock; }
+  ::view-transition { background:linear-gradient(#f3fbff,#fff 65%); }
+  ::view-transition-group(south-header),
+  ::view-transition-group(south-dock) { z-index:2; animation:none; }
+  ::view-transition-old(south-header),
+  ::view-transition-old(south-dock) { display:none; }
+  ::view-transition-new(south-header),
+  ::view-transition-new(south-dock) { animation:none; mix-blend-mode:normal; }
+  ::view-transition-group(root) { animation:none; }
+  ::view-transition-old(root) {
+    animation:south-leave var(--page-out) var(--ease) both;
+    mix-blend-mode:normal;
+  }
+  ::view-transition-new(root) {
+    animation:south-enter var(--page-in) var(--page-out) var(--ease) both;
+    mix-blend-mode:normal;
+  }
+  :root[data-page-direction="back"] { --page-direction:-1; }
+  @keyframes south-leave {
+    to { transform:translateX(calc(-6vw * var(--page-direction,1))); opacity:0; }
+  }
+  @keyframes south-enter {
+    from { transform:translateX(calc(10vw * var(--page-direction,1))); opacity:0; }
+  }
+  /* 轉場已接手首屏，避免標題和卡牌再做一次入場。 */
+  :root[data-page-direction] :is(#south-title,.hero-wording p,[data-enter].arrive),
+  :root[data-page-direction] #morning .arrive .draw-card:not(.selected) .draw-card-inner {
+    animation:none;
+  }
+}
+
+/* 手機操作。按下即回應，滑動取消，不改變清單高度或點按位置。 */
+@media(max-width:768px) and (prefers-reduced-motion:no-preference) {
+  :root[data-touch-ui] :is(#main-header,#page-main,.site-end,.soka-mobile-save-modal)
+      :is(a,button,summary,select):not(:disabled) {
+    transition:scale var(--control-release) var(--ease),opacity var(--control-release) var(--ease);
+  }
+  :root[data-touch-ui] :is(#main-header,#page-main,.site-end,.soka-mobile-save-modal)
+      :is(a,button,summary,select)[data-press] {
+    scale:.97;
+    opacity:.78;
+    transition-duration:100ms;
+  }
+  :root:not([data-touch-ui]) #page-main :is(summary,.agenda-fold)::after {transition:none}
+  :root[data-touch-ui] #morning .draw-card[data-press]:not(.selected) .draw-card-back {
+    scale:.97;
+  }
+  #morning .draw-card-back {transition:scale var(--control-release) var(--ease)}
+  :root[data-touch-ui] :is(#meeting-members,.roster-history,.site-end) summary::after,
+  :root[data-touch-ui] #study .library-groups summary::after,
+  :root[data-touch-ui] #calendar :is(#events-grid,#upcoming) summary::after,
+  :root[data-touch-ui] #calendar .agenda-fold::after {transition:transform var(--content-enter) var(--ease)}
+
+  /* 進入內容由同一方向輕移。未啟動操作時，載入和重新整理不重播。 */
+  :root[data-touch-ui] :is(#agenda .planner,.agenda-items,#news-pane .routine-details,
+      #news-pane .leader-accordion-content,#news-pane .other-item-card,
+      #no-results-message,#copy-status:not(:empty),#news-feedback:not(:empty),
+      #soka-mobile-save-modal[open] .mobile-save-container) {
+    transition:translate var(--content-enter) var(--ease),opacity var(--content-enter) var(--ease);
+    @starting-style {translate:8px 0;opacity:.3}
+  }
+  /* 只動清單前幾列，保留 45 天清單原有的手機記憶體限制。 */
+  :root[data-touch-ui] #events-grid > .cal-row:nth-of-type(-n+5) > summary,
+  :root[data-touch-ui] #meet-results .meet-card:nth-child(-n+3),
+  :root[data-touch-ui] #news-pane .news-index > li:nth-child(-n+5),
+  :root[data-touch-ui] #news-pane:not(:has([aria-expanded="true"])) :is(.leader-category-accordion,.routine-card):nth-child(-n+4) {
+    transition:translate var(--content-enter) var(--ease),opacity var(--content-enter) var(--ease),scale var(--control-release) var(--ease);
+    @starting-style {translate:8px 0;opacity:.35}
+  }
+  :root[data-touch-ui] #calendar .date-board button[aria-pressed="true"] {
+    transition:scale var(--control-release) var(--ease),opacity var(--control-release) var(--ease);
+    @starting-style {scale:.90;opacity:.65}
+  }
+  :root[data-touch-ui] :is(#page-main,.site-end) details[open] > :not(summary,.table-container,.meet-cards) {
+    transition:translate var(--content-enter) var(--ease),opacity var(--content-enter) var(--ease);
+    @starting-style {translate:0 -4px;opacity:.35}
+  }
+  /* 日曆控制項即使正在進場，手指按下時也立即回應。 */
+  :root[data-touch-ui] #calendar :is(#events-grid,#date-board) :is(summary,button)[data-press] {
+    transition-duration:100ms;
+  }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    .library-groups details::details-content {
+      interpolate-size:allow-keywords;
+      height:0;
+      overflow:clip;
+    }
+    .library-groups details[open]::details-content {height:auto}
+    :root[data-touch-ui] .library-groups details::details-content {
+      transition:height 230ms var(--ease),content-visibility 230ms allow-discrete;
+    }
+    :root[data-touch-ui] .library-groups details[open]::details-content {transition-duration:280ms}
+  }
 }

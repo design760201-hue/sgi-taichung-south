@@ -1,0 +1,111 @@
+/* 閱讀欄、分類與操作共用手機版頁首、底列的留白。 */
+#about > .container { max-width: 850px }
+#about .bulletin .period { margin: 3px 0 0; font-size: 16px }
+#about #announcement-panel.active {
+  --inset: clamp(14px, 3.8vw, 28px);
+  margin-top: 16px !important;
+  border-radius: 18px;
+  padding: 0 var(--inset) 8px !important;
+  overflow: visible;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+#announcement-panel [hidden] { display: none !important }
+#announcement-panel .announcements-tabs {
+  position: sticky; top: var(--bar); z-index: 2;
+  min-width: 0; max-width: none; width: auto; gap: 0;
+  padding: 0 6px; margin-inline: calc(-1 * var(--inset)); border-radius: 18px 18px 0 0;
+  background: white; border-bottom: 1px solid var(--rule);
+}
+#announcement-panel .announcement-tab-btn {
+  color: var(--muted); justify-content: center;
+  flex: 1 1 0; min-width: 0; padding: 10px 0; min-height: 52px;
+  font-size: clamp(13px, 3.87vw, 17px); line-height: 1.45;
+  transition: color .15s; white-space: normal; letter-spacing: 0;
+}
+#announcement-panel .announcement-tab-btn.active { color: var(--blue); font-weight: 800 }
+#announcement-panel .announcement-tab-btn.active::after { left: 6%; right: 6%; bottom: -1px }
+#announcement-panel :is(button,a,input,select):focus-visible { outline: 2px solid var(--link); outline-offset: -2px }
+#news-pane { min-width: 0; padding-top: 4px }
+#news-pane :is(button,a,input,select,.routine-card,.leader-category-accordion) { scroll-margin-block: 62px 112px }
+#news-notice:not(:empty) { padding: 14px; margin-top: 15px; background: var(--haze) }
+.news-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px }
+.news-action {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  background: none; border: none; color: var(--link); font-size: 15px;
+  font-weight: 700; min-height: 44px; line-height: 1.4; padding: 8px 0;
+}
+.news-share { font-size: 14px; font-weight: 500; color: var(--muted) }
+.news-back svg { transform: rotate(180deg) }
+#news-feedback:not(:empty) {
+  position: fixed; bottom: calc(env(safe-area-inset-bottom) + 110px); z-index: 10;
+  left: 50%; transform: translateX(-50%); max-width: 85vw;
+  background: var(--blue); color: white; padding: 10px 18px; border-radius: 14px;
+}
+#news-feedback input { width: min(63vw, 320px); display: block; font-size: 16px; padding: 4px }
+#news-feedback button { color: white }
+
+/* 摘要與展開細節使用同一閱讀欄，取消舊卡片的浮起效果、固定高度及縮排。 */
+#news-pane :is(.routine-card,.leader-category-accordion,.other-item-card) {
+  border-radius: 0; border: 0; overflow: visible; box-shadow: none;
+  transform: none; transition: none; min-width: 0; padding: 0;
+}
+#news-pane :is(.routine-card,.leader-category-accordion) + * { border-top: 1px solid var(--rule) }
+#news-pane .routine-list { gap: 0 }
+#news-pane .routine-card { padding: 14px 0 5px }
+#news-pane .routine-title-bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: start; margin-bottom: 0 }
+#news-pane .routine-info { display: contents }
+#news-pane .routine-title { margin: 0 }
+#news-pane .routine-time-location { grid-area: 2 / 1 / 3 / -1 }
+#news-pane .toggle-details-btn { flex-grow: 1; justify-content: flex-start }
+#news-pane .routine-title, #news-pane .other-card-title { color: var(--blue); font-size: clamp(18px, 4.5vw, 22px); line-height: 1.45; letter-spacing: .01em; font-weight: 750; text-wrap: balance }
+#news-pane .routine-badge { flex: none; margin: 0; font-size: 13px; color: var(--link); background: var(--haze); border: none; border-radius: 7px; padding: 3px 7px }
+#news-pane .routine-badge.news-important { color: #7b4e01; background: #fff4d5 }
+#news-pane .routine-time-location { color: var(--muted); font-size: 14px; gap: 2px 12px; line-height: 1.5; font-variant-numeric: tabular-nums }
+#news-pane .routine-details > p { margin: 0 0 12px !important; color: var(--blue) !important; font-size: 16px !important; line-height: 1.65 !important }
+#news-pane :is(.toggle-details-btn,.leader-accordion-header) > svg { transform: rotate(90deg) }
+#news-pane [aria-expanded="true"] > svg { transform: rotate(-90deg) }
+#news-pane .routine-details { margin: 2px 0; border-top: 1px dashed var(--rule); padding: 12px 0 0 }
+#news-pane .routine-detail-row { display: block; margin-bottom: 8px }
+#news-pane .routine-detail-label { font-weight: 700; color: var(--blue); display: block; margin-bottom: 6px }
+#news-pane .routine-notes-list { margin: 0; padding-left: 1.5em }
+#news-pane .routine-notes-list li { font-size: 16px; margin-bottom: 9px; color: var(--blue); line-height: 1.65 }
+#news-pane .routine-notes-list li::marker { font-size: 14px; color: var(--muted) }
+#news-pane .routine-schedules { margin: 0 0 14px; padding: 0 10px; border: 0; background: var(--haze) }
+#news-pane .routine-schedule-item { flex-direction: row; flex-wrap: wrap; color: var(--blue); gap: 2px 8px; align-items: center; font-size: 15px; padding-block: 9px }
+#news-pane .routine-schedule-item a { color: var(--link); display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px }
+#news-pane .leader-announcements-container { margin: 0; gap: 0 }
+#news-pane .leader-accordion-header { width: 100%; padding: 12px 0; border: 0; color: var(--blue); gap: 8px; font: 700 17px/1.5 var(--font-zh) }
+#news-pane .leader-accordion-title { min-height: auto; flex: 1; text-align: left; color: inherit }
+#news-pane .leader-accordion-icon { background: var(--haze); color: var(--link); border: none; border-radius: 10px }
+.news-amount { font-size: 14px; color: var(--muted); font-weight: 500 }
+#news-pane .leader-accordion-content { max-height: none; overflow: visible; background: white; padding: 0 0 4px }
+#news-pane .leader-accordion-inner { padding: 0; border: 0 }
+#news-pane .leader-item-bullet { gap: 8px; margin-bottom: 12px }
+#news-pane .bullet-dot { color: var(--link) }
+#news-pane .bullet-text, .news-text { color: var(--blue); font-size: 16px; line-height: 1.75; word-break: normal }
+#news-pane .leader-accordion-content > .news-row { margin-bottom: 6px; border-top: 1px dashed var(--rule) }
+#news-pane .leader-accordion-content .news-share { margin-left: auto }
+#news-pane :is(.leader-link,.news-text a) { color: var(--link) !important; text-decoration: underline; text-underline-offset: 3px }
+
+/* 重要活動先列主題索引，單篇讀取保留表格與連結。 */
+.news-search { margin: 13px 0 6px; position: relative; display: block }
+.news-search svg { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: var(--muted) }
+#news-search { width: 100%; border: 1px solid #c5d4df; color: var(--blue); font: inherit; font-size: 16px; padding: 8px 10px 8px 39px; min-height: 46px; border-radius: 12px; background: white }
+#news-search::placeholder { color: var(--muted) }
+#news-topic { min-height: 44px; border: none; padding: 0 4px; font: inherit; font-size: 16px; color: var(--link); background-color: white; font-weight: 650; cursor: pointer }
+#news-count { font-size: 14px; color: var(--muted) }
+#news-empty { padding: 18px 0; border-top: 1px solid var(--rule) }
+.news-index { list-style: none; margin: 0; padding: 0 }
+.news-topic { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding-block: 13px; font-weight: 600; text-wrap: pretty; border-top: 1px solid var(--rule); line-height: 1.55 }
+.news-topic svg { flex: none; color: var(--muted) }
+#news-pane .other-item-card { margin: 9px 0 16px }
+#news-pane .other-item-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0 16px; padding: 12px 0; color: var(--blue); border-block: 1px solid var(--rule) }
+#news-pane .other-item-card dt { color: var(--muted) }
+#news-pane .other-item-card dd { margin: 0 }
+#news-pane .announcement-statistics th:first-child { position: sticky; left: 0; background: white; box-shadow: 1px 0 var(--rule) }
+#news-pane .announcement-statistics thead th:first-child { background: var(--haze) }
+@media (hover: hover) {
+  #news-pane :is(.news-topic,.leader-accordion-header):hover { background: var(--haze) }
+  .news-action:hover { text-decoration: underline; text-underline-offset: 4px }
+}

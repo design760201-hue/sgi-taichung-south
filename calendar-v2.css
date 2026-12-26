@@ -1,0 +1,315 @@
+/* 月曆與清單共用一組檢視切換與活動明細。 */
+#calendar .cal-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  scroll-margin-block:8px;
+}
+.cal-switch {
+  display:flex;
+  gap:3px;
+  background:var(--haze);
+  padding:4px;
+  border-radius:14px;
+}
+#calendar .cal-switch button {
+  background:none;
+  color:var(--muted);
+  border:0;
+  border-radius:11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-weight:600;
+  padding:6px 20px;
+  min-height:44px;
+}
+#calendar .cal-switch [aria-pressed="true"] {
+  background:var(--blue);
+  color:#fff;
+}
+.cal-switch svg {
+  fill:none;
+  width:19px;
+  height:19px;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.8;
+}
+#calendar-notice:not(:empty) {
+  margin-top:14px;
+  padding:10px 14px;
+  background:#fff6de;
+  border-radius:10px;
+  font-size:.95rem;
+}
+#calendar .full-range {
+  display:block;
+  font-size:.9rem;
+  text-wrap:balance;
+  margin-top:18px;
+}
+#calendar .planner[hidden] + #day-list {grid-column:1/-1}
+#calendar .month-line {margin-bottom:0}
+#calendar .month-line button:disabled {opacity:.36}
+#calendar .date-board {gap:2px 0}
+#calendar .date-board button {
+  min-height:44px;
+  max-width:44px;
+  border-radius:50%;
+  padding:0;
+  font-size:1rem;
+}
+#calendar .date-board button:disabled {color:#758692}
+#calendar #date-board button[aria-current="date"] {
+  color:var(--blue);
+  background:none;
+  box-shadow:inset 0 0 0 1.5px var(--link);
+}
+#calendar #date-board button[aria-pressed="true"] {
+  background:var(--blue);
+  color:white;
+  box-shadow:none;
+}
+#calendar #date-board [data-event]::after {
+  width:6px;
+  height:6px;
+  left:calc(50% - 3px);
+  bottom:4px;
+  background:#bc7000;
+}
+#calendar #date-board [aria-pressed="true"]::after {background:var(--gold)}
+#calendar .cal-key {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  font-size:.84rem;
+  color:var(--muted);
+  margin-top:14px;
+}
+.cal-key span {display:inline-flex;align-items:center;gap:5px}
+.cal-key span::before {
+  content:"";
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--blue);
+}
+.cal-key span:first-child::before {background:none;border:1.5px solid var(--link)}
+.cal-key span:last-child::before {background:#bc7000;width:7px;height:7px}
+#calendar .agenda-top {scroll-margin-bottom:96px;gap:8px;flex-wrap:wrap}
+#calendar .agenda-top h2 {display:flex;align-items:center;gap:10px}
+#clear-day {min-height:44px;font-weight:600;color:var(--link);font-size:.93rem}
+#picked-note:not(:empty) {font-size:.9rem;padding:0 0 8px;color:var(--muted)}
+#calendar .cal-count {
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.87rem;
+  line-height:1.4;
+  background:var(--haze);
+  color:var(--link);
+  font-weight:600;
+}
+/* 分區開關和單場活動各自獨立，避免巢狀 summary 的箭頭一起翻轉。 */
+#calendar #agenda-title {flex:1 1 11rem;min-width:0}
+#calendar .agenda-other {margin-top:12px}
+#calendar .agenda-items[hidden] {display:none}
+#calendar .agenda-fold {
+  width:100%;min-height:52px;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;text-align:left;border:0;border-radius:14px;
+  color:var(--ink);font:inherit;letter-spacing:inherit;
+  background:var(--frost);box-shadow:var(--button-shadow);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+#calendar .agenda-fold[aria-expanded="true"] {background:var(--blue-glass)}
+#calendar .agenda-label {min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#calendar .agenda-context {
+  display:inline-block;margin-left:.55em;color:var(--muted);font:500 var(--size-meta)/1.5 var(--font-zh);
+  letter-spacing:0;vertical-align:middle
+}
+#calendar .agenda-fold .cal-count {white-space:nowrap;flex:none;margin-left:auto;background:#ffffffc4}
+#calendar .agenda-fold::after {
+  content:"";flex:none;width:9px;height:9px;border:solid var(--link);border-width:0 2px 2px 0;
+  margin-inline:2px 4px;transform:translateY(-2px) rotate(45deg)
+}
+#calendar .agenda-fold[aria-expanded="true"]::after {transform:translateY(2px) rotate(225deg)}
+#calendar #upcoming .agenda-items .cal-row:first-child {border-top:none}
+#calendar #clear-day {flex:none}
+@media(prefers-reduced-motion:no-preference) {
+  #calendar .agenda-fold::after {transition:transform .18s ease-out}
+}
+@media(forced-colors:active) {
+  #calendar .agenda-fold {border:1px solid ButtonText}
+}
+#calendar #events-grid {
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  margin:6px auto 0;
+}
+#calendar .calendar-pagination {
+  flex-wrap:nowrap;
+  background:none;
+  color:var(--muted);
+  padding:8px 0 14px;
+  gap:6px;
+}
+#calendar .calendar-pagination button {
+  white-space:nowrap;
+  border-radius:10px;
+  font-size:.95rem;
+  font-weight:600;
+  padding:4px 14px;
+  background:var(--haze);
+  color:var(--link);
+}
+#calendar .calendar-pagination button:disabled {background:transparent;color:#758692}
+#calendar .calendar-pagination span {flex-basis:auto;order:0;font-size:.94rem;text-wrap:balance;font-variant-numeric:tabular-nums}
+#calendar #events-grid .cal-row, #calendar #upcoming .cal-row {
+  background:none;
+  border:0;
+  border-top:1px solid var(--rule);
+  border-radius:0;
+  padding:0;
+  display:block;
+  overflow-wrap:anywhere;
+  scroll-margin-block:8px;
+  animation:none;
+}
+#calendar #events-grid .cal-row.cal-picked time {color:var(--link)}
+#calendar #events-grid .cal-row.cal-picked {box-shadow:inset 3px 0 0 var(--gold)}
+#calendar #upcoming summary, #calendar #events-grid summary {
+  display:grid;
+  align-items:center;
+  grid-template-columns:clamp(4.25rem, 6vw, 5.5rem) minmax(0,1fr) 20px;
+  gap:16px;
+  cursor:pointer;
+  padding:15px 0;
+  list-style:none;
+}
+#calendar #events-grid summary {padding-inline:12px}
+#calendar summary::-webkit-details-marker {display:none}
+#calendar #events-grid summary::after, #calendar #upcoming summary::after {
+  content:"";
+  width:9px;
+  height:9px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  justify-self:center;
+  margin:0;
+  transform:rotate(45deg);
+}
+#calendar #events-grid [open] summary::after, #calendar #upcoming [open] summary::after {transform:rotate(-135deg)}
+#calendar #events-grid time, #calendar #upcoming time {
+  display:block;
+  text-align:center;
+  font:600 clamp(1.22rem, 1.65vw, 1.58rem)/1.25 var(--font-en);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+}
+#calendar #events-grid time small, #calendar #upcoming time small {
+  display:block;
+  color:var(--muted);
+  font:500 .86rem/1.5 var(--font-zh);
+}
+#calendar #events-grid b, #calendar #upcoming b {
+  display:block;
+  font-size:clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height:1.4;
+}
+#calendar .event-basics {margin-top:5px;gap:4px 16px;line-height:1.45;font-size:.95rem}
+#calendar .cal-row[open] summary b {color:var(--link)}
+#calendar #upcoming .cal-row p, #calendar #events-grid .cal-row p {
+  color:var(--muted);
+  white-space:pre-line;
+  font-size:1rem;
+  line-height:1.75;
+  padding:0 0 14px;
+  animation:none;
+}
+#calendar .cal-row a {color:var(--link);text-decoration:underline;text-underline-offset:3px}
+#calendar .cal-actions {display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding-bottom:16px}
+#calendar .cal-actions span[role] {color:var(--muted);font-size:.9rem;max-width:100%}
+#calendar .cal-actions input {display:block;width:100%;font:inherit;font-size:1rem;padding:8px;margin-top:4px}
+#calendar .share-event, #calendar .cal-retry {
+  background:var(--haze);
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  color:var(--link);
+  padding:5px 16px;
+  font-size:.95rem;
+  font-weight:600;
+  justify-self:start;
+  text-decoration:none;
+}
+#calendar .share-event span {display:flex;gap:8px;align-items:center}
+#calendar .share-event svg {width:18px;height:18px}
+#calendar #events-grid>p {padding:14px 0;color:var(--muted)}
+@media(min-width:769px) {
+  #events-grid .event-text {
+    display:grid;
+    grid-template-columns:minmax(0,4fr) minmax(0,5fr);
+    align-items:center;
+    gap:20px;
+  }
+  #events-grid .event-basics {margin-top:0}
+  #events-grid .cal-actions,#events-grid .cal-row p {margin-inline:calc(clamp(4.25rem, 6vw, 5.5rem) + 28px)}
+}
+@media(max-width:768px) {
+  #calendar .agenda {margin-top:14px;gap:16px}
+  #calendar .planner {padding:8px 10px 12px}
+  #calendar .cal-key {margin-top:8px}
+  #calendar .date-board {gap:0}
+  #calendar .cal-heading {gap:10px}
+  #calendar .cal-switch button {padding:5px 12px;font-size:.93rem;gap:6px}
+  #calendar #upcoming summary, #calendar #events-grid summary {
+    grid-template-columns:3.625rem minmax(0,1fr) 18px;
+    gap:12px;
+    padding:14px 0;
+  }
+  #calendar #events-grid .cal-row.cal-picked {
+    background:linear-gradient(to right,var(--haze),transparent);
+    box-shadow:none;
+  }
+  #calendar #events-grid .cal-row.cal-picked time {font-weight:700}
+  #calendar .event-basics {font-size:.9rem;gap:3px 10px;margin-top:4px}
+  #calendar .event-basics span {gap:4px}
+  #calendar .event-basics svg {width:16px;height:16px}
+  #calendar .calendar-pagination button {padding-inline:10px}
+  #calendar .calendar-pagination span {font-size:.88rem}
+  #calendar .full-range {text-align:center;margin-top:14px}
+}
+@media(max-width:419px) {
+  #calendar .cal-switch button {padding-inline:10px}
+  .cal-switch svg {display:none}
+}
+@media(max-width:365px) {
+  #calendar .planner {margin-inline:calc(50% - 50vw + 2px);padding-inline:4px}
+  #calendar #upcoming summary, #calendar #events-grid summary {grid-template-columns:3.375rem minmax(0,1fr) 14px;gap:9px}
+  #calendar .calendar-pagination button {padding-inline:8px;font-size:.87rem}
+  #calendar .calendar-pagination span {font-size:.83rem}
+}
+@media(min-height:560px) {
+  #calendar .calendar-pagination {position:sticky;top:var(--bar);z-index:2;background:#fff}
+  #calendar #events-grid .cal-row {scroll-margin-top:74px}
+}
+@media(hover:hover) {
+  #calendar .cal-switch button[aria-pressed="false"]:hover,#calendar .calendar-pagination button:enabled:hover,
+  #calendar .cal-retry:hover,#calendar .share-event:hover {background:#dcecf4;color:var(--blue)}
+  #calendar .cal-row summary:hover b {color:var(--link)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #calendar #events-grid summary::after, #calendar #upcoming summary::after {transition:transform .18s var(--ease)}
+}
+
+#calendar .agenda-top[hidden] {display:none}
+
+#calendar #day-list{container-type:inline-size}
+@container (width < 17.75rem){
+  #calendar .agenda-context{display:block;margin-left:0}
+}

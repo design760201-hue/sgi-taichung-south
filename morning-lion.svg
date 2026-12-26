@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="480" viewBox="0 0 270 480">
+  <title>迎向晨光的雄獅</title>
+  <defs>
+    <path id="glint" d="M0-16C1-5 4-2 12 0 4 2 1 5 0 16-1 5-4 2-12 0-4-2-1-5 0-16Z"/>
+  </defs>
+  <path fill="#46c6e9" d="M0 0h270v480H0z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="10" width="250" height="460" rx="21" stroke="white" stroke-width="2.8"/>
+    <g stroke="#112839" stroke-width="4">
+      <g fill="#ffdc32" stroke-width="3.4">
+        <use href="#glint" transform="translate(48 71) scale(1.24)"/>
+        <use href="#glint" transform="translate(219 378) scale(1.16)"/>
+      </g>
+      <g fill="#fff" stroke="none">
+        <use href="#glint" transform="translate(74 48) scale(.69)"/>
+        <use href="#glint" transform="translate(202 400) scale(.62)"/>
+        <use href="#glint" transform="translate(228 96) scale(.78)"/>
+        <use href="#glint" transform="translate(47 352) scale(.73)"/>
+      </g>
+      <path d="M102 81 92 63m44 6 1-32m35 37 14-23" stroke-width="5"/>
+      <g transform="rotate(-7 135 228)">
+        <!-- Wind-swept mane -->
+        <path fill="#ffdc32" stroke-width="5.8" d="M117 118Q145 91 184 96q-12 7-16 18 42-6 64 21-14-4-23-1 42 22 38 72-7-9-16-11c12 25 8 45 18 60q-9 0-17-5 6 29-19 58-3-10-8-12-6 30-40 47l2-15q-11 21-40 35 0-13-5-22-20 7-44-4 10-5 13-13-33 0-54-35 11 3 19 0-23-11-30-45l12 5q-17-25-15-56 13 8 19 7-9-27 8-59 5 10 15 13 3-26 36-43-1 8 4 15Z"/>
+        <g stroke-width="4">
+          <path d="M39 211q2 6 8 10M55 271q6 10 17 14m23 23q11 8 23 8m45-7q24-13 32-34m25-72-5 8"/>
+        </g>
+        <!-- Ears and face -->
+        <g fill="#fff" stroke-width="5.4">
+          <path d="M70 193c-30-12-16-51 9-42q10 3 16 14m84-3c18-30 49-17 42 8q-3 12-17 16"/>
+          <path d="M90 169c14-10 36-20 57-18 41 2 58 22 56 55-1 15-8 24-12 38-4 12-2 22-10 33-10 16-24 28-46 28s-38-9-46-24c-4-8-4-17-10-31-8-17-15-25-15-45 1-14 5-26 12-33"/>
+        </g>
+        <path d="M69 168q5-5 11 1m114-5q6-8 12-4" stroke-width="5.7"/>
+        <!-- Forelock -->
+        <path fill="#ffdc32" stroke-width="5.3" d="M91 145q11-13 28-15c10-1 24-1 42 9 6 3 14 2 21-1q-3 17-25 19 8 5 15 5c-16 12-36 8-50 0q-15 16-39 13 14-10 15-22"/>
+        <path d="M110 145q10-5 26 1" stroke-width="3.8"/>
+        <!-- Brows and laughing eyes -->
+        <path d="M87 194q6-7 15-7m56 0q11-1 19 5" stroke-width="5.3"/>
+        <path d="M89 218c3-13 17-17 24-6m41-1q11-16 24 3" stroke-width="6.2"/>
+        <path d="M121 218q3 7 1 12m22-13q-2 7 0 12" stroke-width="4"/>
+        <!-- Smile -->
+        <path fill="#112839" stroke-width="5" d="M104 255q23 8 30-3 9 11 30 3-5 35-30 35-22 0-30-35Z"/>
+        <path fill="#ffdc32" stroke="none" d="M116 277q18-13 36-2c-9 16-26 16-36 2Z"/>
+        <path fill="#fff" stroke-width="5.1" d="M94 250c7 15 35 20 40-2 5 22 31 19 41 2"/>
+        <path fill="#112839" d="M115 233c14-5 26-5 37-1 5 1-11 16-18 18-8-2-23-15-19-17Z"/>
+        <path d="M95 237 57 226m32 19-35 4m121-14 36-10m-32 20 36 3" stroke-width="4.2"/>
+        <path d="M104 246h.5m58-2h.5" stroke-width="5.5"/>
+      </g>
+      <!-- A little sun over the horizon -->
+      <path d="M102 422a32 32 0 1 1 64 0" fill="#ffdc32"/>
+      <path d="m99 390-9-8m44-3v-10m34 18 8-9m-87 32-14-3m103 2 10-3"/>
+      <path d="M56 422h156m-121 14h86" stroke="white" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

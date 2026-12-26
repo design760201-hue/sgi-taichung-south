@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>台中南區男子部 | 台灣創價學會 台中南區</title>
   <meta name="description" content="台灣創價學會台中南區男子部近期活動、行事曆、南區傳達、座談會與晨光抽卡。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f5fcff">
   <link rel="icon" type="image/png" href="apple-touch-icon.png?v=9.0">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9.0">
   <link rel="manifest" href="manifest.json?v=9.0">
   <link rel="stylesheet" href="style.css?v=20261201-calendar-stable3">
   <link rel="stylesheet" href="south.css?v=20261214-pages1">
-  <link rel="stylesheet" href="pages.css?v=20261214-pages1">
+  <link rel="stylesheet" href="pages.css?v=20261226-g1">
+  <link rel="stylesheet" href="mobile.css?v=20261226-e3">
   <link rel="stylesheet" href="banner.css?v=20261214-2">
+  <link rel="stylesheet" href="ink.css?v=20261226-g1">
+  <link rel="stylesheet" href="type.css?v=20261226-e3">
+  <script src="page-motion.js?v=20261226-e3"></script>
   <script>
     (() => {
       const pages = {"#calendar": "calendar.html", "#about": "news.html", "#meeting-members": "meetings.html", "#sokaban-duty": "duty.html", "#study": "downloads.html", "#morning": "morning.html"};
@@ -25,36 +29,131 @@
   </script>
 </head>
 <body data-page="index">
+<a class="skip-to" href="#page-main">跳到主要內容</a>
 <header id="main-header">
   <div class="container header-container">
-    <a class="brand-home" href="index.html" aria-current="page" aria-label="創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
+    <a class="brand-home" href="index.html" aria-current="page" aria-label="SGI 創價學會台中南區，回首頁"><span class="brand-mark">SGI<span aria-hidden="true"><i></i><i></i><i></i></span></span><span>創價學會 台中南區</span></a>
     <nav aria-label="主要導覽"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
 <li><a class="nav-link" href="news.html">南區傳達事項</a></li>
 <li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
 <li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
-<li><a class="nav-link" href="downloads.html">資料下載</a></li>
+<li><a class="nav-link" href="downloads.html">資料庫</a></li>
 </ul></nav>
     <a class="sun-link" href="morning.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3 7l3 3m15-3-3 3"/></svg>晨光抽卡</a>
     <button type="button" class="hamburger" id="hamburger" aria-label="主選單" aria-controls="mobile-dropdown-menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="mobile-dropdown-menu" id="mobile-dropdown-menu">
-      <ul class="mobile-dropdown-list"><li><a href="index.html" aria-current="page">首頁</a></li><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
+      <ul class="mobile-dropdown-list"><li><a class="nav-link" href="calendar.html">活動行事曆</a></li>
 <li><a class="nav-link" href="news.html">南區傳達事項</a></li>
 <li><a class="nav-link" href="meetings.html">座談會人員表</a></li>
 <li><a class="nav-link" href="duty.html">創價班執勤表</a></li>
-<li><a class="nav-link" href="downloads.html">資料下載</a></li>
-<li><a href="morning.html">晨光抽卡</a></li></ul>
+<li><a class="nav-link" href="downloads.html">資料庫</a></li>
+<li><a href="morning.html">晨光抽卡</a></li>
+        <li class="menu-help"><a href="#contact">聯絡資訊</a><a href="https://www.twsgi.org.tw" target="_blank" rel="noopener noreferrer">學會官網<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li>
+      </ul>
     </div>
   </div>
   <div class="reading-progress" aria-hidden="true"></div>
 </header>
-<main>
+<main id="page-main" tabindex="-1">
 <section id="hero" aria-label="台中南區焦點">
   <div class="banner-track" id="banner-track">
-    <div class="banner-slide" aria-hidden="false">
-      <picture>
-          <source media="(max-width: 680px)" srcset="south-mobile.webp">
-          <img draggable="false" class="sunrise-art" width="2061" height="763" fetchpriority="high" src="south-morning.webp" alt="三位青年搭著肩，一起眺望晨光中的台中山城">
-        </picture>
+    <div class="banner-slide welcome" aria-hidden="false">
+      <div class="friends">
+        <svg class="sunrise-art" viewBox="0 0 1836 856" preserveAspectRatio="xMidYMax meet" role="img" aria-label="三位男子部夥伴搭著肩，揮手歡迎大家" fill="#fff" stroke="#0c151b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 後方夥伴，連帽衫與領子 -->
+          <path fill="#ffda32" d="M310 516Q313 420 691 391Q725 308 856 324C1024 302 1105 284 1135 385Q1371 409 1511 441L1546 845H310Z"/>
+          <path d="M834 331L845 442 929 519 994 435 973 318Z"/>
+          <path fill="none" d="M862 466Q905 487 969 470"/>
+          <path fill="#ffda32" d="M901 532Q753 476 693 393Q703 327 812 324L841 383Q810 352 761 381Q807 436 929 520Q1034 410 1057 365M955 532Q1112 446 1135 385C1129 362 1115 361 1106 352Q1091 296 974 316L987 378Q1030 364 992 427L929 520"/>
+          <path fill="none" d="M1032 343Q1073 340 1057 365M663 476Q687 549 720 599L706 467M1157 443Q1136 502 1125 565"/>
+          <g stroke-width="10">
+            <path d="M842 507C844 492 867 498 864 516Q847 655 854 693Q864 703 853 715Q854 735 842 731Q830 731 831 716Q819 710 828 690Q823 657 842 507Z"/>
+            <path d="M992 498C992 484 1013 479 1015 495Q1026 571 999 683Q1005 701 994 705Q992 724 981 724Q971 722 973 705Q963 696 975 682Q1005 559 992 498Z"/>
+          </g>
+          <g class="friend-nod">
+            <path fill="#0c151b" d="M839 378Q911 469 978 341Z"/>
+            <path d="M775 339C711 364 696 252 758 270L702 174 854 60 990 90 1009 208C1058 169 1077 272 1003 289C990 410 852 449 775 324"/>
+            <path fill="none" stroke-width="10" d="M741 295Q751 285 766 303M1011 253Q1017 219 1026 227M875 230Q874 257 884 262"/>
+            <path fill="#0c151b" d="M776 305L754 267Q725 268 706 242Q681 243 662 221Q696 220 681 156L664 173Q659 131 706 105Q687 91 686 66Q717 90 760 48Q838-22 904 39Q950 14 982 57Q1010 94 1045 78Q1044 95 1027 105Q1050 119 1052 149L1036 138Q1044 171 1027 201Q1003 192 997 238L989 182Q955 164 949 124Q935 81 905 96Q863 71 861 135Q850 187 814 196Q831 160 814 113Q795 147 772 213L764 177 746 228Z"/>
+            <path fill="none" stroke="white" stroke-width="8" d="M739 102C768 91 774 62 796 55M777 112Q792 82 813 74M951 70Q970 77 979 104"/>
+            <path fill="none" stroke-width="13" d="M771 204Q792 172 828 184M895 165Q914 133 949 150M795 249Q808 216 841 232M909 213Q926 181 957 203"/>
+            <path fill="#ffda32" stroke-width="11" d="M842 305Q894 284 947 276C954 368 876 385 842 305Z"/>
+          </g>
+
+          <!-- 左側夥伴，條紋上衣和眼鏡 -->
+          <path d="M120 845C154 598 233 548 392 542Q591 527 718 603Q774 637 790 845Z"/>
+          <path fill="none" stroke-width="17" d="M259 590Q522 596 735 632M243 658C336 649 656 669 711 691M220 728Q573 730 696 762M208 798Q556 802 677 821M766 690L713 708M775 751L693 784M784 817L672 838"/>
+          <path d="M213 597Q233 573 274 559Q303 645 290 718Q271 838 173 844H104L173 638Z" stroke="none"/>
+          <path fill="none" d="M720 677L672 845M285 637Q322 781 221 843"/>
+          <path fill="none" stroke-width="16" d="M234 609Q273 627 293 671M200 644Q261 670 282 741M172 688Q231 719 244 808M151 746Q198 769 199 836"/>
+          <path d="M389 557C406 635 573 686 622 560L554 531Z"/>
+          <path d="M431 454Q444 511 426 549C446 602 565 638 590 548L569 542 572 454Z"/>
+          <g class="friend-glasses">
+            <path d="M366 268L508 177 606 235 615 319C660 309 648 378 629 390C640 480 578 582 455 469L416 448C342 495 300 386 372 370Z"/>
+            <path fill="#0c151b" d="M401 397Q378 365 350 373L334 381Q302 362 310 301L292 320Q297 253 356 203Q373 165 426 165Q476 111 523 157Q576 145 607 200Q637 218 637 283L622 263 615 318 591 267Q574 222 539 203Q532 265 485 289Q496 250 483 219Q464 280 413 314L414 267Q370 318 401 397Z"/>
+            <path stroke="white" stroke-width="8" fill="none" d="M354 250Q370 212 391 196M385 246Q398 218 417 204"/>
+            <path fill="none" stroke-width="11" d="M359 404Q374 394 389 422M395 364L422 355M506 328Q523 315 536 325M614 337L628 385M544 355Q567 377 553 388M421 300Q439 279 465 286M540 271Q558 247 585 264"/>
+            <g fill="none">
+              <circle cx="466" cy="352" r="43"/>
+              <circle cx="576" cy="328" r="40"/>
+            </g>
+            <g class="friend-eyes" stroke="none" fill="#0c151b">
+              <ellipse cx="477" cy="350" rx="12" ry="16"/>
+              <ellipse cx="582" cy="327" rx="12" ry="16"/>
+            </g>
+            <path fill="#ffda32" stroke-width="10" d="M493 427L581 411C582 491 523 490 493 427Z"/>
+          </g>
+          <path d="M34 845Q-27 787 85 597Q96 567 190 607Q218 610 197 662Q174 805 137 845Z"/>
+          <path fill="none" stroke-width="16" d="M69 636Q104 708 195 675M46 688Q79 769 180 735M21 753Q63 844 164 798"/>
+          <g class="friend-wave">
+            <path d="M103 601L131 541Q112 521 104 477L65 429C48 409 69 390 85 408L131 448 105 377C96 352 123 341 134 367L161 429 145 344C140 313 172 308 176 337L194 419 200 340C201 310 233 312 232 342L230 412Q230 457 239 460L274 423C296 404 317 422 302 443L275 483Q250 541 215 550L189 624Q139 641 103 601Z"/>
+            <path fill="none" stroke-width="10" d="M188 505Q192 480 218 466M130 539L143 548"/>
+          </g>
+          <path d="M431 539Q408 520 403 516Q418 607 395 607L383 607Q376 627 357 617Q341 630 322 612Q302 624 286 591C248 500 333 453 433 505Z"/>
+          <path fill="none" stroke-width="10" d="M304 554Q311 598 323 613M335 541Q344 600 357 617M371 531L383 607"/>
+          <!-- 右側夥伴，袖口隨彎肘轉動 -->
+          <path fill="#48bfea" d="M1016 845Q1043 591 1115 559L1205 506Q1240 450 1303 448L1428 474C1528 500 1604 501 1667 619L1682 694 1626 737 1642 845Z"/>
+          <path d="M1253 447Q1290 491 1264 530L1296 845H1460L1422 545Q1393 508 1406 402Z"/>
+          <path fill="none" d="M1266 542Q1347 592 1418 543M1285 586Q1354 615 1405 585M1170 845L1180 667M1103 721L1175 829M1109 614Q1143 662 1161 741M1460 641L1497 845M1234 845L1249 585M1593 592L1636 803M1516 706L1613 689 1631 797Q1599 834 1535 811Z"/>
+          <path fill="#48bfea" d="M1262 464Q1209 455 1179 605L1237 573 1295 619Q1249 506 1262 464ZM1400 464Q1441 467 1506 590L1463 570 1425 637Q1435 541 1400 464Z"/>
+          <circle cx="1275" cy="656" r="10"/>
+          <circle cx="1270" cy="775" r="10"/>
+          <g class="friend-blue">
+            <path d="M1207 285C1168 289 1175 358 1199 363C1214 524 1345 506 1409 411C1470 444 1519 336 1459 322L1469 180 1297 140 1214 177Z"/>
+            <path fill="#0c151b" d="M1199 369L1207 278 1206 201 1185 210 1208 172 1183 166Q1201 145 1234 140L1212 112 1266 117 1251 87 1324 107 1306 77Q1347 79 1398 111L1383 77Q1413 87 1448 131L1453 101Q1474 121 1470 161L1501 145 1488 178Q1516 183 1530 211L1509 207Q1545 279 1485 341Q1460 306 1418 351L1433 294 1425 208Q1399 201 1373 213L1390 185Q1343 190 1321 211L1336 175Q1294 187 1270 205L1285 166Q1218 182 1210 278Z"/>
+            <path fill="none" stroke="#fff" stroke-width="8" d="M1304 133Q1323 128 1346 132M1329 157Q1343 151 1365 151"/>
+            <path fill="none" stroke-width="10" d="M1283 305Q1268 327 1261 333Q1261 338 1270 348M1430 378Q1442 353 1460 358"/>
+            <path fill="none" stroke-width="15" d="M1241 225Q1261 220 1283 248M1333 261Q1377 247 1396 267"/>
+            <g class="friend-look" fill="#0c151b">
+              <path fill="none" stroke-width="10" d="M1235 270Q1251 252 1270 281M1336 297Q1353 275 1379 307"/>
+              <ellipse cx="1238" cy="284" rx="6" ry="11"/>
+              <ellipse cx="1340" cy="309" rx="6" ry="11"/>
+            </g>
+            <path fill="#ffda32" stroke-width="10" d="M1246 371Q1287 381 1338 385C1321 441 1255 463 1246 371Z"/>
+          </g>
+          <path d="M1468 480C1478 527 1431 527 1434 469C1469 422 1571 460 1582 510Q1589 565 1552 561Q1534 580 1520 566Q1501 578 1489 556Q1460 564 1472 514Q1473 486 1468 480Z"/>
+          <path fill="none" stroke-width="10" d="M1506 486Q1508 519 1489 556M1536 497Q1534 539 1520 566M1559 509Q1562 529 1552 561"/>
+          <g class="friend-pump">
+            <path fill="#48bfea" d="M1617 677Q1634 632 1660 609L1797 620C1867 774 1783 868 1632 792"/>
+            <path fill="none" d="M1665 633Q1644 711 1661 747M1685 648L1738 707"/>
+            <path fill="#48bfea" d="M1646 623Q1621 512 1686 528L1758 528Q1807 515 1810 617Q1751 704 1646 623Z"/>
+            <g class="friend-fist">
+              <path d="M1672 559L1652 442Q1589 421 1576 372Q1565 334 1592 330Q1604 263 1689 303Q1737 322 1725 427L1772 560Q1732 591 1672 559Z"/>
+              <path fill="none" stroke-width="11" d="M1592 330C1661 352 1629 400 1596 368M1659 306Q1633 316 1618 339M1676 324C1611 366 1658 410 1680 380Q1688 365 1673 362M1663 388Q1663 412 1679 420M1691 355L1680 366"/>
+            </g>
+          </g>
+
+          <!-- 小星與動作線 -->
+          <g fill="#ffda32">
+            <path class="spark-left" d="M275 120Q282 153 321 159Q290 169 282 207Q270 173 235 168Q270 155 275 120Z"/>
+            <path class="spark-right" d="M1590 177Q1597 204 1630 214Q1601 220 1593 256Q1586 227 1556 219Q1586 206 1590 177Z"/>
+          </g>
+          <g stroke-width="15" fill="none">
+            <path class="wave-marks" d="M57 310L99 320M85 256L124 287M136 216L158 266"/>
+            <path class="pump-marks" d="M1721 201L1705 247M1779 225L1741 265M1807 278L1764 292"/>
+          </g>
+        </svg>
+      </div>
         <div class="container hero-message">
           <div class="hero-wording">
             <h1 id="south-title">台中南區<span>男子部<svg class="ink-line" viewBox="0 0 234 18" aria-hidden="true"><path fill="#efad31" d="M2 10Q93 -4 232 9L199 10l18 3Q115 5 6 17Z"/></svg></span></h1>
@@ -66,7 +165,7 @@
   <template id="friendship-banner" data-end="2026-12-28T00:00:00+08:00">
     <div class="banner-slide friendship" role="group" aria-roledescription="橫幅" aria-label="第 2 張，共 2 張" aria-hidden="true" inert>
       <picture>
-        <source media="(max-width: 680px)" srcset="friendship-mobile.webp">
+        <source media="(max-width: 680px) and (min-height: 441px), (max-width: 519px)" srcset="friendship-mobile.webp">
         <img width="2053" height="766" decoding="async" draggable="false" src="friendship-wide.webp" alt="台灣創價學會，台中南區地區友好總會">
       </picture>
       <span class="friendship-brand" aria-hidden="true"></span>
@@ -78,7 +177,7 @@
 <section class="latest container" aria-labelledby="agenda-title">
   <div class="latest-heading">
     <h2 id="agenda-title">近期活動</h2>
-    <a class="calendar-link" href="calendar.html">完整行事曆<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    <a class="calendar-link" href="calendar.html" aria-label="開啟活動行事曆"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></a>
   </div>
   <div id="upcoming" aria-live="polite"><p>正在讀取近期活動…</p></div>
 </section>
@@ -87,8 +186,8 @@
   <div class="container">
     <span class="copyright">© <span id="footer-year">2026</span> 台灣創價學會<span class="foot-area"> 台中南區</span></span>
     <div class="end-links">
-      <details class="contact">
-        <summary>聯絡資訊</summary>
+      <details class="contact" id="contact">
+        <summary>聯絡資訊<span class="contact-extra">與學會官網</span></summary>
         <div>
           <a href="tel:0423391600">04-23391600</a>
           <p>臺中市霧峰區四德里中投西路二段76號</p>
@@ -102,11 +201,13 @@
 <nav class="mobile-bottom-nav" aria-label="手機快捷導覽"><a class="mobile-bottom-nav-item" href="calendar.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>行事曆</span></a>
 <a class="mobile-bottom-nav-item" href="news.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h4l13-6v16L7 14H3zM7 10v4m2 1 1 5H6l-1-6"/></svg><span>傳達事項</span></a>
 <a class="mobile-bottom-nav-item" href="meetings.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/></svg><span>座談會</span></a>
-<a class="mobile-bottom-nav-item" href="duty.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>創價班</span></a>
-<a class="mobile-bottom-nav-item" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>下載</span></a>
+<a class="mobile-bottom-nav-item" href="duty.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6l8-3 8 3v6q-1 6-8 10-7-4-8-10ZM9 12l2 2 4-4"/></svg><span>執勤表</span></a>
+<a class="mobile-bottom-nav-item" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg><span>資料庫</span></a>
 </nav>
-  <script src="script.js?v=20261214-pages1"></script>
-  <script src="south.js?v=20261214-pages2"></script>
+  <script src="script.js?v=20261226-mobile1"></script>
+  <script src="south.js?v=20261226-f1"></script>
+  <script src="mobile.js?v=20261226-mobile1"></script>
+  <script src="greeting.js?v=20261226-g1" defer></script>
   <script src="banner.js?v=20261214-2" defer></script>
 </body>
 </html>
