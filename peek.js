@@ -3,10 +3,9 @@
   'use strict';
   const page = document.body.dataset.page;
   const duty = page === 'duty';
-  if (page !== 'news' && page !== 'duty') return;
   const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   const mobile = matchMedia('(max-width:768px)');
-  if (!motion.matches || !Element.prototype.animate) return;
+  if (!Element.prototype.animate) return;
 
   // 正面五官以雙眼中點為原點；髮型和衣服區分三位夥伴。
   const hair = {
@@ -256,7 +255,7 @@
 
   // 桌面只用視窗兩側的空白區。執勤表比較寬，必要時改用表格下方的留白。
   function desktopSpace(ceiling) {
-    const content = document.querySelector('#page-main > section > .container');
+    const content = document.querySelector('#page-main > section > .container, #page-main > section.container');
     const footer = document.querySelector('footer.site-end');
     if (!content || !footer) return;
     const box = content.getBoundingClientRect();
@@ -275,23 +274,25 @@
         width = available;
       }
     }
-    if (width < 76) return;
+    // 窄視窗使用小型側身人物，點按仍會穿透並收起。
+    if (width < 76) {
+      start = ceiling;
+      width = Math.min(116, (floor - ceiling) * ratio);
+      if (width <= 0) return;
+    }
     const top = start + (floor - start - width / ratio) * .42;
     return {width, top, edge: duty ? 'right' : 'left'};
   }
 
   // 手機的側邊動畫以 390 × 844 為基準。下方探頭貼齊浮動導覽列。
   function findSpace() {
-    if (document.querySelector(
-      '.roster-history[open], #news-pane [aria-expanded="true"], #news-pane article, #news-feedback:not(:empty), ' +
-      'dialog[open], .modal-overlay.active, #hamburger[aria-expanded="true"], .contact[open]'
-    )) return;
+    if (document.querySelector('dialog[open], .modal-overlay.active, #hamburger[aria-expanded="true"], .contact[open]')) return;
     const ceiling = document.querySelector('#main-header').getBoundingClientRect().bottom + 8;
     if (!mobile.matches) return desktopSpace(ceiling);
     const dock = document.querySelector('.mobile-bottom-nav');
     if (!dock?.offsetHeight) return;
     const floor = dock.getBoundingClientRect().top - 14;
-    if (floor - ceiling < 275) return;
+    if (floor <= ceiling) return;
     const edge = chooseEdge();
     if (edge === 'bottom') {
       const rect = dock.getBoundingClientRect();
@@ -301,7 +302,6 @@
     }
     const artWidth = duty ? 990 : 900;
     const width = Math.min(305, innerWidth * .68, (floor - ceiling) * 840/1720) * artWidth/840;
-    if (width < 150) return;
     const top = Math.max(ceiling, Math.min(innerHeight * .14, floor - width * 1720/artWidth));
     return {width, top, edge};
   }
@@ -383,22 +383,22 @@
     return arrive;
   }
 
-  let timer, visitor;
-  const lifetime = new AbortController();
+  let timer, visitor, lifetime;
   const listen = (target, event, fn) => target.addEventListener(event, fn, {passive:true,signal:lifetime.signal});
   function close() {
     clearTimeout(timer);
-    lifetime.abort();
+    lifetime?.abort();
     visitor?.remove();
+    visitor = null;
   }
   function show() {
     if (document.hidden || !motion.matches || document.activeElement?.matches('input,select,textarea')) return close();
     const space = findSpace();
     if (!space) return close();
-    // 制服只在執勤表顯示，不消耗傳達事項的隨機名額。
+    // 制服只在執勤表顯示，不消耗一般人物的隨機名額。
     const friend = page === 'duty' ? 'duty' : chooseFriend();
     visitor = document.createElement('div');
-    visitor.className = page + '-peek';
+    visitor.className = duty ? 'duty-peek' : 'news-peek';
     visitor.setAttribute('aria-hidden','true');
     visitor.dataset.friend = friend;
     visitor.dataset.edge = space.edge;
@@ -412,15 +412,29 @@
     const arrival = bottom ? peekUp(visitor) : visit(visitor,friend);
     arrival.onfinish = arrival.oncancel = close;
   }
-  // 同一頁只招呼一次。暫停操作後才開始計時，閱讀、滑動或切頁時立即讓開。
-  function schedule() {
-    clearTimeout(timer);
-    if (visitor || !motion.matches) return close();
-    if (!document.hidden) timer = setTimeout(show, 3000 + Math.random()*3000);
+  // 每次進頁一次，包含由上一頁、下一頁快取還原。切換分頁不重播。
+  function enter() {
+    close();
+    if (!motion.matches) return;
+    lifetime = new AbortController();
+    function start() {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', start);
+      listen(document, 'visibilitychange', close);
+      for (const type of ['pointerdown','keydown','wheel','touchmove']) listen(window,type,close);
+      timer = setTimeout(() => {
+        show();
+        if (visitor) {
+          listen(window,'resize',close);
+          listen(window,'scroll',close);
+        }
+      }, 160);
+    }
+    if (document.hidden) listen(document,'visibilitychange',start);
+    else start();
   }
-  for (const type of ['scroll','resize','pointerdown','keydown']) listen(window,type,schedule);
-  listen(document,'visibilitychange',schedule);
-  listen(window,'pagehide',close);
-  listen(motion,'change',close);
-  schedule();
+  window.addEventListener('pagehide',close);
+  window.addEventListener('pageshow',event => { if (event.persisted) enter(); });
+  motion.addEventListener('change',close);
+  enter();
 })();

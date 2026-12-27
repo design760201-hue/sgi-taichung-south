@@ -1,35 +1,3 @@
-// 取消換頁、重整或目標頁不支援轉場都會跳過動畫，連結依舊照常開啟。
-function handleSkippedTransition(transition) {
-  transition?.ready.catch(error => {
-    if (error.name !== 'AbortError' && error.name !== 'InvalidStateError') throw error;
-  });
-}
-window.addEventListener('pageswap', event => {
-  handleSkippedTransition(event.viewTransition);
-  const url = event.activation?.entry?.url;
-  const fromKeyboard = document.activeElement?.matches('a:focus-visible');
-  if (event.viewTransition && (fromKeyboard || (url && new URL('.', url).href !== new URL('.', location.href).href))) {
-    event.viewTransition.skipTransition();
-  }
-});
-// 原生跨文件轉場不攔截連結，只有瀏覽紀錄往回走時改為反向。
-window.addEventListener('pagereveal', event => {
-  const transition = event.viewTransition;
-  if (!transition) return;
-  handleSkippedTransition(transition);
-  const activation = window.navigation?.activation;
-  const from = activation?.from;
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches ||
-      activation?.navigationType === 'reload' ||
-      (from?.url && new URL(from.url).pathname === location.pathname)) {
-    transition.skipTransition();
-    return;
-  }
-  const back = activation?.navigationType === 'traverse' && from &&
-    from.index > activation.entry.index;
-  document.documentElement.dataset.pageDirection = back ? 'back' : 'forward';
-});
-
 // 點按只標記目前控制項，交由原生 click、連結和 details 改變狀態。
 (() => {
   const enabled = matchMedia('(max-width:768px) and (prefers-reduced-motion:no-preference)');
@@ -71,3 +39,30 @@ window.addEventListener('pagereveal', event => {
   addEventListener('pagehide', reset);
   enabled.addEventListener('change', reset);
 })();
+
+// 空閒時只預取同站導覽的靜態 HTML，不執行頁內程式或讀取活動資料。
+function warmNavigation() {
+  const connection = navigator.connection;
+  if (location.protocol === 'file:' || connection?.saveData || /2g/.test(connection?.effectiveType)) return;
+  const links = document.querySelectorAll('#main-header a[href$=".html"]');
+  const urls = new Set(Array.from(links, link => link.href));
+  for (const href of urls) {
+    const url = new URL(href);
+    if (url.origin !== location.origin || url.pathname === location.pathname ||
+        (location.pathname.endsWith('/') && url.pathname.endsWith('/index.html'))) continue;
+    try {
+      const key = 'south:prefetch:' + url.pathname;
+      if (Date.now() - Number(sessionStorage.getItem(key)) < 300000) continue;
+      sessionStorage.setItem(key, Date.now());
+    } catch { return; }
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.fetchPriority = 'low';
+    hint.href = href;
+    document.head.append(hint);
+  }
+}
+window.addEventListener('load', () => {
+  if ('requestIdleCallback' in window) requestIdleCallback(warmNavigation);
+  else setTimeout(warmNavigation, 800);
+}, {once:true});

@@ -233,48 +233,17 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   }
 }
 
-/* 動態偏好切換的當下，快照也不能擋住下一次點按。 */
-::view-transition {pointer-events:none}
-@media(prefers-reduced-motion:reduce){
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none}
-}
-/* 同站手機換頁。僅擷取可視範圍，讓固定導覽與既有的膠囊動畫獨立。 */
-@media (max-width:768px) and (prefers-reduced-motion:no-preference) {
-  @view-transition { navigation:auto; }
-  :root {
-    --page-out:100ms;
-    --page-in:260ms;
-    --control-release:220ms;
-    --content-enter:250ms;
-  }
-  #main-header { view-transition-name:south-header; }
-  nav.mobile-bottom-nav { view-transition-name:south-dock; }
-  ::view-transition { background:linear-gradient(#f3fbff,#fff 65%); }
-  ::view-transition-group(south-header),
-  ::view-transition-group(south-dock) { z-index:2; animation:none; }
-  ::view-transition-old(south-header),
-  ::view-transition-old(south-dock) { display:none; }
-  ::view-transition-new(south-header),
-  ::view-transition-new(south-dock) { animation:none; mix-blend-mode:normal; }
-  ::view-transition-group(root) { animation:none; }
-  ::view-transition-old(root) {
-    animation:south-leave var(--page-out) var(--ease) both;
-    mix-blend-mode:normal;
-  }
-  ::view-transition-new(root) {
-    animation:south-enter var(--page-in) var(--page-out) var(--ease) both;
-    mix-blend-mode:normal;
-  }
-  :root[data-page-direction="back"] { --page-direction:-1; }
-  @keyframes south-leave {
-    to { transform:translateX(calc(-6vw * var(--page-direction,1))); opacity:0; }
-  }
+/* 直接顯示新頁。導覽保持原位，內容只做短距離滑入。 */
+@media(max-width:768px) and (prefers-reduced-motion:no-preference) {
+  :root { --control-release:220ms; --content-enter:250ms; }
+  #page-main { animation:south-enter 130ms var(--ease); }
   @keyframes south-enter {
-    from { transform:translateX(calc(10vw * var(--page-direction,1))); opacity:0; }
+    from { transform:translateX(6px); opacity:.9; }
   }
-  /* 轉場已接手首屏，避免標題和卡牌再做一次入場。 */
-  :root[data-page-direction] :is(#south-title,.hero-wording p,[data-enter].arrive),
-  :root[data-page-direction] #morning .arrive .draw-card:not(.selected) .draw-card-inner {
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root :is(#south-title,.hero-wording p,[data-enter].arrive),
+  :root #morning .arrive .draw-card:not(.selected) .draw-card-inner {
     animation:none;
   }
 }
