@@ -42,13 +42,13 @@ document.addEventListener('DOMContentLoaded', () => {
     return el;
   };
   function urlFor(tab, item) {
-    const url = new URL(location.pathname, location.href);
+    const url = new URL('news.html', location.href);
     url.searchParams.set('tab', tab);
     if (item) {
       url.searchParams.set('item', item);
       url.searchParams.set('issue', issue);
     }
-    return url.href;
+    return window.southRoute?.hrefFor(url) ?? url.href;
   }
 
   let messageTimer;
@@ -249,10 +249,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return opened;
   }
 
-  const pageTitle = document.title;
+  const active = () => document.body.dataset.page === 'news';
+  const pageTitle = window.southViews?.news.title || document.title;
   function restore() {
+    if (!active()) return;
     const saved = history.state?.news || {};
-    const params = new URLSearchParams(location.search);
+    const params = new URLSearchParams(window.southRoute?.address().search ?? location.search);
     const requested = params.get('tab') || 'routine';
     const current = tabs.find(el => el.dataset.tab === requested) || tabs[0];
     const tab = current.dataset.tab;
@@ -292,12 +294,13 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (trigger) trigger.scrollIntoView({block:'nearest', behavior:'instant'});
   }
   function save(focus) {
+    if (!active()) return;
     const news = {...history.state?.news, y:window.scrollY, focus};
     if (!$('#news-tools').hidden) Object.assign(news, {search:search.value, topic:topic.value});
     history.replaceState({...history.state, news}, '');
   }
   function navigate(tab, id) {
-    const isIndex = !new URLSearchParams(location.search).has('item');
+    const isIndex = !new URLSearchParams(window.southRoute?.address().search ?? location.search).has('item');
     save(id);
     history.pushState({news:{fromIndex:!!id && isIndex, y:id ? null : 0}}, '', urlFor(tab, id));
     restore();
@@ -331,6 +334,8 @@ document.addEventListener('DOMContentLoaded', () => {
     search.focus();
   });
   window.addEventListener('pagehide', () => save(document.activeElement?.dataset.item));
-  window.addEventListener('popstate', restore);
+  document.addEventListener('south:leave', () => save(document.activeElement?.dataset.item));
+  document.addEventListener('south:enter', restore);
+  document.addEventListener('south:news-history', restore);
   restore();
 });

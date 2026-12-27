@@ -1,8 +1,7 @@
 // 將首頁三位夥伴的向量五官接到側身姿勢，另繪左臂及手勢。圖形只使用本站固定路徑。
 (() => {
   'use strict';
-  const page = document.body.dataset.page;
-  const duty = page === 'duty';
+  let duty;
   const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   const mobile = matchMedia('(max-width:768px)');
   if (!Element.prototype.animate) return;
@@ -255,7 +254,7 @@
 
   // 桌面只用視窗兩側的空白區。執勤表比較寬，必要時改用表格下方的留白。
   function desktopSpace(ceiling) {
-    const content = document.querySelector('#page-main > section > .container, #page-main > section.container');
+    const content = document.querySelector('#page-main > section:not([hidden]) > .container, #page-main > section.container:not([hidden])');
     const footer = document.querySelector('footer.site-end');
     if (!content || !footer) return;
     const box = content.getBoundingClientRect();
@@ -396,7 +395,7 @@
     const space = findSpace();
     if (!space) return close();
     // 制服只在執勤表顯示，不消耗一般人物的隨機名額。
-    const friend = page === 'duty' ? 'duty' : chooseFriend();
+    const friend = duty ? 'duty' : chooseFriend();
     visitor = document.createElement('div');
     visitor.className = duty ? 'duty-peek' : 'news-peek';
     visitor.setAttribute('aria-hidden','true');
@@ -410,12 +409,14 @@
     // 若本頁樣式未載入，略過插畫，保留原本版面與操作。
     if (getComputedStyle(visitor).pointerEvents !== 'none') return close();
     const arrival = bottom ? peekUp(visitor) : visit(visitor,friend);
-    arrival.onfinish = arrival.oncancel = close;
+    const owner = lifetime;
+    arrival.onfinish = arrival.oncancel = () => { if (lifetime === owner) close(); };
   }
   // 每次進頁一次，包含由上一頁、下一頁快取還原。切換分頁不重播。
   function enter() {
     close();
     if (!motion.matches) return;
+    duty = document.body.dataset.page === 'duty';
     lifetime = new AbortController();
     function start() {
       if (document.hidden) return;
@@ -428,11 +429,12 @@
           listen(window,'resize',close);
           listen(window,'scroll',close);
         }
-      }, 160);
+      }, 120);
     }
     if (document.hidden) listen(document,'visibilitychange',start);
     else start();
   }
+  document.addEventListener('south:enter',enter);
   window.addEventListener('pagehide',close);
   window.addEventListener('pageshow',event => { if (event.persisted) enter(); });
   motion.addEventListener('change',close);

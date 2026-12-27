@@ -70,19 +70,19 @@ button:active:not(:disabled),.explore:active{scale:.97}
 .date-board [aria-pressed="true"],.date-board:not(:has([aria-pressed="true"])) [aria-current="date"]{background:var(--blue);color:#fff;box-shadow:none}
 .agenda-top{min-height:60px}
 #clear-day{min-height:44px;color:var(--link);font-weight:600}
-#upcoming{overflow-wrap:anywhere}
-#upcoming details,.bulletin-topics button{border-bottom:1px solid var(--rule)}
-#upcoming summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,2.1vw,34px);align-items:center;padding:21px 0;list-style:none}
-#upcoming summary::-webkit-details-marker{display:none}
-#upcoming time{font:600 clamp(21px,1.8vw,28px)/1.3 var(--font-en);text-align:center;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-#upcoming time small{font:500 14px/1.6 var(--font-zh);display:block;color:var(--muted)}
-#upcoming b{font-size:clamp(17px,1.38vw,22px);display:block;line-height:1.5}
+:is(#upcoming,#home-upcoming){overflow-wrap:anywhere}
+:is(#upcoming,#home-upcoming) details,.bulletin-topics button{border-bottom:1px solid var(--rule)}
+:is(#upcoming,#home-upcoming) summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,2.1vw,34px);align-items:center;padding:21px 0;list-style:none}
+:is(#upcoming,#home-upcoming) summary::-webkit-details-marker{display:none}
+:is(#upcoming,#home-upcoming) time{font:600 clamp(21px,1.8vw,28px)/1.3 var(--font-en);text-align:center;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+:is(#upcoming,#home-upcoming) time small{font:500 14px/1.6 var(--font-zh);display:block;color:var(--muted)}
+:is(#upcoming,#home-upcoming) b{font-size:clamp(17px,1.38vw,22px);display:block;line-height:1.5}
 .event-basics{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:5px;color:var(--muted);font-size:15px}
 .event-basics span{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .event-basics svg{flex-shrink:0;width:17px;height:17px}
-#upcoming summary:after{content:"";height:9px;width:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:6px;transition:transform .28s var(--ease)}
-#upcoming [open] summary:after{transform:rotate(-135deg)}
-#upcoming p{color:var(--muted);padding:10px 0 22px}
+:is(#upcoming,#home-upcoming) summary:after{content:"";height:9px;width:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:6px;transition:transform .28s var(--ease)}
+:is(#upcoming,#home-upcoming) [open] summary:after{transform:rotate(-135deg)}
+:is(#upcoming,#home-upcoming) p{color:var(--muted);padding:10px 0 22px}
 #events-grid{gap:18px;scroll-margin-top:14px}
 #events-grid .event-card{background:var(--haze);border:0;gap:8px;padding:24px}
 #events-grid .event-date-badge{background:transparent;padding:0;border:0;margin:0 0 8px;gap:10px}
@@ -137,7 +137,7 @@ footer .brand-mark{color:white}
   .month-line button:enabled:hover,.date-board button:enabled:hover{color:var(--blue);background:#d0e7f1}
   .reveal-link:hover,.sun-link:hover,.meeting-copy .reveal-link:hover,.bulletin .reveal-link:hover{background:#20618b;color:white}
   .reveal-link:not(.active):hover svg,.bulletin-topics button:hover svg{transform:translateX(5px)}
-  #upcoming summary:hover b,.bulletin-topics button:hover,.explore:hover{color:#2177a7}
+  :is(#upcoming,#home-upcoming) summary:hover b,.bulletin-topics button:hover,.explore:hover{color:#2177a7}
 }
 
 @media(max-width:1080px){
@@ -187,7 +187,7 @@ footer .brand-mark{color:white}
   .date-board>span{padding:3px 0 5px}
   .date-board button{height:42px;aspect-ratio:auto}
   .agenda-top{min-height:44px}
-  #upcoming summary{padding:16px 0;gap:15px}
+  :is(#upcoming,#home-upcoming) summary{padding:16px 0;gap:15px}
   .event-basics{font-size:14px;gap:5px 12px}
   .bulletin{gap:8px}
   .bulletin .period{margin-block:8px 15px}
@@ -246,9 +246,9 @@ footer .brand-mark{color:white}
   .ink-line{animation:ink .65s .46s var(--ease) backwards}
   [data-enter].arrive{animation:appear .66s var(--ease) backwards}
   .agenda.arrive{animation-delay:.08s}
-  #upcoming details,#upcoming [open] p,.bulletin.arrive .bulletin-topics button,.event-card{animation:open-list .36s var(--ease) backwards}
-  #upcoming details:nth-child(2),.bulletin.arrive .bulletin-topics button:nth-child(2){animation-delay:.07s}
-  #upcoming details:nth-child(3),.bulletin.arrive .bulletin-topics button:nth-child(3){animation-delay:.14s}
+  :is(#upcoming,#home-upcoming) details,:is(#upcoming,#home-upcoming) [open] p,.bulletin.arrive .bulletin-topics button,.event-card{animation:open-list .36s var(--ease) backwards}
+  :is(#upcoming,#home-upcoming) details:nth-child(2),.bulletin.arrive .bulletin-topics button:nth-child(2){animation-delay:.07s}
+  :is(#upcoming,#home-upcoming) details:nth-child(3),.bulletin.arrive .bulletin-topics button:nth-child(3){animation-delay:.14s}
   #morning .arrive .draw-card-inner{animation:deal .85s var(--ease) backwards}
   #morning .arrive .draw-card:nth-child(2) .draw-card-inner{animation-delay:.1s}
   #morning .arrive .draw-card:nth-child(3) .draw-card-inner{animation-delay:.2s}
@@ -278,7 +278,7 @@ footer .brand-mark{color:white}
 .footer-col h4:after{background:#ffce65}
 .footer-col p,.footer-contact-list,.footer-link a,.footer-bottom{color:#e2edf6}
 footer .back-to-top-btn{width:44px;height:44px}
-#upcoming>button{color:var(--link);min-height:44px;text-decoration:underline}
+:is(#upcoming,#home-upcoming)>button{color:var(--link);min-height:44px;text-decoration:underline}
 main>section:focus{outline:none}
 #calendar:has(.agenda[hidden]) .chapter-cap{position:sticky;top:var(--bar);background:white;z-index:5;padding:8px 0}
 #events-grid{scroll-margin-top:74px}

@@ -2,7 +2,7 @@
 window.initMeetingsV2 = function initMeetingsV2() {
   const $ = id => document.getElementById(id);
   const root = $('meet-results');
-  if (!root || root.dataset.ready) return;
+  if (document.body.dataset.page !== 'meetings' || !root || root.dataset.ready) return;
   root.dataset.ready = 'true';
   const branch = $('meet-branch'), district = $('meet-district'), search = $('member-search');
   const history = $('meet-history'), active = $('meet-active'), archive = $('meet-archive');
@@ -45,7 +45,7 @@ window.initMeetingsV2 = function initMeetingsV2() {
   });
   function save() {
     // 不儲存分工、地址或完整查詢結果，不將關鍵字寫入網址。
-    write(storage, state());
+    if (document.body.dataset.page === 'meetings') write(storage, state());
   }
   function restore() {
     const previous = read(storage);
@@ -285,7 +285,7 @@ window.initMeetingsV2 = function initMeetingsV2() {
     root.hidden = false;
     root.setAttribute('aria-busy','false');
     if (!changed && saved?.y>0 && !location.hash) {
-      requestAnimationFrame(()=>{ if (ticket===request) window.scrollTo({top:saved.y,behavior:'instant'}); });
+      requestAnimationFrame(()=>{ if (ticket===request && document.body.dataset.page==='meetings') window.scrollTo({top:saved.y,behavior:'instant'}); });
     }
   }
 
@@ -317,6 +317,10 @@ window.initMeetingsV2 = function initMeetingsV2() {
     if (resetBranch || loading) load(); else show();
     (branch.offsetWidth ? branch : $('branch-tabs').firstElementChild).focus();
   };
+  document.addEventListener('south:leave',save);
+  document.addEventListener('south:enter',()=>{
+    if (document.body.dataset.page === 'meetings' && !loading && currentMonth()!==period) load(state());
+  });
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{
     if (!document.hidden && !loading && currentMonth()!==period) load(state());
@@ -331,3 +335,4 @@ window.initMeetingsV2 = function initMeetingsV2() {
 };
 // 表身於取得資料後才建立，沿用原有頁面初始化入口。
 document.addEventListener('DOMContentLoaded', initializeMeetingMembers, {once:true});
+document.addEventListener('south:enter', initializeMeetingMembers);

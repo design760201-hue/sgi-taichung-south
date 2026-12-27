@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const hero = document.querySelector('#hero');
+  if (!hero) return;
   const track = hero.querySelector('.banner-track');
   const eventBanner = hero.querySelector('#friendship-banner');
   if (!eventBanner) return;

@@ -29,9 +29,9 @@
   #page-main #south-title {font:800 min(var(--size-page),11.35vw)/1.3 var(--font-zh);letter-spacing:.025em}
   #page-main .latest-heading {flex-wrap:wrap;gap:4px 12px}
   #page-main .latest-heading>* {white-space:nowrap}
-  #page-main #upcoming .next-event {grid-template-columns:max(3.1rem,52px) minmax(0,1fr) 10px}
-  #page-main #upcoming .next-event time {font-size:var(--size-item)}
-  #page-main #upcoming .next-event time small {font-size:var(--size-meta)}
+  #page-main :is(#upcoming,#home-upcoming) .next-event {grid-template-columns:max(3.1rem,52px) minmax(0,1fr) 10px}
+  #page-main :is(#upcoming,#home-upcoming) .next-event time {font-size:var(--size-item)}
+  #page-main :is(#upcoming,#home-upcoming) .next-event time small {font-size:var(--size-meta)}
   #page-main #hero .hero-wording p {font-size:min(var(--size-note),4.5vw)}
 }
 #page-main :is(#study .row-title p,#meeting-members .meeting-copy p,#about .bulletin .period,#morning .draw-box-subtitle) {
@@ -45,7 +45,7 @@
 #page-main #meeting-members .meeting-copy p {margin-bottom:0}
 
 /* 區段副標。月份、清單標題和文章標題同級，數量另用小字。 */
-#page-main :is(#agenda-title,.agenda-other,#month-title,#meet-count,#library-top,#library-topics,
+#page-main :is(#agenda-title,#home-agenda-title,.agenda-other,#month-title,#meet-count,#library-top,#library-topics,
     #duty-period,.roster-history>summary h2,#news-pane .routine-title,#news-pane .other-card-title,
     #news-pane .leader-accordion-title,#news-pane .leader-accordion-header) {
   font:700 var(--size-section)/1.4 var(--font-zh);
@@ -54,7 +54,7 @@
   text-wrap:pretty;
 }
 /* 項目小標。卡片、單場活動、資料夾與摺疊項目採相同字階。 */
-#page-main :is(#study .resource-links a,#study .library-groups h3,#upcoming .event-text b,
+#page-main :is(#study .resource-links a,#study .library-groups h3,:is(#upcoming,#home-upcoming) .event-text b,
     #events-grid .event-text b,#meet-results .meet-head h3,#news-pane .news-topic,.roster-list b) {
   font:600 var(--size-item)/1.5 var(--font-zh);
   letter-spacing:.01em;
@@ -70,13 +70,13 @@
 }
 #page-main :is(#study .library-groups h3 span,#sokaban-duty .roster-history summary span,
     #sokaban-duty .roster-history small,#sokaban-duty .duty-source small,
-    #calendar .cal-count,#calendar .event-basics,.latest #upcoming .event-basics,
+    #calendar .cal-count,#calendar .event-basics,.latest #home-upcoming .event-basics,
     #meet-results .meet-area,#meet-info #sync-status-text,#news-pane .news-amount) {
   font:500 var(--size-meta)/1.5 var(--font-zh);
   letter-spacing:0;
 }
 #page-main :is(#calendar .cal-count,#meet-info #sync-status-text) {font-weight:600}
-#page-main #calendar :is(#upcoming,#events-grid) time {font-size:var(--size-item)}
+#page-main #calendar :is(:is(#upcoming,#home-upcoming),#events-grid) time {font-size:var(--size-item)}
 #page-main .meet-summary {flex-wrap:wrap;gap:4px 10px;padding-block:8px}
 #page-main #meet-count {overflow-wrap:anywhere}
 #page-main #calendar .agenda-top {gap:6px}

@@ -41,15 +41,15 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
 /* 首頁只留下三筆近期活動。 */
 .latest.container{display:grid;grid-template-columns:19% minmax(0,1fr);align-items:center;padding:clamp(34px,3.6vw,70px) 0}
 .latest-heading h2{font-size:clamp(26px,2.25vw,38px);font-weight:800;letter-spacing:.045em;line-height:1.38}
-.latest #upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;row-gap:12px}
-.latest #upcoming>p{grid-column:1/-1;margin:0 0 0 2vw;align-self:center;min-height:42px;padding:0}
-.latest #upcoming>button{margin-left:2vw;border:0;background:transparent;text-align:left}
+.latest #home-upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;row-gap:12px}
+.latest #home-upcoming>p{grid-column:1/-1;margin:0 0 0 2vw;align-self:center;min-height:42px;padding:0}
+.latest #home-upcoming>button{margin-left:2vw;border:0;background:transparent;text-align:left}
 .latest .next-event{display:block;min-width:0;border-left:1px solid var(--rule);padding:0 clamp(16px,2.5vw,42px)}
 .latest .next-event:last-child{padding-right:0}
 .latest .next-event .event-text{min-width:0}
-.latest #upcoming time{display:flex;align-items:baseline;gap:10px;font-size:clamp(23px,1.9vw,31px);line-height:1.15;color:var(--link);letter-spacing:0}
-.latest #upcoming time small{font-size:14px;color:var(--muted);line-height:1.35}
-.latest #upcoming b{margin:10px 0 4px;font-size:clamp(17px,1.35vw,22px);line-height:1.45;transition:color .2s}
+.latest #home-upcoming time{display:flex;align-items:baseline;gap:10px;font-size:clamp(23px,1.9vw,31px);line-height:1.15;color:var(--link);letter-spacing:0}
+.latest #home-upcoming time small{font-size:14px;color:var(--muted);line-height:1.35}
+.latest #home-upcoming b{margin:10px 0 4px;font-size:clamp(17px,1.35vw,22px);line-height:1.45;transition:color .2s}
 .latest .event-basics{font-size:14px;gap:4px 15px;margin-top:6px}
 .latest .event-basics span{gap:5px}
 .latest .event-basics svg{width:16px;height:16px}
@@ -80,7 +80,7 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   .latest-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
   .latest .calendar-link{margin-top:0}
   .latest .next-event:first-child{padding-left:0;border:0}
-  .latest #upcoming time{font-size:24px}
+  .latest #home-upcoming time{font-size:24px}
 }
 @media(max-width:768px){
   .back-home{margin-bottom:4px;min-height:40px}
@@ -100,14 +100,14 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   .latest.container{padding:22px 0 20px}
   .latest .latest-heading{margin:0 0 4px}
   .latest-heading h2{font-size:24px}
-  .latest #upcoming{display:block}
-  .latest #upcoming .next-event{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;align-items:center;gap:16px;padding:16px 0;border:0}
-  .latest #upcoming .next-event+.next-event{border-top:1px solid var(--rule)}
-  .latest #upcoming .next-event:after{content:"";width:9px;height:9px;border:solid #456783;border-width:1.7px 1.7px 0 0;transform:rotate(45deg)}
-  .latest #upcoming time{display:block;font-size:20px;color:var(--blue)}
-  .latest #upcoming time small{margin-top:4px;font-size:13px}
-  .latest #upcoming b{margin:0;font-size:16px}
-  .latest #upcoming .event-basics{margin-top:3px;font-size:13px;gap:3px 10px}
+  .latest #home-upcoming{display:block}
+  .latest #home-upcoming .next-event{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;align-items:center;gap:16px;padding:16px 0;border:0}
+  .latest #home-upcoming .next-event+.next-event{border-top:1px solid var(--rule)}
+  .latest #home-upcoming .next-event:after{content:"";width:9px;height:9px;border:solid #456783;border-width:1.7px 1.7px 0 0;transform:rotate(45deg)}
+  .latest #home-upcoming time{display:block;font-size:20px;color:var(--blue)}
+  .latest #home-upcoming time small{margin-top:4px;font-size:13px}
+  .latest #home-upcoming b{margin:0;font-size:16px}
+  .latest #home-upcoming .event-basics{margin-top:3px;font-size:13px;gap:3px 10px}
   .latest .event-basics svg{width:15px;height:15px}
   .site-end{font-size:13px}
   .site-end .container{min-height:62px;gap:8px}
@@ -130,8 +130,8 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
 @media(max-width:360px){
   .end-links{gap:10px}
   .site-end{font-size:12px}
-  .latest #upcoming .next-event{gap:11px;grid-template-columns:52px minmax(0,1fr) 10px}
-  .latest #upcoming .event-basics{gap:2px 8px}
+  .latest #home-upcoming .next-event{gap:11px;grid-template-columns:52px minmax(0,1fr) 10px}
+  .latest #home-upcoming .event-basics{gap:2px 8px}
   #calendar-toggle svg{display:none}
 }
 
@@ -233,13 +233,9 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
   }
 }
 
-/* 直接顯示新頁。導覽保持原位，內容只做短距離滑入。 */
+/* 導覽保持原位，切頁立即顯示內容。 */
 @media(max-width:768px) and (prefers-reduced-motion:no-preference) {
   :root { --control-release:220ms; --content-enter:250ms; }
-  #page-main { animation:south-enter 130ms var(--ease); }
-  @keyframes south-enter {
-    from { transform:translateX(6px); opacity:.9; }
-  }
 }
 @media(prefers-reduced-motion:no-preference) {
   :root :is(#south-title,.hero-wording p,[data-enter].arrive),
@@ -311,3 +307,5 @@ main>section:not(#hero):not(.latest):not(#meeting-members){padding-top:clamp(16p
     :root[data-touch-ui] .library-groups details[open]::details-content {transition-duration:280ms}
   }
 }
+
+#page-main > [data-view][hidden] {display:none!important}

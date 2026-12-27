@@ -16,7 +16,8 @@
     if (!box) return;
     const board = $('#date-board');
     const list = $('#events-grid');
-    const params = new URLSearchParams(location.search);
+    const active = () => document.body.dataset.page === 'calendar';
+    let params = new URLSearchParams(active() ? location.search : '');
     const dayMs = 86400000;
     let picked = params.get('date');
     let requested = params.get('event');
@@ -66,13 +67,15 @@
     }
 
     function saveView() {
-      const url = new URL(location.href);
+      if (!active()) return;
+      const url = window.southRoute?.address() ?? new URL(location.href);
       const values = { date: picked, event: requested, view: asList ? 'list' : '', page: asList || calendarView.page ? calendarView.page + 1 : '' };
       for (const [key, value] of Object.entries(values)) {
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
       }
-      if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(history.state, '', url);
+      const href = window.southRoute?.hrefFor(url) ?? url.href;
+      if (new URL(href,location.href).href !== location.href) history.replaceState(history.state, '', href);
     }
 
     function loadMessage(container) {
@@ -251,7 +254,7 @@
       box.append(panel);
     }
 
-    function drawAgenda() {
+    function drawAgenda(home=false) {
       const now = Date.now();
       const upcoming = [], started = [], earlier = [];
       for (const e of calendarView.events) {
@@ -260,10 +263,12 @@
         else upcoming.push(e);
       }
       const recent = upcoming.slice(0, 3);
-      if (!board) {
-        if (!ready()) return loadMessage(box);
-        box.replaceChildren(...recent.map(preview));
-        if (!recent.length) box.append(node('p', '接下來 45 天暫無新活動。'));
+      if (home) {
+        const homeBox = $('#home-upcoming');
+        if (!homeBox) return;
+        if (!ready()) return loadMessage(homeBox);
+        homeBox.replaceChildren(...recent.map(preview));
+        if (!recent.length) homeBox.append(node('p', '接下來 45 天暫無新活動。'));
         return;
       }
       $('.planner').hidden = calendarView.error;
@@ -439,12 +444,13 @@
       const {start, end, label} = calendarView.range;
       from = stamp(calendarISO(start));
       to = stamp(calendarISO(end));
+      drawAgenda(true);
       if (board) {
         $('.full-range').textContent = label;
-        if (ready()) restoreSelection();
+        if (active() && ready()) restoreSelection();
       }
-      render();
-      if (board && ready() && revealOnLoad) {
+      if (active()) render();
+      if (active() && board && ready() && revealOnLoad) {
         if (!$('#calendar-notice').textContent) showResult();
         revealOnLoad = false;
       }
@@ -465,6 +471,21 @@
       else update();
     }
 
+    document.addEventListener('south:enter', () => {
+      if (!active()) {
+        document.documentElement.classList.remove('calendar-expanded');
+        return;
+      }
+      params = new URLSearchParams(window.southRoute?.address().search ?? location.search);
+      picked = params.get('date');
+      requested = params.get('event');
+      asList = params.get('view') === 'list';
+      revealOnLoad = !!picked || !!requested;
+      calendarView.page = Math.max(0, (parseInt(params.get('page'),10)||1)-1);
+      $('#picked-note').textContent = '';
+      if (picked) groupOpen.day = true;
+      update();
+    });
     document.addEventListener('south:calendar', update);
     document.addEventListener('visibilitychange', refreshIfNeeded);
     window.addEventListener('pageshow', refreshIfNeeded);
@@ -482,33 +503,30 @@
     }
   }
 
-  // 底部捷徑永遠使用原生跨頁連結。只有觸碰中的視覺狀態會先移動。
+  // 按下時移動底部膠囊，換頁後與實際網址同步。
   function mobileDock(){
     const bar=$('.mobile-bottom-nav');
     if (!bar) return;
     const links=Array.from(bar.querySelectorAll('a'));
-    const current=links.find(a=>a.getAttribute('aria-current')==='page');
+    let current=links.find(a=>a.getAttribute('aria-current')==='page');
     const pill=node('span',null,'dock-pill');
     pill.setAttribute('aria-hidden','true');
-    const storageKey='south:dock-slide';
-    const duration=380;
+    const duration=210;
     const now=()=>performance.timeOrigin+performance.now();
     const position=slot=>'translateX('+(slot*100)+'%)';
-    let selected, pointer, slide, journey, rollback;
+    let selected, pointer, slide, rollback;
 
     function show(link,from=-1,started=now()){
       selected?.removeAttribute('data-chosen');
       selected=link;
       link?.setAttribute('data-chosen','');
       slide?.cancel();
-      journey=null;
       pill.hidden=!link;
       if (!link) return;
       const to=links.indexOf(link);
       pill.style.transform=position(to);
       const elapsed=now()-started;
       if (from<0 || from===to || elapsed<0 || elapsed>=duration || reduce.matches || !pill.animate) return;
-      journey={from,started,path:link.pathname};
       slide=pill.animate([{transform:position(from)},{transform:position(to)}],{
         duration, easing:'cubic-bezier(0.4, 1, 0.5, 1)'
       });
@@ -536,16 +554,11 @@
     bar.prepend(pill);
     bar.setAttribute('data-ready','');
     show(current);
-    // 快速載入時只接續剩餘毫秒。慢載入、上一頁、重新整理都直接顯示該頁。
-    try {
-      const saved=JSON.parse(sessionStorage.getItem(storageKey));
-      sessionStorage.removeItem(storageKey);
-      if (saved && current && saved.path===location.pathname &&
-          performance.getEntriesByType('navigation')[0]?.type==='navigate' &&
-          Number.isFinite(saved.from) && saved.from>=0 && saved.from<links.length &&
-          Number.isFinite(saved.started)) show(current,saved.from,saved.started);
-    } catch { /* 私密模式可照常使用原生連結。 */ }
-
+    document.addEventListener('south:enter',()=>{
+      release();
+      current=links.find(a=>a.getAttribute('aria-current')==='page');
+      move(current);
+    });
     bar.addEventListener('pointerdown',e=>{
       const link=e.target.closest('a');
       if (!link || !e.isPrimary || e.button!==0 || modified(e)) return;
@@ -570,9 +583,6 @@
       const link=e.target.closest('a');
       if (!link || link!==selected || modified(e) || e.defaultPrevented || !e.detail) return cancel();
       release();
-      if (journey && now()-journey.started<duration){
-        try { sessionStorage.setItem(storageKey,JSON.stringify(journey)); } catch {}
-      }
       rollback=setTimeout(cancel,5000);
     });
     window.addEventListener('keydown',e=>{ if (e.key==='Escape') reset(); });
@@ -651,7 +661,7 @@
       if(reduce.matches)return;
       progress.style.transform='scaleX('+limit(scroll/Math.max(total,1))+')';
       const hero=sunrise?.getBoundingClientRect(), mid=scene?.getBoundingClientRect();
-      if(hero?.bottom>=0){
+      if(hero?.height && hero.bottom>=0){
         const t=limit(scroll/hero.height);
         fly(t,hero.width,hero.height);
         art.style.transform='translateY('+(t*6)+'%) scale('+(1+t*.14)+')';
@@ -667,6 +677,7 @@
       }else if(chat?.style.transform)chat.style.transform='';
     }
     const request=()=>{if(!frame)frame=requestAnimationFrame(draw);};
+    document.addEventListener('south:enter',request);
     window.addEventListener('scroll',request,{passive:true});
     window.addEventListener('resize',request);
     if('ResizeObserver' in window)new ResizeObserver(request).observe(document.body);

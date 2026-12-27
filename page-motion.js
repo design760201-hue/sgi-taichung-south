@@ -39,30 +39,3 @@
   addEventListener('pagehide', reset);
   enabled.addEventListener('change', reset);
 })();
-
-// 空閒時只預取同站導覽的靜態 HTML，不執行頁內程式或讀取活動資料。
-function warmNavigation() {
-  const connection = navigator.connection;
-  if (location.protocol === 'file:' || connection?.saveData || /2g/.test(connection?.effectiveType)) return;
-  const links = document.querySelectorAll('#main-header a[href$=".html"]');
-  const urls = new Set(Array.from(links, link => link.href));
-  for (const href of urls) {
-    const url = new URL(href);
-    if (url.origin !== location.origin || url.pathname === location.pathname ||
-        (location.pathname.endsWith('/') && url.pathname.endsWith('/index.html'))) continue;
-    try {
-      const key = 'south:prefetch:' + url.pathname;
-      if (Date.now() - Number(sessionStorage.getItem(key)) < 300000) continue;
-      sessionStorage.setItem(key, Date.now());
-    } catch { return; }
-    const hint = document.createElement('link');
-    hint.rel = 'prefetch';
-    hint.fetchPriority = 'low';
-    hint.href = href;
-    document.head.append(hint);
-  }
-}
-window.addEventListener('load', () => {
-  if ('requestIdleCallback' in window) requestIdleCallback(warmNavigation);
-  else setTimeout(warmNavigation, 800);
-}, {once:true});
