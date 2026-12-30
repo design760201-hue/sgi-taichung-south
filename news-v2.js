@@ -206,7 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const old = card.querySelector('.leader-accordion-header');
         const icon = old.querySelector('.leader-accordion-icon');
         icon.setAttribute('aria-hidden', 'true');
-        toggle.append(icon, node('span', row.name, 'leader-accordion-title'), node('span', row.items.length + ' 則', 'news-amount'));
+        toggle.append(icon, node('span', row.heading || row.name, 'leader-accordion-title'));
+        if (!row.heading) toggle.append(node('span', row.items.length + ' 則', 'news-amount'));
         const heading = node('h2');
         heading.append(toggle);
         old.replaceWith(heading);

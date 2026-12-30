@@ -109,3 +109,21 @@
   #news-pane :is(.news-topic,.leader-accordion-header):hover { background: var(--haze) }
   .news-action:hover { text-decoration: underline; text-underline-offset: 4px }
 }
+
+/* 男子部原文與表格 */
+#news-pane .leader-intro { padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--blue); line-height: 1.75 }
+#news-pane .leader-intro p:first-child { font-size: .875rem; color: var(--link) }
+#news-pane .leader-intro p:nth-child(2) { font-size: 1.125rem; font-weight: 700; margin-bottom: .5rem }
+#news-pane .leader-accordion-inner > * { display: block; margin: 0 0 1em; overflow-wrap: anywhere }
+#news-pane .leader-accordion-inner > .leader-table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9375rem; line-height: 1.6; color: var(--blue) }
+#news-pane .leader-table :is(th,td) { padding: 6px; text-align: left; border: 1px solid var(--rule); vertical-align: top; white-space: normal }
+#news-pane .leader-table th { background: var(--haze) }
+#news-pane .leader-table th[scope=row] { width: 23% }
+#news-pane .leader-table th:first-child:nth-last-child(3) { width: 30% }
+#news-pane .leader-table[aria-label="提報資格"] th:first-child { width: 2.1em }
+#news-pane .leader-table[aria-label="提報資格"] th:nth-child(2) { width: 26% }
+#news-pane .leader-original img { display: block; width: 100%; max-width: 560px; height: auto; margin: auto }
+#news-pane .leader-table td span { display: inline-block; white-space: nowrap }
+@media (max-width: 380px) {
+  #news-pane .leader-table :is(th,td) { padding: 6px 3px }
+}

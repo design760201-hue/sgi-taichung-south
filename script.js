@@ -1894,7 +1894,7 @@ const SOUTH_DISTRICT_ANNOUNCEMENTS = {
 };
 
 const YOUTH_LEADER_ANNOUNCEMENTS = {
-    "title": "2026年12月份男子部傳達資料（地區級以上）",
+    "title": "2026年12月份男子部傳達資料",
     "showAfter": "2026-12-30T00:00:00+08:00",
     "hideAfter": null,
     "categories": [
@@ -1902,80 +1902,191 @@ const YOUTH_LEADER_ANNOUNCEMENTS = {
             "name": "青年部",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "勇躍前進 1+1。迎接台灣廣布 65 週年，一起研讀《新・人間革命》第 7 卷〈早春〉，學習草創前輩的精神。",
-                "壯男一體，邀請友好總會的新朋友及前輩子女參加新年勤行會。把握 1/31–2/13 春節友好期間，與夥伴相約家訪。",
-                "邀約素材　【西洋名畫400年-東京富士美術館典藏展】(https://online.fliphtml5.com/ylqsv/ftxg/)、【2027年創價學會精華版年刊】(https://online.fliphtml5.com/ylqsv/qpsq/)、【2027年創價藝文】(https://online.fliphtml5.com/ylqsv/obve/)"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">新年勤行會邀約，一起歡喜出發：可壯男一體邀約這次在地區友好總會見到的新朋友或前輩家中的子女一起參加。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">春節前後，家訪動起來：和夥伴一起列出想見面的名單，把握春節友好期間（1/31～2/13）前後，先見到面、彼此認識，後續更自然而然邀約合適活動！</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">可善加利用，相關EDM進行學會介紹。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\"><a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://online.fliphtml5.com/ylqsv/ftxg/\">西洋名畫400年-東京富士美術館典藏展</a></p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\"><a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://online.fliphtml5.com/ylqsv/qpsq/\">2027年創價學會精華版年刊</a></p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\"><a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://online.fliphtml5.com/ylqsv/obve/\">2027年創價藝文</a></p>"
+                }
+            ],
+            "heading": "青年部 勇躍前進 1+1"
         },
         {
             "name": "學生部共同",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "國中部提報「創價傑出青少年獎」，高中部、大學部、研究生部提報「創價傑出青年獎」。個人或團體皆可。【提報連結】(https://forms.gle/T2iosCb4aJJv8Nfr9)",
-                "國際賽以國家名義代表出賽即可。以學校、個人或團體名義參加國際賽，或參加全國賽、SDGs 相關比賽，獲獎即可。縣市賽限前三名，不含佳作。",
-                "指標性獲獎包含獲社會大幅正面報導或國家最高機關授獎。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">2027年國中部「創價傑出青少年獎」及高中部、大學部、研究生部「創價傑出青年獎」，提報連結【<a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://forms.gle/T2iosCb4aJJv8Nfr9\">提報連結</a>】，提報資格（個人／團體皆可）：</p>"
+                },
+                {
+                    "html": "<table class=\"leader-table\" aria-label=\"提報資格\"><tr><th scope=\"col\">序</th><th scope=\"col\">分類</th><th scope=\"col\">說明</th></tr><tr><td>1</td><td>國際性比賽</td><td>(1) 以國家名義代表出賽即可，如奧運、奧林匹亞、國際技能競賽等。<br>(2) 以學校或個人/團體名義參加，不限前三名，獲獎即可。</td></tr><tr><td>2</td><td>全國性比賽</td><td>不限前三名，得獎即可。</td></tr><tr><td>3</td><td>縣市比賽</td><td>只限前三名（佳作不列入提報範圍）。</td></tr><tr><td>4</td><td>SDGs相關比賽</td><td>只要比賽主題、名稱與SDGs相關，不限前三名，得獎即可。</td></tr><tr><td>5</td><td>指標性獲獎</td><td>(1)  獲得社會大幅度正面報導者。<br>(2)  獲得國家最高機關授與獎項者。</td></tr></table>"
+                }
+            ],
+            "heading": "學生部共同"
         },
         {
             "name": "國高共同",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "1/5–2/6 舉辦區國高育才日暨統監日。與育才部更新新統監系統資料、盤點公益與活動服務證明申請名單，確認 2–3 月本部幼獅日、鳳雛日時間地點。",
-                "確認傑出獎名單，討論第 24 屆國中班長、第 21 屆高中鳳雛長提報及認證。",
-                "1/11–1/19 期末考週，請主動關心同學。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">1-2月份將舉辦區國高育才日暨統監日（2027/01/05-2027/02/06），請與育才部共同討論以下事項：</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">於新統監系統更新同學資料</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">盤點公益/活動服務證明申請名單</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">確認2-3月份本部幼獅日、本部鳳雛日舉辦時間與地點(企劃案將循組織管道傳達)</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">確認2027年符合「創價傑出青少年獎」的國中部同學，及「創價傑出青年獎」的高中部同學名單</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">討論第24屆國中班長、第21屆高中鳳雛長提報名單或後續認證節奏。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">適逢期末考週(2027/1/11-2027/1/19)，請主動關心同學，以信心為根本挑戰考試。</p>"
+                }
+            ],
+            "heading": "國高共同"
         },
         {
             "name": "高中部",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "1/22（五）至 1/24（日）大學學測，請關心並鼓勵考生。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">大學學力測驗將於2027/1/22-1/24舉行，請關心並鼓勵考生。</p>"
+                }
+            ],
+            "heading": "高中部"
         },
         {
             "name": "大研共同",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "邀請校園幹部、組級以上研究生及大學生出席圈運營指導會。請關懷準備研究所考試的同學。",
-                "2/26（五）中國文化大學舉辦第十八屆池田大作和平思想研究國際論壇，歡迎大學生與研究生參加。【活動報名與資訊】(https://daxiaoguan-foodmap-corr0b4.gamma.site/)"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">請廣邀校園幹部、組級以上之研究生與大學生出席圈運營指導會，於新年度勝利出發。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">即將進入研究所考試期間，請關心報考研究所之考生，給予溫暖的鼓勵。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027/2/26（五）文化大學將盛大舉辦「第18屆池田大作和平思想研究國際論壇」，將由研究生與國內外學者同台發表，一同探討池田先生的和平思想與創價哲學，請鼓勵有興趣之大學生、研究生參加。相關資訊與報名連結請見活動網站：【<a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://daxiaoguan-foodmap-corr0b4.gamma.site/\">活動報名與資訊</a>】。</p>"
+                },
+                {
+                    "html": "<a class=\"leader-original\" href=\"news-202612/forum.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img loading=\"lazy\" src=\"news-202612/forum.png\" alt=\"第18屆池田大作和平思想研究國際論壇（開啟原圖）\"></a>"
+                }
+            ],
+            "heading": "大研共同"
         },
         {
             "name": "大學部",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "1–2 月舉辦「大學會新年心出發」，訂下挑戰與對話目標。期末考及寒假春節期間持續關懷同學。",
-                "「六百邀約、百人擴大」鼓勵男女校園幹部各邀 1 位新朋友參加 2 次活動，每區男女各挑戰 1 位弘教擴大。",
-                "雄鷹會 2/21（日）報名截止，2/22（一）前完成勤行認證、繳交讀書心得及信心履歷。3/7（日）桃園文化會館 09:30 報到，16:10 前結束。表單另循企劃管道傳達。",
-                "各大學會 CR 男女各 1 位、VCR 男女各 2 位。VCR 以圈為單位提報，圈內名額可共用，男女分開。廣布先鋒獎得主（2026/2/28–2027/2/27 弘教擴大至少 1 人，名額不限）及廣布先鋒會成員亦可參加。",
-                "幸福專欄介紹高雄一圈【高應育英大學會】(https://drive.google.com/file/d/1oxW10Kf2-rHlyPmaNndxGQbHDkeYofwm/view?usp=drive_link)。2027 年起改版為「我的勇躍前進手帳」，歡迎分享活動、邀約與挑戰心得。【投稿連結】(https://docs.google.com/forms/d/e/1FAIpQLSeXogTpENBY_izJTHjsm1r_nvHsPrZxz0fdnFkbpLzfnBtPTw/viewform)"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">請於2027年1-2月以大學部為單位舉辦「大學會新年心出發」，請校園幹部鼓勵大學部勇躍參加，於年初立下自身的挑戰及對話目標，勇躍前進！企劃案將循管道傳達。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">正值大學期末考週，請幹部關心鼓勵大學生，並於寒假春節期間溫暖關懷不間斷。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027年廣布先鋒大學部將以「六百邀約、百人擴大」為目標。鼓勵全台校園幹部男女各邀約1位新朋友參加2次活動，達成六百邀約，以及挑戰每區男女各1位弘教擴大，達成百人擴大。請幹部一起鼓勵各大學會帶領友人勇躍前進1+1達成年度目標。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027年大學部雄鷹會報名截止日期為2/21、讀書心得、信心履歷繳交與勤行認證截止日期為2/22，請圈區負責人協助符合資格之大學生於期間內完成報名和認證。以下說明雄鷹會事項：</p>"
+                },
+                {
+                    "html": "<table class=\"leader-table\" aria-label=\"大學部雄鷹會\"><tr><th scope=\"row\">時間</th><td>2027/3/7(日)，預計9:30開始報到、16:10以前結束(部分圈前一天先遣)</td></tr><tr><th scope=\"row\">地點</th><td>桃園文化會館</td></tr><tr><th scope=\"row\">參加資格</th><td>大學會CR (大學會男女各一名)<br>大學會VCR (大學會男女各兩名，以圈為單位提報，圈內名額可共用，但男女名額不共用，且男女分開提報）<br>廣布先鋒獎獲獎同學：達成弘教擴大1人以上者，名額不限（統計區間2026/2/28-2027/2/27）<br>大學部人才班：廣布先鋒會成員</td></tr><tr><th scope=\"row\">系列活動</th><td>鼓勵大學雄鷹邀請新朋友參加大學會歲末聚、發送期末歐趴糖、新春關懷家訪，或參觀各地藝文展覽等活動，認識創價學會，並介紹創價的信仰，展開對話。</td></tr><tr><th scope=\"row\">報名相關資訊</th><td>2027/2/21(日)報名截止。請圈區幹部鼓勵同學踴躍擔任校園幹部，或挑戰廣布先鋒獎，爭取參與雄鷹會資格。<br>2027/2/22(一)勤行認證及讀書心得、信心履歷繳交截止。請圈區負責人/區級以上幹部進行「符合參加資格者」的勤行認證、協助同學撰寫讀書心得與信心履歷。<br>報名表單及讀書心得、信心履歷格式將循企劃管道傳達。</td></tr></table>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">本月幸福專欄要介紹高雄一圈的「高應育英大學會」【<a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/file/d/1oxW10Kf2-rHlyPmaNndxGQbHDkeYofwm/view?usp=drive_link\">專欄內容</a>】。</p>"
+                },
+                {
+                    "html": "<a class=\"leader-original\" href=\"news-202612/column.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img loading=\"lazy\" src=\"news-202612/column.png\" alt=\"高應育英大學會幸福專欄（開啟原圖）\"></a>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">陪伴我們三年的幸福專欄，共有超過30所大學會投稿，留下精彩的奮戰足跡。2027年起將改版為「我的勇躍前進手帳」，每一位大學部夥伴都可以自由投稿，歡迎勇躍分享大學會活動、對話邀約新朋友及挑戰祈求目標的心得。未來將透過青年部IG及部會資料與全國分享【<a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSeXogTpENBY_izJTHjsm1r_nvHsPrZxz0fdnFkbpLzfnBtPTw/viewform\">投稿連結</a>】。</p>"
+                }
+            ],
+            "heading": "大學部"
         },
         {
             "name": "研究生部",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "【2027 研究生對話資源】(https://twsgigraduate.canva.link/)收錄主打活動、研究室敲敲門手帳與鼓勵素材，供關懷和邀約時使用。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">為推進幹部與研究生的對話及邀約，特彙整「2027研究生對話資源」【<a class=\"leader-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://twsgigraduate.canva.link/\">連結</a>】，收錄主打活動、研究室敲敲門手帳與鼓勵素材，方便幹部於關懷時靈活運用。</p>"
+                },
+                {
+                    "html": "<a class=\"leader-original\" href=\"news-202612/graduate.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img loading=\"lazy\" src=\"news-202612/graduate.png\" alt=\"2027研究生部對話資源（開啟原圖）\"></a>"
+                }
+            ],
+            "heading": "研究生部"
         },
         {
             "name": "創價班",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "「兄弟作伙，三倍噴火！」第十五期創價班大學校、第十七期創價班守護會及創價班勤務小組招募至 1/31（日），請親自確認意願並完成線上報名。",
-                "2/28（日）舉辦創價班總會，詳情見行前傳達。",
-                "第一季「兄弟時光」規劃桌遊之夜等活動，詳細企劃循組織管道傳達。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">感謝全體創價班這一年在各項活動中守護會員、出任勤務！2027年是「邁向創立一百週年 勇躍前進之年」，創價班將以「兄弟作伙，三倍噴火！」的氣勢，迎接新的年度！</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027「第十五期創價班大學校」學員、「第十七期創價班守護會」及「創價班勤務小組」持續招募中，報名至 2027 年 1 月 31 日！請鼓勵身邊的男子部及班員親自確認意願，完成線上報名。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">「2027 創價班總會」將於 2027 年 2 月 28 日（日）舉行！詳細內容將以「行前傳達事項」另行傳達。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027年創價班將推動全新企劃「兄弟時光」，第一季將以「桌遊之夜」等活動凝聚全體班員氣勢！詳細企劃將循組織管道傳達。</p>"
+                }
+            ],
+            "heading": "創價班 — 兄弟作伙，三倍噴火！"
         },
         {
             "name": "展覽部",
             "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>",
             "items": [
-                "西部各館展期至 1/9（六），1/10 卸展。台中等館 1/16–17 布展，1/20（三）開展。至善館另於 1/23–24 布展，1/27（三）開展。",
-                "至善、創美館 1/30–2/8 休館，2/9 開展。台中、板橋、桃園、新竹、秀水、景陽、安南、屏東、宜蘭、花蓮 1/30–2/15 休館，2/16 開展。"
-            ]
+                {
+                    "html": "<p class=\"bullet-text\">2026年創價美術館西部各館(至善、板橋、桃園、新竹、台中、秀水、景陽、安南、屏東)，展期只到2027/01/09(六)，歡迎把握時間邀請朋友一同欣賞優質展覽。</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">2027年第一檔創價美術館各館換檔時間：</p>"
+                },
+                {
+                    "html": "<table class=\"leader-table\" aria-label=\"各館換檔時間\"><tr><th scope=\"col\">創價美術館各館</th><th scope=\"col\">卸展</th><th scope=\"col\">布展</th><th scope=\"col\">開展</th></tr><tr><td>至善</td><td rowspan=\"2\"><span>1/10</span> <span>( 日)</span></td><td><span>1/16</span><span>(六)</span> ~ <span>1/17</span><span>(日)</span><br><span>1/23</span><span>(六)</span> ~ <span>1/24</span><span>(日)</span></td><td><span>1/27</span> <span>(三)</span></td></tr><tr><td>板橋、桃園、新竹、台中<br>秀水、景陽、安南、屏東</td><td><span>1/16</span> <span>(六)</span> ~ <span>1/17</span> <span>(日)</span></td><td><span>1/20</span> <span>(三)</span></td></tr></table>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">※除至善館外，各館新檔展覽將於1/20(三)盛大開展〜敬請期待！</p>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">各館春節休館時間：</p>"
+                },
+                {
+                    "html": "<table class=\"leader-table\" aria-label=\"春節休館時間\"><tr><th scope=\"col\">創價美術館各館</th><th scope=\"col\">春節休館時間</th><th scope=\"col\">年後開展日</th></tr><tr><td>至善、創美館</td><td><span>1/30</span> <span>(六)</span> ~ <span>2/8</span> <span>(一)</span></td><td><span>2/9</span> <span>(二)</span></td></tr><tr><td>板橋、桃園、新竹、台中、秀水<br>景陽、安南、屏東、宜蘭、花蓮</td><td><span>1/30</span> <span>(六)</span> ~ <span>2/15</span> <span>(一)</span></td><td><span>2/16</span> <span>(二)</span></td></tr></table>"
+                },
+                {
+                    "html": "<p class=\"bullet-text\">※大年初四後，歡迎邀約親朋好友，來創美館、至善館走走看看！</p>"
+                }
+            ],
+            "heading": "展覽部"
         }
-    ]
+    ],
+    "audience": "地區級以上",
+    "intro": "池田先生在《新・人間革命》第7卷〈早春〉鼓勵：「春意尚淺，是早春，風還冷峭。⋯⋯但鳥語花香、吹送和平微風的真正春天一定會到來。時代在改變，由於你們的祈念，還會一直轉變。在春意盎然的日子來到之前，大家要堅忍不拔，讓信仰的根深植生命大地。我會為你們的努力奮鬥祈求，祝大家健康，闔家幸福美滿。」在2026年末，迎向2027年台灣廣布65週年之際，讓我們學習草創前輩的精神，回到清澈純粹的信心，一起勇躍前進！"
 };
 
 // (2) 初始化南區傳達事項控制台
@@ -2437,6 +2548,8 @@ function renderAnnouncements(tabName) {
         
         const accordionsHtml = YOUTH_LEADER_ANNOUNCEMENTS.categories.map((cat, idx) => {
             const itemsHtml = cat.items.map(item => {
+                // 本期 Word 原文由建置時轉義，保留表格、圖片和超連結。
+                if (item.html) return item.html;
                 let formatted = item;
                 // 來源內容已轉義；只將明確標示的連結轉為可點選連結。
                 formatted = formatted.replace(/【([^】]+)】\((https?:\/\/[^\s\)]+)\)/g,
@@ -2471,6 +2584,17 @@ function renderAnnouncements(tabName) {
         }).join('');
         
         leaderContainer.innerHTML = accordionsHtml;
+        const source = YOUTH_LEADER_ANNOUNCEMENTS;
+        if (source.intro) {
+            const lead = document.createElement('div');
+            lead.className = 'leader-intro';
+            for (const value of [source.audience, source.title, source.intro]) {
+                const line = document.createElement('p');
+                line.textContent = value;
+                lead.appendChild(line);
+            }
+            leaderContainer.prepend(lead);
+        }
         contentDiv.appendChild(leaderContainer);
     }
 }
