@@ -121,7 +121,65 @@
     }
     return entries.sort((a,b)=>a.day-b.day);
   }
-  function render(entries,year,month) {
+  // 勤務表只有日期。逐場比對南區傳達的活動時間，避免替未確認場次設定提醒。
+  const timings = {
+    '2027-01-04': '大里本部新年勤行會',
+    '2027-01-05': '大興本部新年勤行會',
+    '2027-01-07': '太平本部新年勤行會'
+  };
+  const files = [];
+  const stamp = date => date.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  function fold(line) {
+    const encoder = new TextEncoder();
+    let result='', length=0;
+    for (const char of line) {
+      const bytes=encoder.encode(char).length;
+      if (length+bytes>75) { result+='\r\n '; length=1; }
+      result+=char;
+      length+=bytes;
+    }
+    return result;
+  }
+  function addCalendars(card,row) {
+    const day=row.when.toISOString().slice(0,10);
+    if (timings[day]!==row.title) {
+      card.append(el('p','時間待確認，確認後即可加入行事曆。'));
+      return;
+    }
+    const title='創價班執勤｜'+row.title;
+    const location='霧峰文化會館';
+    const start=new Date(day+'T19:20:00+08:00');
+    const end=new Date(start.getTime()+90*60000);
+    const details='請於 19:20 到場，活動 19:50 開始。行程暫留 90 分鐘，結束時間以現場為準。請留意最新勤務表。';
+    const info=el('p','19:20 到場 · 19:50 開始｜'+location);
+    card.querySelector('h3').after(info);
+    const ics=[
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Taichung South//Soka Duty//ZH-TW',
+      'CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:soka-'+day+'@design760201-hue.github.io',
+      'DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),
+      'SUMMARY:'+title,'LOCATION:'+location,'DESCRIPTION:'+details,
+      'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT1H','DESCRIPTION:創價班執勤提醒',
+      'END:VALARM','END:VEVENT','END:VCALENDAR',''
+    ].map(fold).join('\r\n');
+    const apple=el('a','Apple 行事曆');
+    apple.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    files.push(apple.href);
+    apple.download=day+'-創價班執勤.ics';
+    const google=el('a','Google 行事曆');
+    google.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
+      action:'TEMPLATE',text:title,dates:stamp(start)+'/'+stamp(end),ctz:'Asia/Taipei',location,details
+    });
+    google.target='_blank';
+    google.rel='noopener noreferrer';
+    const buttons=el('div');
+    buttons.className='duty-calendars';
+    for (const link of [apple,google]) {
+      link.setAttribute('aria-label',row.title+'加入 '+link.textContent);
+      buttons.append(link);
+    }
+    card.append(buttons,el('p','Apple 已設提前 1 小時提醒。Google 請在儲存前選擇「1 小時前」通知。'));
+  }
+  function render(entries,month) {
     let section, previous;
     const fragment = document.createDocumentFragment();
     for (const row of entries) {
@@ -133,7 +191,6 @@
         fragment.append(section);
       }
       const card=el('article'), roles=el('dl');
-      const lines=[year+' 年 '+date+' '+row.title];
       for (const [role,names] of [['負責人（會後鼓勵）',row.lead],['內場',row.inside],['外場學員',row.outside]]) {
         const value=el('dd');
         for (const name of (names || '待確認').split(/[、，,\n]+/)) value.append(el('span',name.trim()));
@@ -143,12 +200,9 @@
           label.append(el('small','會後鼓勵'));
         }
         roles.append(label,value);
-        lines.push(role+'：'+(names || '待確認'));
       }
-      const mail=el('a','發信提醒');
-      mail.setAttribute('aria-label',date+row.title+'發信提醒（開啟郵件草稿）');
-      mail.href='mailto:?subject='+encodeURIComponent('創價班執勤提醒｜'+date+' '+row.title)+'&body='+encodeURIComponent(['各位夥伴好，提醒大家本次的創價班勤務。','',...lines,'','請提前半小時抵達會場，謝謝大家！'].join('\r\n'));
-      card.append(el('h3',row.title),roles,mail);
+      card.append(el('h3',row.title),roles);
+      addCalendars(card,row);
       section.append(card);
     }
     list.replaceChildren(fragment);
@@ -167,6 +221,7 @@
     timer=setTimeout(check,Math.min(2147483647,next-Date.now()+100));
     document.querySelector('#duty-period').textContent=year+' 年 '+month+' 月';
     retry.hidden=true;
+    for (const url of files.splice(0)) URL.revokeObjectURL(url);
     list.replaceChildren();
     const source=sources[key];
     if (!source) { status.textContent='本月勤務尚未公布'; return; }
@@ -178,7 +233,7 @@
       const response=await fetch(url,{signal:job.signal,credentials:'omit',cache:'no-store'});
       if (!response.ok) throw Error('network');
       const rows=readRows(await response.text(),year,month);
-      if (job===request && taipei()===key) render(rows,year,month);
+      if (job===request && taipei()===key) render(rows,month);
     } catch {
       if (job===request) {
         status.textContent='勤務表讀取失敗，請稍後再試。';
