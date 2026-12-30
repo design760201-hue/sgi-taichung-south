@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const period = data.month.match(/(\d{4})年(\d+)月份?\s*[(（](\d+)月份?活動執行/);
   const issue = period ? period[1] + '-' + period[2].padStart(2, '0') : data.month;
   if (period) {
-    $('#about-title').textContent = Number(period[3]) + ' 月活動';
+    $('#about-title').textContent = (Number(period[1]) + (Number(period[3]) < Number(period[2]) ? 1 : 0)) + '年' + Number(period[3]) + '月活動';
     $('#about .period').textContent = period[1] + ' 年 ' + Number(period[2]) + ' 月區會傳達';
   } else {
     $('#about .period').textContent = data.month;
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const normalize = text => text.normalize('NFKC').replace(/\s/g, '').toLowerCase();
   const topics = other.map(item => {
-    const group = groupOf(item.id);
+    const group = item.group || groupOf(item.id);
     const description = node('div');
     description.innerHTML = item.description || '';
     const text = normalize([group, item.title, item.time, item.location, item.target, description.textContent].join(' '));
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
         detail.prepend(bar);
       } else {
         const old = card.querySelector('.toggle-details-btn');
-        const label = (id !== 'respect-ceremony' || row.title.includes('活動調整') ? routineNames[id] : '') || detail.querySelector('.routine-detail-label')?.textContent || row.title;
+        const label = row.label || (id !== 'respect-ceremony' || row.title.includes('活動調整') ? routineNames[id] : '') || detail.querySelector('.routine-detail-label')?.textContent || row.title;
         toggle.textContent = (active ? '收合' : '看') + label;
         const bar = node('div', '', 'news-row');
         bar.append(toggle);
