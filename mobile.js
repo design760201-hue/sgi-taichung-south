@@ -164,6 +164,7 @@
     const apple=el('a','Apple 行事曆');
     apple.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
     files.push(apple.href);
+    apple.dataset.dutyDate=day;
     apple.download=day+'-創價班執勤.ics';
     const google=el('a','Google 行事曆');
     google.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
@@ -206,6 +207,16 @@
       section.append(card);
     }
     list.replaceChildren(fragment);
+    // 提醒信只帶日期，讀到當月班表才定位，下載仍由本人點選。
+    const params=new URLSearchParams(location.search);
+    if (params.get('calendar')==='apple') {
+      const target=Array.from(list.querySelectorAll('[data-duty-date]')).find(a=>a.dataset.dutyDate===params.get('date'));
+      if (target) {
+        target.classList.add('from-reminder');
+        target.focus({preventScroll:true});
+        target.closest('section').scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
     status.textContent=entries.length ? '共 '+entries.length+' 場' : '本月勤務尚未公布';
   }
   function stop() {

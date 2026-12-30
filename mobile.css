@@ -231,3 +231,6 @@ dialog.soka-mobile-save-modal{inset:0;width:100%;height:100%;height:100dvh;max-w
 @media(max-width:540px) {
   #duty-days .duty-calendars a { flex:1 0 auto; padding-inline:5px }
 }
+
+#duty-days > section { scroll-margin-top:90px }
+#duty-days a.from-reminder { background:var(--deep-glass); color:white }
