@@ -26,11 +26,12 @@
   }));
   const emit = name => document.dispatchEvent(new Event('south:'+name));
   const sections = new Map();
+  const initialSections = [...main.children];
   // 只解析本站建置時產生的固定 HTML，網址與雲端資料不能進入模板。
   const template = document.createElement('template');
   for (const [name, view] of Object.entries(views)) {
     let nodes;
-    if (name === active) nodes = [...main.children];
+    if (name === active) nodes = initialSections;
     else {
       template.innerHTML = view.content;
       nodes = [...template.content.children];
@@ -58,15 +59,6 @@
   }
   const links = document.querySelectorAll('#main-header a[href$=".html"], .mobile-bottom-nav a');
   const meta = document.querySelector('meta[name="description"]');
-  function cardTools() {
-    if (active !== 'morning' || document.querySelector('script[data-card-tools]')) return;
-    const script = document.createElement('script');
-    script.dataset.cardTools = '';
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-    script.onerror = () => script.remove();
-    document.head.append(script);
-  }
-  cardTools();
   history.scrollRestoration = 'manual';
   function display(name, returning) {
     if (name === active && returning) {
@@ -96,7 +88,6 @@
     window.scrollTo({top:0,behavior:'instant'});
     emit('enter');
     if (y > 0) window.scrollTo({top:y,behavior:'instant'});
-    cardTools();
   }
   function navigate(url,name) {
     if (name===active && address().href===url.href) {

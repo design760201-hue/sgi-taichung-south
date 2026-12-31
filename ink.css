@@ -256,3 +256,10 @@ body[data-page="morning"]{background-image:radial-gradient(ellipse 78% 51% at 47
     .resource .row-title,#about .bulletin{padding-right:0}
   }
 }
+
+#morning #soka-quote-card.soka-instagram-card {
+  width:min(100%, 470px, max(300px, calc((100svh - 215px) * .75)));
+  padding:0; min-height:0; aspect-ratio:3/4; border-radius:22px;
+  background:#fffdf0; box-shadow:var(--edge); border:1px solid white;
+}
+#morning-illustration { display:block; width:100%; height:100% }

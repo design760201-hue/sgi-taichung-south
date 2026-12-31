@@ -1903,6 +1903,10 @@ function renderQuote(index) {
         textEl.textContent = quote.text;
         authorEl.textContent = quote.author;
         sourceEl.textContent = quote.source;
+        const canvas=document.getElementById('morning-illustration');
+        const draw=()=>paintMorning(canvas,quote);
+        draw();
+        morningArt.onload=draw;
     }
 }
 
@@ -2051,101 +2055,136 @@ window.resetDrawBox = function() {
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 330);
 };
 
-// 一鍵儲存/下載字卡功能 (透過 html2canvas 生成 2x Retina 高畫質 PNG)
-window.downloadQuoteCard = function() {
-    const card = document.getElementById('soka-quote-card');
-    const spinner = document.getElementById('soka-spinner');
-    
-    if (!card || !spinner) return;
-    if (typeof html2canvas !== 'function') {
-        showToast('字卡工具尚未載入，請稍後再試。');
-        return;
-    }
-    
-    // 顯示加載動畫
-    spinner.classList.add('active');
-    
-    // 為了確保 html2canvas 渲染時的完美效果，我們在後台採用「離屏 (Off-Screen) 臨時標準規格化」技術：
-    // 1. 在背景將字卡強制切換為 9:16 (1080x1920) 的 Instagram 限時動態超高清排版規格
-    // 2. 這能 100% 完美產出最符合發 IG 限動的 1080x1920 高清直式大氣圖片，字體與佈局等比例膨脹放大，震撼大氣！
-    // 3. 設定 scale: 1.5，將渲染畫質在 1080x1920 基礎上再提升 1.5 倍（生成極致細緻的 1620x2880 的 Retina 超高清原圖）
-    // 4. 渲染結束後（成功或失敗）立即自動還原原本樣式與 class，使用者完全不察覺任何異動
-    setTimeout(() => {
-        const originalStyle = card.style.cssText;
-        
-        card.classList.add('is-instagram-story');
-        
-        card.style.position = 'fixed';
-        card.style.top = '-9999px';
-        card.style.left = '-9999px';
-        card.style.width = '1080px';
-        card.style.height = '1920px';
-        card.style.aspectRatio = '9 / 16';
-        card.style.transform = 'none';
-        card.style.display = 'flex';
-        card.style.opacity = '1';
-        card.style.zIndex = '-9999';
-        
-        html2canvas(card, {
-            scale: 1.5, // 1080x1920 乘以 1.5 = 1620x2880，比 4K 還要清晰的限動大圖！
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: null,
-            logging: false
-        }).then(canvas => {
-            // 立即無縫還原金句字卡原本的 class 與網頁樣式
-            card.classList.remove('is-instagram-story');
-            card.style.cssText = originalStyle;
-            
-            // 將 Canvas 轉換成 base64 PNG 圖片
-            const imageURL = canvas.toDataURL("image/png");
-            
-            // 獲取今日日期用於檔名
-            const today = new Date();
-            const dateStr = today.getFullYear() + 
-                            String(today.getMonth() + 1).padStart(2, '0') + 
-                            String(today.getDate()).padStart(2, '0');
-            
-            // 智慧型偵測行動端 (手機/平板/微信/LINE 等 WebView)
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            
-            if (isMobile) {
-                // 手機端：將超高清字卡寫入實體 <img> 並彈出毛玻璃長按儲存提示窗 (iOS 官方 100% 成功黃金實踐)
-                const mobileSaveModal = document.getElementById('soka-mobile-save-modal');
-                const mobileSaveImg = document.getElementById('mobile-save-img');
-                
-                if (mobileSaveModal && mobileSaveImg) {
-                    mobileSaveImg.src = imageURL;
-                    window.openMobileSaveModal();
+// 卡面和限動共用同一套繪製邏輯，以 1080 為設計寬度。
+const morningArt = new Image();
+morningArt.src = 'ink-home.webp';
+
+function morningLines(ctx, text, height) {
+    const letters = Array.from(text);
+    for (let size = 74; size >= 36; size -= 2) {
+        ctx.font = '700 '+size+'px "PingFang TC","Noto Sans TC",sans-serif';
+        const widths = [0];
+        for (const ch of letters) widths.push(widths.at(-1)+ctx.measureText(ch).width);
+        const limit = Math.floor(height / (size*1.47));
+        const count = Math.ceil(widths.at(-1)/902);
+        if (count>limit) continue;
+        // 短句若能在逗號自然停頓，寧可略縮字級，也不拆開詞組。
+        if (count===2 && size>64 && letters.some((ch,i)=>{
+            const longer=Math.max(widths[i+1],widths.at(-1)-widths[i+1]);
+            return /[，。！？]/.test(ch) && longer>902 && longer*64/size<=902 && longer<widths.at(-1)*.7;
+        })) continue;
+        // 優先在標點後換行，同時平衡行長，避免右引號或逗號落在行首。
+        for (let n=count; n<=Math.min(count+1,limit); n++) {
+            let paths = new Map([[0,{cost:0,lines:[]}]]);
+            for (let line=0; line<n; line++) {
+                const next = new Map();
+                for (const [start,path] of paths) {
+                    for (let end=start+1; end<=letters.length; end++) {
+                        const w=widths[end]-widths[start];
+                        if (w>902) break;
+                        const last=letters[end-1];
+                        if (/[「『（《]/.test(last) || /^[！？，、。：；」』）》…]/.test(letters[end]||'')) continue;
+                        const cost=path.cost+Math.pow((w-widths.at(-1)/n)/size,2)+(/[！？，。、；：」』]/.test(last)?0:24);
+                        if (!next.has(end)||next.get(end).cost>cost)
+                            next.set(end,{cost,lines:path.lines.concat(letters.slice(start,end).join(''))});
+                    }
                 }
-            } else {
-                // 電腦端：依然直接觸發隱藏 <a> 標籤自動 click() 無縫極速下載
-                const downloadLink = document.createElement('a');
-                downloadLink.href = imageURL;
-                downloadLink.download = `SGI-晨光金句限動-${dateStr}.png`;
-                
-                document.body.appendChild(downloadLink);
-                downloadLink.click();
-                document.body.removeChild(downloadLink);
+                paths=next;
             }
-            
-            // 隱藏加載動畫
-            spinner.classList.remove('active');
-            
-            // 手機端震動，提升操作回饋體驗
-            if (navigator.vibrate) {
-                navigator.vibrate(50); // 微震動回饋
-            }
-        }).catch(err => {
-            // 發生異常時也必須立即還原 class 與原本樣式
-            card.classList.remove('is-instagram-story');
-            card.style.cssText = originalStyle;
-            
-            console.error('金句字卡生成失敗：', err);
-            spinner.classList.remove('active');
-            alert('⚠️ 抱歉，字卡生成出現異常，請稍後再試！');
-        });
-    }, 600); // 留出 600 毫秒 the 微動畫延遲，給用戶帶來滿滿的 premium 精緻生成體感
+            if (paths.has(letters.length)) return {size,lines:paths.get(letters.length).lines};
+        }
+    }
+    return {size:36,lines:[text]};
+}
+
+function paintMorning(canvas, quote, story=false) {
+    const h=story?1920:1440, scale=story?1.5:1;
+    canvas.width=1080*scale;
+    canvas.height=h*scale;
+    const c=canvas.getContext('2d');
+    c.scale(scale,scale);
+    c.lineCap=c.lineJoin='round';
+    const ink='#102432',yellow='#ffdb38';
+    function shape(path,fill,stroke,width=6) {
+        const p=new Path2D(path);
+        if (fill) { c.fillStyle=fill;c.fill(p); }
+        if (stroke) {c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p);}
+    }
+    function label(text,x,y,size,weight,color=ink) {
+        c.font=weight+' '+size+'px "PingFang TC","Noto Sans TC",sans-serif';
+        c.fillStyle=color;
+        c.fillText(text,x,y,914);
+    }
+    const sky=c.createLinearGradient(0,0,550,h);
+    sky.addColorStop(0,'#fff3bd');sky.addColorStop(.32,'#fffef5');
+    sky.addColorStop(.59,'#f4fdff');sky.addColorStop(1,'#9fe8ff');
+    c.fillStyle=sky;c.fillRect(0,0,1080,h);
+    const glow=c.createRadialGradient(1030,10,10,1030,10,790);
+    glow.addColorStop(0,'#aff1ff');glow.addColorStop(1,'rgba(220,249,255,0)');
+    c.fillStyle=glow;c.fillRect(0,0,1080,h);
+    const top=story?130:0;
+    c.save();c.translate(0,top);
+    // 品牌三色線與晨光
+    label('SGI',76,125,62,800,'#153856');
+    const brand=c.measureText('SGI').width;
+    ['#1683de','#ffc433','#f25e48'].forEach((color,i)=>{
+        c.fillStyle=color;c.fillRect(78+i*brand/3,139,brand/3-4,8);
+    });
+    label('台中南區男子部',96+brand,102,33,600,'#38566a');
+    label('創價心靈晨光',94+brand,153,42,750);
+    shape('M835 164 Q843 104 899 106 Q953 109 958 164Z',yellow,ink,7);
+    shape('M810 164 Q899 161 985 164 M842 184 L950 184 M874 202 L920 202 M899 76 L898 50 M846 91 L832 71 M951 88 L967 67 M985 126 L1005 118 M808 128 L787 120',null,ink,7);
+    c.restore();
+    const art=morningArt.complete && morningArt.naturalWidth;
+    const artWidth=story?982:870;
+    const base=h-(art?artWidth*856/1836:190);
+    const start=top+200, end=base-42;
+    const {size,lines}=morningLines(c,quote.text,end-start-232);
+    const leading=size*1.47;
+    const y=start+size+96+(end-start-size-96-(lines.length-1)*leading-184)/2;
+    c.save();c.translate(83,y-size-94);c.scale(.75,.75);
+    shape('M0 64 Q-5 21 44 0 L52 13 Q26 29 30 43 L51 43 L51 88 L0 88 Z M68 64 Q63 21 112 0 L120 13 Q94 29 98 43 L119 43 L119 88 L68 88 Z','#ffc82d');
+    c.restore();
+    lines.forEach((line,i)=>label(line,78,y+i*leading,size,700));
+    const by=y+(lines.length-1)*leading+117;
+    const author=quote.author.replace(/^—\s*/,'');
+    shape('M82 '+(by-6)+' q87 -9 171 1 l-8 13 q-80 -4 -165 3Z',yellow);
+    label(author,82,by,42,700);
+    label(quote.source,78,by+60,40,500,'#36576b');
+    c.save();c.translate(0,h);
+    shape('M0 -253 Q139 -339 293 -223 T730 -242 Q930 -411 1080 -338 L1080 0 H0Z','#8edff4');
+    shape('M0 -160 Q250 -285 472 -129 T1080 -222 V0 H0Z','#46c6e9');
+    shape('M0 -360 Q48 -427 121 -379 Q164 -408 205 -360Z M850 -457 Q885 -509 934 -484 Q1010 -568 1080 -475 V-457Z','#ffffffbf');
+    c.restore();
+    if (art) c.drawImage(morningArt,(1080-artWidth)/2,base,artWidth,h-base);
+    return {size,lines,by,base,y};
+}
+
+window.downloadQuoteCard = async function() {
+    const spinner=document.getElementById('soka-spinner');
+    const quote=SOKA_PRESS_QUOTES[currentQuoteIndex];
+    if (!spinner || !quote || spinner.classList.contains('active')) return;
+    spinner.classList.add('active');
+    try {
+        await morningArt.decode().catch(()=>{});
+        const canvas=document.createElement('canvas');
+        paintMorning(canvas,quote,true);
+        const imageURL=canvas.toDataURL('image/png');
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||navigator.maxTouchPoints>0) {
+            document.getElementById('mobile-save-img').src=imageURL;
+            window.openMobileSaveModal();
+        } else {
+            const link=document.createElement('a');
+            link.href=imageURL;
+            link.download='SGI-晨光金句限動-'+new Date(Date.now()+28800000).toISOString().slice(0,10).replace(/-/g,'')+'.png';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('字卡儲存失敗，請再試一次。');
+    } finally { spinner.classList.remove('active'); }
 };
 
 function showToast(message) {

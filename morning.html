@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="calendar-v2.css?v=20261227-r1">
   <link rel="stylesheet" href="news-v2.css?v=20261230-full1">
   <link rel="stylesheet" href="meetings-v2.css?v=20261227-r1">
-  <link rel="stylesheet" href="ink.css?v=20261227-r1">
+  <link rel="stylesheet" href="ink.css?v=20261231-ink1">
   <link rel="stylesheet" href="type.css?v=20261227-r1">
   <link rel="stylesheet" href="peek.css?v=20261227-r1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
@@ -81,32 +81,12 @@
                     </div>
                 </div>
 
-                <!-- 官方 IG 貼文風格 1:1 精美金句字卡本體 (抽籤成功後顯示) -->
-                <div class="soka-instagram-card" id="soka-quote-card" aria-live="polite" style="display: none; opacity: 0; transform: scale(0.95); transition: all 0.5s ease;">
-                    <!-- 三色旗光環線條裝飾 -->
-                    <div class="tricolor-ring"></div>
-                    <div class="card-inner">
-                        <div class="card-header">
-                            <div class="soka-brand">
-                                <div class="soka-brand-icon">SGI</div>
-                                <div class="soka-brand-text">
-                                    <span class="soka-brand-name">創價心靈晨光</span>
-                                    <span class="soka-brand-handle">@sokapress 風格</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="quote-symbol quote-open">“</div>
-                            <p class="quote-text" id="soka-quote-text">人間革命的溫暖光芒，是驅散黑暗、照亮社區的最強大力量。當我們主動關懷一人，和平的漣漪就從這裡開始擴散。</p>
-                            <div class="quote-symbol quote-close">”</div>
-                        </div>
-                        <div class="card-footer">
-                            <div class="quote-author-wrap">
-                                <span class="quote-author" id="soka-quote-author">— 池田大作</span>
-                                <span class="quote-source" id="soka-quote-source">《新·人間革命》</span>
-                            </div>
-                            <div class="soka-footer-logo">TAICHUNG SOUTH</div>
-                        </div>
+                <div class="soka-instagram-card" id="soka-quote-card" aria-live="polite" style="display:none">
+                    <canvas id="morning-illustration" aria-hidden="true"></canvas>
+                    <div class="sr-only">
+                        <p id="soka-quote-text"></p>
+                        <span id="soka-quote-author"></span>
+                        <span id="soka-quote-source"></span>
                     </div>
                 </div>
 
@@ -170,9 +150,9 @@
             </div>
         </div>
   </dialog>
-  <script src="views.js?v=20261230-duty3"></script>
-  <script src="router.js?v=20261227-r1"></script>
-  <script src="script.js?v=20261231-cards1"></script>
+  <script src="views.js?v=20261231-ink1"></script>
+  <script src="router.js?v=20261231-ink1"></script>
+  <script src="script.js?v=20261231-ink1"></script>
   <script src="south.js?v=20261227-r1"></script>
   <script src="mobile.js?v=20261230-duty3"></script>
   <script src="news-v2.js?v=20261230-full1"></script>
