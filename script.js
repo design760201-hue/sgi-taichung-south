@@ -440,7 +440,7 @@ window.closeModal = function() {
 // G. Soka Press 每日心靈晨光金句字卡系統 (IG 1:1 字卡一鍵儲存與隨機切換)
 // ==========================================================================
 
-// 精選池田大作先生 100 句鼓舞人心的經典心靈晨光金句
+// 精選池田大作先生鼓舞人心的經典心靈晨光金句
 const SOKA_PRESS_QUOTES = [
     {
         text: "人間革命的溫暖光芒，是驅散黑暗、照亮社區的最強大力量。當我們主動關懷一人，和平的漣漪就從這裡開始擴散。",
@@ -941,6 +941,859 @@ const SOKA_PRESS_QUOTES = [
         text: "我們的人生，是為了取得徹底的勝利而存在的！唱出最響亮的歌聲，踏著最堅定的步伐，跟隨師匠的指引，去開創無比輝煌的躍動之年！",
         author: "— 池田大作",
         source: "《終極勝利》"
+    },
+    // 《創價新聞》指導短摘，依原有順序追加，保留既有抽卡紀錄。
+    {
+        "text": "所謂「奮戰到底」的人，就是全力以赴的人。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.29 第6版",
+        "url": "https://www.instagram.com/sokapress/p/DhlnxHdCos4/"
+    },
+    {
+        "text": "因為真正的佛法正是為了現實的生活與人生而存在。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.29 第4版",
+        "url": "https://www.instagram.com/sokapress/p/DhjDCobEb8N/"
+    },
+    {
+        "text": "對御本尊純摯、確信的一念，以及滿懷感謝的祈求，是引發功德的要諦。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.25 第9版",
+        "url": "https://www.instagram.com/sokapress/p/DhgeOGdCnZC/"
+    },
+    {
+        "text": "透過對御本尊的「信」，能顯現我們胸中的本尊與佛界。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.25 第9版",
+        "url": "https://www.instagram.com/sokapress/p/Dhd5b7zETSy/"
+    },
+    {
+        "text": "御本尊具有無限的佛力、法力。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.25 第9版",
+        "url": "https://www.instagram.com/sokapress/p/DhbUpuHATvG/"
+    },
+    {
+        "text": "我的友人啊　將自在的決意　高聲響徹長空　吶喊的聲響　永不會消逝",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.25 第6版",
+        "url": "https://www.instagram.com/sokapress/p/DhYv1pVkzNv/"
+    },
+    {
+        "text": "孝敬父母的心，能提升自己的生命境界。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.22 第7版",
+        "url": "https://www.instagram.com/sokapress/p/DhWLCizjQH4/"
+    },
+    {
+        "text": "不必著急，也無需與他人比較。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.22 第6版",
+        "url": "https://www.instagram.com/sokapress/p/DhTmPHODVaM/"
+    },
+    {
+        "text": "同樣是度過一生，就要為「最崇高的目標」而活。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.22 第5版",
+        "url": "https://www.instagram.com/sokapress/p/DhRBalfD93q/"
+    },
+    {
+        "text": "不忘感謝、持續自我提升的人，生命會綻放光芒。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.22 第5版",
+        "url": "https://www.instagram.com/sokapress/p/DhOcnFoDatq/"
+    },
+    {
+        "text": "唯有懷抱感謝的祈求，才能與大宇宙的韻律最為契合、使人生往好的方向轉變。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.22 第5版",
+        "url": "https://www.instagram.com/sokapress/p/DhL33VziY1D/"
+    },
+    {
+        "text": "為了廣布、為了民眾之大願所展開的行動，就是「為了自己」、「為了眷屬」的大福德。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.15 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzM3MiMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "依照「本末究竟等」的法理，一家當中只要有一個人認真信心，一家一族就一定能永遠繁榮昌盛。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.11 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzM1NyMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "就算是「一粒塵埃」、「一滴露水」般的微小存在，也要果斷、堅決地一人立起，綻放光芒。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.04 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzMzNCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "師匠明示的「原理」，唯有經過「應用」、「展開」才能有其價值。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.01 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzMxNSMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "若要長成參天大樹，就必須深扎根基。人生也是如此，若在幼苗時期不深深扎根，就不會迎來豐收結果。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.27 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzMwMCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "為陷入苦惱的友人送上勇氣、為疲於奔命的友人帶來安心、為孤獨煩惱的友人點燃希望。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.24 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzI4MiMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "世界和平與人類共生是21世紀的夢想與希望。付諸實現最踏實的第一步，就是超越一切差異的「人與人對話」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.17 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzI2NiMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "只要戰勝眼前這道超越自身極限的難關，眼前就會呈現出一片嶄新的風景。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzI1MiMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "真正的幸福，就在我們生命中熠熠生輝。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.10 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzIzNCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "如果是真正的地涌菩薩，就一定能發揮出這股偉大的力量。這份確信，就是一切的出發點。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.06 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzIxNCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "人只要接觸到善緣，就能正直地成長。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.27 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzE5OCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0Q="
+    },
+    {
+        "text": "務必與每一位會員見面，仔細傾聽他們的心聲，真誠懇切地告訴他們，一定能透過信心超越煩惱的困境。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.23 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzE4MiMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "究竟何謂真正的「健康」？那正是洋溢在「為了他人」、「為了大家」而奮戰的生命中。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.20 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzE2NSMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "只要湧現佛的生命力，就能所向無敵。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.13 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzE0NyMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "面對眼前險峻山坡，能否踏出堅定的一步？決定勝負的關鍵，不在自身之外。唯有自己心中「一念」的變革，才能成為決定勝負的一擊。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.09 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzEyOSMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "只要依循妙法這「永遠不滅之法」堅定地活下去，就一定能達到「如月光遍照遼闊大海般的生命境涯」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.29 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzExMCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "奮戰堅持到最後一刻的人，最為崇高偉大。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzA5NSMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "無論發生任何事情，都要以不變的心，勇往直前地走在正確的師弟之道，這就是佛法信仰者的人生哲學。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.22 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzA3OCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "重要的是秉持絕對不輸的心，勇敢地向前邁進。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.18 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzA2MCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "無需拘泥於過去，也不能安於現況。永遠都是懷抱「從現在開始」。以嶄新的決意，開創「從現在開始」的未來。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.15 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzA0NSMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "現在此時唱念妙法，就能立刻在生命中刻畫下從現在至未來勝利的「因」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.11 每日箴言",
+        "url": "https://sokapress.twsgi.org.tw/proverbs_detail.php?level1_id=JCUzIyE=&id=JCUxMzAzMCMh&rePageUrl=L3Byb3ZlcmJzLnBocD8mbGV2ZWwxX2lkPUpDVXpJeUUlM0QmcGFnZT0y"
+    },
+    {
+        "text": "與師匠一同　挑戰人間革命　我們邁出的每一步　都將化為　和平之光",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.15 第7版",
+        "url": "https://www.instagram.com/p/DhBkqMlnJD8/"
+    },
+    {
+        "text": "實踐信心的人，無論如何都要深愛並珍惜自己的家人。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.11 第9版",
+        "url": "https://www.instagram.com/p/Dg3Rgv3ClfE/"
+    },
+    {
+        "text": "昂然邁步於自己的軌道，勇往直前吧！",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.11 第5版",
+        "url": "https://www.instagram.com/p/Dg0swadnLo0/"
+    },
+    {
+        "text": "妙法祈求，是「一定要勝利」的誓願。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.12.04 第6版",
+        "url": "https://www.instagram.com/p/DgvjKSyAYRI/"
+    },
+    {
+        "text": "最不可思議的是，心能湧現佛界。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.27 第9版",
+        "url": "https://www.instagram.com/p/DgqZjGrCvv4/"
+    },
+    {
+        "text": "心，能像在晴空自在飛翔般，湧現大歡喜的生命；能像照耀萬物、光輝燦爛的太陽般，慈悲包容苦惱的人們。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.27 第9版",
+        "url": "https://www.instagram.com/p/Dgn0ynuDOOS/"
+    },
+    {
+        "text": "無論面臨什麼事，我們都要毅然向前堅定地在使命舞台翩翩起舞。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.24 第5版",
+        "url": "https://www.instagram.com/p/DggGT4UCh0G/"
+    },
+    {
+        "text": "熬過苦難的夜晚，晴朗早晨就會到來。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.24 第5版",
+        "url": "https://www.instagram.com/p/DgdhhFjDbkU/"
+    },
+    {
+        "text": "透過「對話」，將生命尊嚴的哲學提升為「21世紀的時代精神」，這正是創價學會的和平運動。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.17 第6版",
+        "url": "https://www.instagram.com/p/DgYX7WTDHoe/"
+    },
+    {
+        "text": "為廣布付出的辛勞，全都會成為自己的力量。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.17 第5版",
+        "url": "https://www.instagram.com/p/DgTOZT-CFZh/"
+    },
+    {
+        "text": "沒有煩惱，並非就是幸福。絕對不輸、堅忍不拔，才是真正的幸福。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.17 第5版",
+        "url": "https://www.instagram.com/p/DgQpniegTsP/"
+    },
+    {
+        "text": "苦惱愈大，生命境涯就愈廣闊。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.17 第5版",
+        "url": "https://www.instagram.com/p/DgOExZgAr5g/"
+    },
+    {
+        "text": "題目是「獅子吼」，猶如百獸之王獅子的吼叫聲，是絕對不輸的力量。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第9版",
+        "url": "https://www.instagram.com/p/DgLgDT7G0kb/"
+    },
+    {
+        "text": "祈求是勝利的源泉。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第7版",
+        "url": "https://www.instagram.com/p/DgI7MNSHHQr/"
+    },
+    {
+        "text": "喜愛美的心就是藝術、文化之心。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第6版",
+        "url": "https://www.instagram.com/p/DgDxq-aj8Ax/"
+    },
+    {
+        "text": "不管發生任何事，都要保持「樂觀」！",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第5版",
+        "url": "https://www.instagram.com/p/Df-oE3zgY34/"
+    },
+    {
+        "text": "只有在為了他人幸福而奮戰的過程中，才躍動著佛的生命。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第5版",
+        "url": "https://www.instagram.com/p/Df8DRYyjGAL/"
+    },
+    {
+        "text": "昨天失敗了，今天贏得勝利即可。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.13 第5版",
+        "url": "https://www.instagram.com/p/Df5eZVGlAUz/"
+    },
+    {
+        "text": "當我們以強盛的生命力，為人群、社會做出貢獻時，自然會贏得眾人的稱讚與信賴，而這就是實踐正法的最佳證明。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.10 第9版",
+        "url": "https://www.instagram.com/p/Df0U0KEnOlc/"
+    },
+    {
+        "text": "「廣宣流布的大願」與「佛界生命」是一體的。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.10 第9版",
+        "url": "https://www.instagram.com/p/DfvLN6jEwAT/"
+    },
+    {
+        "text": "將自己所能做的事，傾盡全力做到最好的人，那個人就是最美的「花朵」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.10 第7版",
+        "url": "https://www.instagram.com/p/DfsmcNJErDi/"
+    },
+    {
+        "text": "所謂「信心強盛之人」究竟是指怎樣的人？那就是「勇敢奮戰的人」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.06 第9版",
+        "url": "https://www.instagram.com/p/DfqBq5FDzJ4/"
+    },
+    {
+        "text": "徹底活出自身本源生命的人，是何等尊貴、何等堅強。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.06 第6版",
+        "url": "https://www.instagram.com/p/Dfk4DO6HC93/"
+    },
+    {
+        "text": "絲毫不鬆懈，度過無悔勝利的每一天。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.06 第5版",
+        "url": "https://www.instagram.com/p/DfiTQLFiQw3/"
+    },
+    {
+        "text": "覺醒自身至高無上的生命尊嚴，盡情發揮自己所擁有的智慧與力量，在現實生活中創造價值。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.11.06 第5版",
+        "url": "https://www.instagram.com/p/DfdJreUEQYO/"
+    },
+    {
+        "text": "透過信心磨練出來的人性，能打動人心，使人敞開心扉。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.27 第9版",
+        "url": "https://www.instagram.com/p/DfYADMzD121/"
+    },
+    {
+        "text": "佛法對話，始於慈悲的祈求。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.27 第9版",
+        "url": "https://www.instagram.com/p/DfVbSiLkzL9/"
+    },
+    {
+        "text": "讓我們以師子吼的題目強盛祈求，為自己、為社會、為廣宣流布，毅然向前邁進。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.27 第5版",
+        "url": "https://www.instagram.com/p/DfQRwVSiAB9/"
+    },
+    {
+        "text": "不只是人，一切生命都在成長。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.20 第7版",
+        "url": "https://www.instagram.com/p/DfDZxiWDZkj/"
+    },
+    {
+        "text": "信心，就是無限的智慧。是無所畏懼的勇氣。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.20 第5版",
+        "url": "https://www.instagram.com/p/DfA05b8kaT2/"
+    },
+    {
+        "text": "唯有以妙法為根本，才有真實的「人類黎明」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.20 第5版",
+        "url": "https://www.instagram.com/p/De-QHTIDiPl/"
+    },
+    {
+        "text": "一切從真摯的祈願出發，並要付出無比的努力，竭盡全力地奮戰。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.13 第9版",
+        "url": "https://www.instagram.com/p/De7rWjxCAU4/"
+    },
+    {
+        "text": "一個人偉大的人間革命，終能轉換一個國家的宿命，進而能夠轉換全人類的宿命。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.13 第9版",
+        "url": "https://www.instagram.com/p/De5GjbyDffV/"
+    },
+    {
+        "text": "絕不向任何逆境屈服　跨越一切困難　向前邁進。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.10.09 第5版",
+        "url": "https://www.instagram.com/p/DesOjaFAmvl/"
+    },
+    {
+        "text": "我們今世的佛道修行，以及當下的種種勞苦，正是為了成就這份永恆的福德。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第7版",
+        "url": "https://www.instagram.com/p/DefWojvghT4/"
+    },
+    {
+        "text": "為弘揚妙法奔走、為妙法歷經辛勞奮戰、為妙法奮鬥一生的人，一定能與至高無上的生命境界完全融為一體。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第7版",
+        "url": "https://www.instagram.com/p/Decx2qxCLeb/"
+    },
+    {
+        "text": "以煥然一新的生命，徹底活出人生的極致。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第6版",
+        "url": "https://www.instagram.com/p/DeaNEePDEP_/"
+    },
+    {
+        "text": "全神貫注於目標的人，本身就是動人的存在。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第6版",
+        "url": "https://www.instagram.com/p/DeVDfYnjhNZ/"
+    },
+    {
+        "text": "隨著年齡增長，我們更應燃起奮戰的氣概，度過胸懷崇高使命的無悔人生。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第6版",
+        "url": "https://www.instagram.com/p/DeSeqU2AQXo/"
+    },
+    {
+        "text": "持續奮戰的人，身上自然會散發出耀眼的光芒與神采。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第5版",
+        "url": "https://www.instagram.com/p/DeNVAmqj9rr/"
+    },
+    {
+        "text": "同樣是唱題，重要的是信心的深度，而不僅是唱題時間的多寡。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第5版",
+        "url": "https://www.instagram.com/p/DeFmsQPAL6v/"
+    },
+    {
+        "text": "回到原點吧！只要立下這份決意，心就會更加年輕。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.25 第5版",
+        "url": "https://www.instagram.com/p/DeDB1GhjvMs/"
+    },
+    {
+        "text": "只要活出自己、貫徹到底，那就是最高的幸福。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.22 第6版",
+        "url": "https://www.instagram.com/p/Dd4uufFDhQG/"
+    },
+    {
+        "text": "永遠都要向前、向前、再向前！",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.22 第6版",
+        "url": "https://www.instagram.com/p/Dd2J8KQCHUg/"
+    },
+    {
+        "text": "健康、爽朗地持續挑戰下去，並從自己的生命中，萌發新的才能之芽。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.18 第9版",
+        "url": "https://www.instagram.com/p/Ddubf03DT3h/"
+    },
+    {
+        "text": "太陽一旦升起，就會照亮大地。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.18 第7版",
+        "url": "https://www.instagram.com/p/Ddr2u6PilPg/"
+    },
+    {
+        "text": "一定要相信自己的可能性，要相信自己。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.18 第6版",
+        "url": "https://www.instagram.com/p/DdmtGkGjBXM/"
+    },
+    {
+        "text": "在你胸中，有如廣闊天空般的無限可能性。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.18 第6版",
+        "url": "https://www.instagram.com/p/DdkIT1NiM29/"
+    },
+    {
+        "text": "為了人本主義的勝利，讓我們歡喜勇敢地，朝向對話的大海，再次掀起勝利與正義言論戰的浪潮吧！",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.15 第5版",
+        "url": "https://www.instagram.com/p/Dde-s0piNtl/"
+    },
+    {
+        "text": "在該吶喊時，就要堂堂正正地高呼正義到底，那裡才有人的真正價值，永遠閃耀光輝。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.15 第5版",
+        "url": "https://www.instagram.com/p/DdcZ8X-DdHW/"
+    },
+    {
+        "text": "踏出嶄新的一步，也需要「勇氣」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.15 第5版",
+        "url": "https://www.instagram.com/p/DdZ1M4Ajg1f/"
+    },
+    {
+        "text": "在佛法的世界，絕對不會「走投無路」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.08 第9版",
+        "url": "https://www.instagram.com/p/DdKYbdDDr07/"
+    },
+    {
+        "text": "我們實踐妙法此「生命復甦大法」，不論年齡如何增長，心靈都會愈顯年輕，生氣蓬勃地閃耀光芒。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.09.01 第9版",
+        "url": "https://www.instagram.com/p/DdCqCYjjKS0/"
+    },
+    {
+        "text": "諸君莫忘　為何磨練英知睿智　唯有在勞苦與使命中　人生才會產生價值！",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.28 第6版",
+        "url": "https://www.instagram.com/p/Dc4WzpGDlMK/"
+    },
+    {
+        "text": "人的生命，本來就具備能超越任何大難的無限力量。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.21 第9版",
+        "url": "https://www.instagram.com/p/Dc1x97Sji9O/"
+    },
+    {
+        "text": "不要有所顧慮，不畏懼任何事物，訴說正義、訴說到底。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.21 第5版",
+        "url": "https://www.instagram.com/p/DczNLYAlMgV/"
+    },
+    {
+        "text": "奮戰，首先自己要下定決心。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.21 第5版",
+        "url": "https://www.instagram.com/p/DcuDpieFHAE/"
+    },
+    {
+        "text": "唯有培育出具備貢獻社會、貢獻世界之實力與人格的領導者，未來才會得以發展。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.18 第6版",
+        "url": "https://www.instagram.com/p/Dcre2bXHHLC/"
+    },
+    {
+        "text": "奮戰勝利的要諦，在於強盛的祈求。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.18 第5版",
+        "url": "https://www.instagram.com/p/Dco6FdYEWmu/"
+    },
+    {
+        "text": "要如富士山般巍然聳立，以堅定不移的信念活下去。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.18 第5版",
+        "url": "https://www.instagram.com/p/DcmVMs8FKCG/"
+    },
+    {
+        "text": "挑戰，正是青春的特權。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第7版",
+        "url": "https://www.instagram.com/p/DcjwbpkDEOZ/"
+    },
+    {
+        "text": "面對激流般的人生，如何才能不被沖走？最重要的就是建立堅定不動搖的自己，依循可以作為人生根本的法則而活。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第6版",
+        "url": "https://www.instagram.com/p/DccCHYlD38v/"
+    },
+    {
+        "text": "不退縮、不猶豫、無所畏懼，訴說、對話、訴說到底。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcZdUB2AQ58/"
+    },
+    {
+        "text": "為了擴展善緣，只要鼓起勇氣行動，必然吹起變革之風。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcW4hbVkU71/"
+    },
+    {
+        "text": "只要懷抱著「無論如何都要讓對方締結佛緣」「希望對方邁步幸福之道」的慈悲祈願，我們的話語一定會產生共鳴。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcUTpXlAh13/"
+    },
+    {
+        "text": "聲音就是力量，言語就是武器。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcRu3jlCpcp/"
+    },
+    {
+        "text": "付諸行動之中，才能展現出人的真實。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcPKGV4j90f/"
+    },
+    {
+        "text": "人與人之間的交流，首先要從胸懷勇氣、展開對話開始。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.14 第5版",
+        "url": "https://www.instagram.com/p/DcMlVOnir3j/"
+    },
+    {
+        "text": "生病絕不是敗北，也不是因為信心弱。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.07 第9版",
+        "url": "https://www.instagram.com/p/DcHbvbtErvA/"
+    },
+    {
+        "text": "走入人群，為了自他彼此的幸福與勝利，鼓起勇氣去對話，開朗地互相鼓勵前進。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.07 第5版",
+        "url": "https://www.instagram.com/p/DcCSIU9DaXD/"
+    },
+    {
+        "text": "即使背負著命運的陰影，仍能透過自身的內在變革，持續發現新的可能性。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.08.04 第7版",
+        "url": "https://www.instagram.com/p/Db1aJWWj49n/"
+    },
+    {
+        "text": "一念隱藏偉大的宇宙，一念的開花，將使我們的生命綻放最高光輝。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.31 第9版",
+        "url": "https://www.instagram.com/p/Dbtry9PiC1F/"
+    },
+    {
+        "text": "與妙法吻合的祈求漣漪，將無止境地擴展開來。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.31 第9版",
+        "url": "https://www.instagram.com/p/DbrG9taEb7_/"
+    },
+    {
+        "text": "透過祈求，讓名為使命的歡喜太陽在胸中昇起，進而使今世的人生劇本綻放最耀眼的光芒。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.28 第9版",
+        "url": "https://www.instagram.com/p/DboiJVFgZnn/"
+    },
+    {
+        "text": "以不屈不撓的信念引出希望，這就是日蓮佛法的祈求。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.28 第9版",
+        "url": "https://www.instagram.com/p/Dbl9WNDj3vi/"
+    },
+    {
+        "text": "唯有不斷地進行自我改革、人間革命，才是一切的根本。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.24 第7版",
+        "url": "https://www.instagram.com/p/DbbqJDfjHiA/"
+    },
+    {
+        "text": "無論有沒有人在看，踏實不懈地努力，一定會成為自身的力量。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.21 第7版",
+        "url": "https://www.instagram.com/p/DbT7yABG9_N/"
+    },
+    {
+        "text": "花有不同的花期、開花形態也各不相同。人也一樣，持續努力，總有一天必能綻放自己的光彩。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.21 第7版",
+        "url": "https://www.instagram.com/p/DbRXA1jjKr3/"
+    },
+    {
+        "text": "最努力的人，能綻放最大的花朵。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.21 第7版",
+        "url": "https://www.instagram.com/p/DbOyR_Kj1tU/"
+    },
+    {
+        "text": "無論什麼樣的宿命枷鎖，都能藉由題目的妙用，喚醒自身生命的根源力量，將其斬斷。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.14 第9版",
+        "url": "https://www.instagram.com/p/DbEfGenAaNs/"
+    },
+    {
+        "text": "每遇失敗仍然奮起的人，是真正的勝利者。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.14 第7版",
+        "url": "https://www.instagram.com/p/Da_VcLqmp-d/"
+    },
+    {
+        "text": "無論遭遇任何考驗、苦難，與妙法同在、與學會一同前進的我們，沒有無法變毒為藥的事情。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.10 第5版",
+        "url": "https://www.instagram.com/p/Da6L3YrFJdQ/"
+    },
+    {
+        "text": "要像那不畏暴風的富士山一般，鍛鍊出不屈不撓的自我。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.07.10 第6版",
+        "url": "https://www.instagram.com/p/DaydbV0lObD/"
+    },
+    {
+        "text": "大聖人以身作則教導我們，只要貫徹誓願，就能與佛心合而為一，湧現佛界此無限力量。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.30 第9版",
+        "url": "https://www.instagram.com/p/DaTj5ntFIzW/"
+    },
+    {
+        "text": "無須感嘆自己的境遇，或是與周遭比較而感到自卑。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.23 第9版",
+        "url": "https://www.instagram.com/p/DaJQwbak9Hk/"
+    },
+    {
+        "text": "佛法存在於「行動」之中，正義存在於「受難」之中，幸福存在於「持續奮鬥、永不屈服」之中。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.16 第7版",
+        "url": "https://www.instagram.com/p/DZ8Y1wljrol/"
+    },
+    {
+        "text": "我們的廣宣流布運動，是從根本改變人的一念，朝向和平與幸福方向的奮鬥。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.12 第7版",
+        "url": "https://www.instagram.com/p/DZqXLJPmRHc/"
+    },
+    {
+        "text": "下定決心，自己要在此地、在這個領域深深扎根，與現實搏鬥，每天堅韌地邁開希望步伐的人，就是勝利者。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.05 第9版",
+        "url": "https://www.instagram.com/p/DZlNnuAEnmn/"
+    },
+    {
+        "text": "凡事都要由自己率先、親自行動。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.06.02 第9版",
+        "url": "https://www.instagram.com/p/DZdfMsnAbFH/"
+    },
+    {
+        "text": "珍視眼前的每一個人。使對方遠離孤獨的苦惱，建立與他人心靈的交流；進而拓展境涯，讓自他彼此的人性都變得更加豐盈。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.19 第9版",
+        "url": "https://www.instagram.com/p/DZOCfp6CWWe/"
+    },
+    {
+        "text": "盡自己本分，奮勇為廣宣流布行動的人，才是真正幸福的人。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.12 第9版",
+        "url": "https://www.instagram.com/p/DY8A5m0Dudy/"
+    },
+    {
+        "text": "為家人、朋友或後輩祈求，在賢明巧思及互助互勉中，一步兩步地持續前進，如此就能更加累積「心之財」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.12 第9版",
+        "url": "https://www.instagram.com/p/DY5cHwpiNd8/"
+    },
+    {
+        "text": "努力工作、使生活富足、事業發達、在職場發光發熱，這一切都能成為推進廣宣流布的巨大作用。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.01 第9版",
+        "url": "https://www.instagram.com/p/DYnajZ_DX0u/"
+    },
+    {
+        "text": "幸福是要自己以「心」去獲取的。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.01 第6版",
+        "url": "https://www.instagram.com/p/DYfsNKInK6d/"
+    },
+    {
+        "text": "信心才是至高無上的財產。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.01 第6版",
+        "url": "https://www.instagram.com/p/DYdHbeFCRlx/"
+    },
+    {
+        "text": "只要湧現強而有力的祈求與題目，自己軟弱的生命一定會毅然轉變。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.04.24 第7版",
+        "url": "https://www.instagram.com/p/DYNqm4-mnxl/"
+    },
+    {
+        "text": "基於這份感激之心，進而生起「這次換我為他人盡一份心力」的行動。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.19 第9版",
+        "url": "https://www.instagram.com/p/DZLdr_PiVzg/"
+    },
+    {
+        "text": "只要自己改變，不論與什麼樣的人都能團結。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.05.05 第9版",
+        "url": "https://www.instagram.com/p/DYxtuAujHKw/"
+    },
+    {
+        "text": "要更加堅定信心，挑戰自身人間革命，建立和樂家庭，邁出更加前進的步伐。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.04.21 第6版",
+        "url": "https://www.instagram.com/p/DX7pB0qCrfK/"
+    },
+    {
+        "text": "現在踏出一步的努力、與一個人締結的友情、一次孝敬父母的舉動，都將造就如同喜馬拉雅山一般的自己。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.04.17 第7版",
+        "url": "https://www.instagram.com/p/DXxV1FHke8B/"
+    },
+    {
+        "text": "努力奮鬥的人，不論機會何時出現，都能充分加以掌握、運用。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.04.03 第9版",
+        "url": "https://www.instagram.com/p/DXXl5vikyN9/"
+    },
+    {
+        "text": "只要祈求並確信御本尊，所有行動、努力都會化為自身福運，獲得幸福。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.03.31 第5版",
+        "url": "https://www.instagram.com/p/DXAawRvFOtX/"
+    },
+    {
+        "text": "幹部必須率先示範，挑戰投入最困難的地方。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.03.24 第6版",
+        "url": "https://www.instagram.com/p/DWXOGGQjG5P/"
+    },
+    {
+        "text": "對話最重要的是「好好地傾聽」。有時候，只要有人願意聽，煩惱就會消散。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.02.17 第4版",
+        "url": "https://www.instagram.com/p/DVW2Hy2D1Xl/"
+    },
+    {
+        "text": "誠懇地鼓勵一個人、為一個人送上希望，將成為巨大因緣，進而激勵那些尚未與我們相識的某人。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.02.17 第4版",
+        "url": "https://www.instagram.com/p/DVURXV1CjQ9/"
+    },
+    {
+        "text": "學習的人是偉大之人，不懈學習的人是勝利者。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.02.13 第7版",
+        "url": "https://www.instagram.com/p/DVMjAVMjj4k/"
+    },
+    {
+        "text": "不放棄希望的人，具有不輸給任何困難的頑強精神。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.02.13 第7版",
+        "url": "https://www.instagram.com/p/DVJ-ObogaDu/"
+    },
+    {
+        "text": "以躍動的生命，積極地對話，有多少對話就能締結多少佛緣，累積多少功德。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.02.10 第9版",
+        "url": "https://www.instagram.com/p/DU38k7fkTXc/"
+    },
+    {
+        "text": "秉持不屈的信念、豐富的常識及堅忍不拔的精神，在社會上贏得信賴，才能擴展廣宣流布的網絡。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.01.30 第9版",
+        "url": "https://www.instagram.com/p/DUT5dNAEwLm/"
+    },
+    {
+        "text": "希望你們都能成為充滿熱情，致力於在社區構築信賴與和平橋梁的「偉大藝術家」。",
+        "author": "— 池田大作",
+        "source": "《創價新聞》2026.01.27 第7版",
+        "url": "https://www.instagram.com/p/DUHBjv1Dmz1/"
     }
 ];
 
@@ -1093,7 +1946,7 @@ window.drawCard = function(cardIndex, cardElement) {
         }
 
         // 定義防重複歷史紀錄隊列的最大長度。
-        // 目前金句池已擴充至 100 句。我們將最大記憶深度設為 30 句，這保證最近抽過的 30 句金句絕對不會重複出現，確保極致的新鮮感。
+        // 我們將最大記憶深度設為 30 句，這保證最近抽過的 30 句金句絕對不會重複出現，確保極致的新鮮感。
         const maxMemoryLength = Math.min(30, Math.floor(SOKA_PRESS_QUOTES.length / 3));
 
         // 計算目前可用的索引池（排除掉最近抽過的索引）
